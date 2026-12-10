@@ -100,7 +100,7 @@ async function refreshOrderHistory() {
   ).join('');
 }
 
-async function applySession(session) {
+function applySession(session) {
   currentSession = session;
   logoutButton.style.display = session ? 'inline-block' : 'none';
   document.getElementById('loginButton').style.display = session ? 'none' : 'inline-block';
@@ -108,7 +108,6 @@ async function applySession(session) {
   document.getElementById('accountEmail').disabled = !!session;
   document.getElementById('accountPassword').disabled = !!session;
   showAccountMessage(session ? 'Signed in as ' + session.user.email : 'You are not signed in.');
-  await refreshOrderHistory();
 }
 
 document.getElementById('signupButton').addEventListener('click', async () => {
@@ -142,9 +141,16 @@ logoutButton.addEventListener('click', async () => {
   await applySession(null);
 });
 
-supabaseClient.auth.getSession().then(({ data }) => applySession(data.session));
-supabaseClient.auth.onAuthStateChange(async (event, session) => {
-  await applySession(session);
+supabaseClient.auth.getSession().then(({ data, error }) => {
+  if (error) showAccountMessage('Session check error: ' + error.message);
+  applySession(data?.session ?? null);
+  refreshOrderHistory();
+});
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  // Keep this callback synchronous. Calling Supabase again from inside the
+  // auth callback can hold the auth lock and leave the page appearing signed out.
+  applySession(session);
+  setTimeout(() => refreshOrderHistory(), 0);
   // After the customer confirms their email, return them to the shop homepage.
   if (event === 'SIGNED_IN' && new URLSearchParams(window.location.search).has('confirmed')) {
     window.history.replaceState({}, document.title, window.location.pathname + '#home');
