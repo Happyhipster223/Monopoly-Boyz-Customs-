@@ -110,6 +110,18 @@ function applySession(session) {
   showAccountMessage(session ? 'Signed in as ' + session.user.email : 'You are not signed in.');
 }
 
+function finishEmailConfirmation(session) {
+  const params = new URLSearchParams(window.location.search);
+  if (!params.has('confirmed')) return;
+  if (!session?.user) {
+    showAccountMessage('Your email link was opened. If confirmation just finished, sign in to continue.');
+    return;
+  }
+  window.history.replaceState({}, document.title, window.location.pathname + '#home');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  showAccountMessage('Email confirmed — welcome to Monopoly Boyz Customs!');
+}
+
 document.getElementById('signupButton').addEventListener('click', async () => {
   const email = document.getElementById('accountEmail').value.trim();
   const password = document.getElementById('accountPassword').value;
@@ -143,7 +155,9 @@ logoutButton.addEventListener('click', async () => {
 
 supabaseClient.auth.getSession().then(({ data, error }) => {
   if (error) showAccountMessage('Session check error: ' + error.message);
-  applySession(data?.session ?? null);
+  const session = data?.session ?? null;
+  applySession(session);
+  finishEmailConfirmation(session);
   refreshOrderHistory();
 });
 supabaseClient.auth.onAuthStateChange((event, session) => {
@@ -151,12 +165,7 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
   // auth callback can hold the auth lock and leave the page appearing signed out.
   applySession(session);
   setTimeout(() => refreshOrderHistory(), 0);
-  // After the customer confirms their email, return them to the shop homepage.
-  if (event === 'SIGNED_IN' && new URLSearchParams(window.location.search).has('confirmed')) {
-    window.history.replaceState({}, document.title, window.location.pathname + '#home');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    showAccountMessage('Email confirmed — welcome to Monopoly Boyz Customs!');
-  }
+  if (event === 'SIGNED_IN') finishEmailConfirmation(session);
 });
 
 document.getElementById('orderForm').addEventListener('submit', async e => {
