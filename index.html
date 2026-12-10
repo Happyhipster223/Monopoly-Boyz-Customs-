@@ -23,18 +23,11 @@ radial-gradient(ellipse at 42% 20%,#ddd5 0%,transparent 24%);animation:smokeDrif
 @keyframes introFade{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){#smokeIntro,.smoke-cloud,.intro-title{animation:none!important}#smokeIntro{display:none}}
 
-.vipGrid,.rewardGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:22px}
-.vipCard{background:#151515;border:1px solid #5b1820;border-top:4px solid var(--r);padding:24px}
-.vipPrice{font-size:42px;font-weight:1000;color:#ff5365;margin:10px 0}
-.vipList{color:#ccc;line-height:1.8;font-size:14px;padding-left:18px}
-.rewardCard{background:#111;border:1px solid #333;padding:20px}
-.rewardCard b{color:#ff5365}
-@media(max-width:600px){.vipGrid,.rewardGrid{grid-template-columns:1fr}}
+.authWrap{max-width:760px;margin:28px auto 0}.authCard{background:#151515;border:1px solid #3b2528;border-top:3px solid var(--r);padding:24px}.authTabs{display:flex;gap:10px;margin-bottom:18px}.authTabs button{flex:1;background:#242424;color:#eee;border:1px solid #444;padding:12px;font-weight:900;cursor:pointer}.authTabs button.active{background:var(--r);border-color:var(--r)}.authForm{display:grid;gap:12px}.authForm[hidden]{display:none}.authMessage{padding:12px;background:#211114;border-left:3px solid var(--r);color:#eee;line-height:1.5;margin:12px 0}.authActions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}.authLink{background:none;border:0;color:#ff6978;text-decoration:underline;cursor:pointer;padding:8px 0;font:inherit}.accountStatus{color:#bbb;font-size:13px;line-height:1.6}.accountStatus strong{color:#fff}.orderLocked{border:1px solid #6a1722;background:#1c0d10;padding:20px;margin:24px 0;line-height:1.7}.orderLocked a{color:#ff6978;font-weight:bold}.accountNav{color:#ff6978!important}
 </style></head><body>
 <div id="smokeIntro" aria-label="Monopoly Boyz Custom Art Work Shop"><div class="smoke-cloud"></div><div class="smoke-cloud two"></div><div class="intro-title">MONOPOLY<span>BOYZ</span></div></div>
-<header><div class="wrap"><nav><a class="brand" href="#home">MONOPOLY <span>BOYZ</span></a><div class="links"><a href="#services">Services</a><a href="#work">Portfolio</a><a href="#order">Order</a><a href="#membership">VIP & Rewards</a><a href="#account">Account</a></div></nav></div></header>
+<header><div class="wrap"><nav><a class="brand" href="#home">MONOPOLY <span>BOYZ</span></a><div class="links"><a href="#services">Services</a><a href="#work">Portfolio</a><a href="#order">Order</a><a class="accountNav" href="#account">Account</a></div></nav></div></header>
 <main id="home"><section class="hero"><div class="wrap heroGrid"><div><div class="eyebrow">Custom designs · Made to stand out</div><h1>MONOPOLY <span>BOYZ</span><br>ART SHOP</h1><p>One vision. Your style. Custom cover art, gaming banners, decals and logos made around the look you want. Bring your idea — we’ll bring it to life.</p><a class="btn" href="#order">Start an order</a></div><img class="hero-art" src="monopoly-boyz-feature.png" alt="Monopoly Boyz red and black featured artwork"></div></section>
-<section class="dark" id="account"><div class="wrap"><div class="eyebrow">Customer access</div><h2>Your <span>account</span></h2><p class="muted">Create a free account or sign in to submit custom orders and view your order history. Use the same email each time.</p><div class="orderGrid"><div class="panel"><h3>Sign up or sign in</h3><form id="accountForm"><div><label for="accountEmail">Email</label><input id="accountEmail" type="email" autocomplete="email" required placeholder="you@example.com"></div><div><label for="accountPassword">Password</label><input id="accountPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"></div><div class="row"><button class="btn" id="signupButton" type="button">Create account</button><button class="btn" id="loginButton" type="button">Sign in</button></div></form><button class="btn" id="logoutButton" type="button" style="display:none;margin-top:12px;background:#333">Sign out</button><p id="accountMessage" class="notice" role="status" aria-live="polite">You are not signed in.</p></div><div class="panel"><h3>My orders</h3><p class="muted" id="orderHistoryIntro">Sign in to see orders connected to your account.</p><div id="orderHistory" aria-live="polite"></div></div></div></div></section>
 <section id="services"><div class="wrap"><div class="eyebrow">What we create</div><h2>Pick your <span>custom</span></h2><p class="muted">Every design is custom-made around your requested style, colors, images and wording. Prices are starting prices; detailed work may require a quote.</p><div class="services">
 <article class="service"><div class="eyebrow">01 · Branding</div><h3>Custom logos</h3><div class="price">From $15</div><p>Personal logos, crew branding, business marks and custom text designs.</p></article>
 <article class="service"><div class="eyebrow">02 · Music art</div><h3>Album / cover art</h3><div class="price">From $20</div><p>Single covers, album artwork and music graphics made to match your sound.</p></article>
@@ -42,166 +35,149 @@ radial-gradient(ellipse at 42% 20%,#ddd5 0%,transparent 24%);animation:smokeDrif
 <article class="service"><div class="eyebrow">04 · Gaming design</div><h3>Gaming banners</h3><div class="price">Ask for quote</div><p>Custom banners for your gaming community or social page.</p></article>
 <article class="service"><div class="eyebrow">05 · Preview</div><h3>Design preview</h3><div class="price">$5</div><p>The $5 preview fee is paid first. It is refundable if you decide not to continue after reviewing the preview.</p></article>
 <article class="service"><div class="eyebrow">06 · Made for you</div><h3>Anything custom</h3><div class="price">Ask for quote</div><p>Have another idea? Send the details and ask for a custom quote.</p></article></div></div></section>
-
-<section id="membership"><div class="wrap"><div class="eyebrow">Join the inner circle</div><h2>VIP membership <span>& rewards</span></h2><div class="vipGrid">
-<article class="vipCard"><div class="eyebrow">Monopoly Boyz VIP</div><div class="vipPrice">$2.99 <small style="font-size:14px;color:#aaa">/ month</small></div><p class="muted">VIP members receive 10% off eligible shop items while their membership is active.</p><ul class="vipList"><li>10% VIP discount on eligible items.</li><li>VIP savings can stack with the qualifying 5% bundle discount.</li><li>Combined qualifying discount: 15% off the eligible item subtotal.</li></ul><a class="btn" href="mailto:Monopolyboyzgaming@gmail.com?subject=Monopoly%20Boyz%20VIP%20Membership">Request VIP setup</a><p class="muted" style="font-size:12px">VIP is $2.99 per month. Monthly recurring checkout is not automated yet; contact the shop to arrange activation and renewal before paying.</p></article>
-<article class="vipCard"><div class="eyebrow">Stackable shop offer</div><h3>Buy more. Save more.</h3><div class="vipPrice">5% OFF</div><p class="muted">Buy 2 cover arts or place a qualifying custom artwork order to unlock 5% off all items in that order. Active VIP members can stack their 10% VIP discount for a combined 15% off eligible items.</p><p class="muted" style="font-size:12px">Discount eligibility and final totals are confirmed by the shop before payment.</p><a class="btn" href="#order">Start an order</a></article>
-</div><div class="rewardGrid">
-<article class="rewardCard"><div class="eyebrow">Reward 01</div><h3>Purchase milestone gift</h3><p class="muted">After 5 completed, fully paid orders, earn one free custom banner or shop-approved custom artwork gift.</p></article>
-<article class="rewardCard"><div class="eyebrow">Reward 02</div><h3>Customer giveaway entries</h3><p class="muted">Earn 1 giveaway entry for each completed, fully paid order. Winners and prizes are announced by the shop.</p></article>
-</div><div class="notice"><b>Rewards tracking:</b> Orders and entries are recorded by the shop after payment is confirmed. Rewards are not cash, are non-transferable, and cannot be exchanged for refunds. Giveaway dates, prize availability and winner selection details will be announced by Monopoly Boyz Customs.</div></div></section>
 <section class="dark" id="work"><div class="wrap"><div class="eyebrow">Past design inspiration</div><h2>The <span>portfolio</span></h2><p class="muted">A look at the styles and artwork direction. Your order will be designed to your own brief.</p><div class="gallery"><figure><img src="monopoly-boyz-feature.png" alt="Monopoly Boyz featured red noir artwork" loading="lazy"><figcaption>MONOPOLY BOYZ · FEATURED RED NOIR ARTWORK<span class="work-price">Custom cover art · from $20</span></figcaption></figure><figure><img src="portfolio-01.jpeg" alt="Custom art example 1" loading="lazy"><figcaption>MONOPOLY BOYZ · CUSTOM COVER ART #01 · FROM $20</figcaption></figure><figure><img src="portfolio-02.jpeg" alt="Custom art example 2" loading="lazy"><figcaption>MONOPOLY BOYZ · CUSTOM COVER ART #02 · FROM $20</figcaption></figure><figure><img src="portfolio-03.jpeg" alt="Custom art example 3" loading="lazy"><figcaption>MONOPOLY BOYZ · CUSTOM COVER ART #03 · FROM $20</figcaption></figure><figure><img src="portfolio-04.webp" alt="Custom art example 4" loading="lazy"><figcaption>MONOPOLY BOYZ · CUSTOM COVER ART #04 · FROM $20</figcaption></figure><figure><img src="portfolio-05.webp" alt="Custom art example 5" loading="lazy"><figcaption>MONOPOLY BOYZ · CUSTOM COVER ART #05 · FROM $20</figcaption></figure><figure><img src="portfolio-06.jpeg" alt="Custom art example 6" loading="lazy"><figcaption>MONOPOLY BOYZ · CUSTOM COVER ART #06 · FROM $20</figcaption></figure><figure><img src="portfolio-07.webp" alt="Custom art example 7" loading="lazy"><figcaption>MONOPOLY BOYZ · CUSTOM LOGO DESIGN #07 · FROM $15</figcaption></figure><figure><img src="portfolio-08.jpeg" alt="Custom art example 8" loading="lazy"><figcaption>MONOPOLY BOYZ · CUSTOM LOGO DESIGN #08 · FROM $15</figcaption></figure><figure><img src="portfolio-09.jpeg" alt="Custom art example 9" loading="lazy"><figcaption>MONOPOLY BOYZ · CUSTOM LOGO DESIGN #09 · FROM $15</figcaption></figure><figure><img src="portfolio-10.jpeg" alt="Custom art example 10" loading="lazy"><figcaption>MONOPOLY BOYZ · GAMING BANNER DESIGN #10 · QUOTE</figcaption></figure><figure><img src="portfolio-11.webp" alt="Snow City color portrait artwork" loading="lazy"><figcaption>Snow City · Color Character Artwork<span class="work-price">Custom artwork · portfolio</span></figcaption></figure><figure><img src="portfolio-12.jpeg" alt="Snow City monochrome street portrait" loading="lazy"><figcaption>Snow City · Black & White Street Portrait<span class="work-price">Custom artwork · portfolio</span></figcaption></figure><figure><img src="portfolio-13.jpeg" alt="Snow City portrait with white SUV" loading="lazy"><figcaption>Snow City · White SUV Portrait<span class="work-price">Custom artwork · portfolio</span></figcaption></figure><figure><img src="portfolio-14.webp" alt="Snow City rainy street portrait" loading="lazy"><figcaption>Snow City · Rainy Night Street Portrait<span class="work-price">Custom artwork · portfolio</span></figcaption></figure><figure><img src="portfolio-15.webp" alt="Custom duo character portrait" loading="lazy"><figcaption>Custom Character Artwork · Duo Portrait<span class="work-price">Custom artwork · portfolio</span></figcaption></figure></div><div class="concepts-head"><div class="eyebrow">Fresh visual directions</div><h2>Cover art <span>concepts</span></h2><p class="muted">Original Monopoly Boyz sample concepts to help you choose a direction. These are examples, not completed customer orders.</p></div><div class="gallery concepts"><figure><img src="concept-cover-01.jpg" alt="Dark red recording studio cover art concept" loading="lazy"><figcaption>STUDIO / MUSIC COVER CONCEPT<span class="work-price">Cover art · from $20</span></figcaption></figure><figure><img src="concept-cover-02.jpg" alt="Black muscle car and rainy city cover art concept" loading="lazy"><figcaption>NIGHT DRIVE COVER CONCEPT<span class="work-price">Cover art · from $20</span></figcaption></figure><figure><img src="concept-cover-03.jpg" alt="Dark jeweled crown and smoke cover art concept" loading="lazy"><figcaption>CROWN / LUXURY COVER CONCEPT<span class="work-price">Cover art · from $20</span></figcaption></figure></div></div></section>
 <section><div class="wrap"><div class="eyebrow">Simple from start to finish</div><h2>How it <span>works</span></h2><div class="steps"><article class="step"><b>01</b><h3>Send your idea</h3><p>Tell us what you want, the words, colors, size and overall vibe.</p></article><article class="step"><b>02</b><h3>Share references</h3><p>Send your main picture and examples of the style you want.</p></article><article class="step"><b>03</b><h3>Preview</h3><p>Request a $5 preview. If you decline after seeing it, the fee is refundable.</p></article><article class="step"><b>04</b><h3>Approve & continue</h3><p>Confirm the final price and payment details before the full project continues.</p></article></div></div></section>
-<section class="dark" id="order"><div class="wrap"><div class="eyebrow">Let's create something</div><h2>Place an <span>order</span></h2><p class="muted">Send your preferred style, the main picture you want us to use and what you want it to look like. We’ll send you a preview. If you like it, we can continue from there.</p><div class="orderGrid"><aside class="panel"><h3>Contact & payment</h3><div class="line"><b>Email</b><br><a href="mailto:Monopolyboyzgaming@gmail.com">Monopolyboyzgaming@gmail.com</a></div><div class="line"><b>Starting prices</b><br>Logos $15 · Cover art $20 · Gaming decals $7.25</div><div class="line"><b>Preview</b><br>$5 — refundable if you decide not to continue after reviewing it.</div><div class="pay"><div><b>PayPal</b><p class="muted">PayPal account:</p><p><a href="mailto:monopolykash0@gmail.com">monopolykash0@gmail.com</a></p><img class="paypalqr" src="paypal-qr.png" alt="Monopoly Boyz PayPal payment QR code"><p class="muted">Confirm the recipient email before sending.</p></div><div><b>Cash App</b><p class="muted">Pay securely through Cash App:</p><p><a href="https://cash.app/$monopolyboii007" target="_blank" rel="noopener">$monopolyboii007 — Pay with Cash App</a></p></div><div><b>Card checkout</b><p class="coming">Card Checkout For Square Soon</p><p class="muted">Card payments are not active yet. Square checkout will be added when the payment link is ready.</p></div></div><div class="notice"><b>Order & payment:</b> Your request opens a prefilled email and is not submitted until you press Send. Attach your reference pictures. Pay through Cash App or PayPal only after the shop confirms your quote and payment amount. Card checkout is not live yet; a Square or Stripe checkout link is needed to activate it.</div><p class="muted">Only pay through a payment link confirmed by the shop.</p></aside>
-<div class="panel"><h3>Tell us what you want</h3><form id="orderForm"><div class="row"><div><label for="name">Name / username</label><input id="name" required></div><div><label for="contact">Best contact</label><input id="contact" placeholder="Email or social handle"></div></div><div><label for="service">Service</label><select id="service" required><option value="">Choose one</option><option value="Custom logo" data-price="15">Custom logo — from $15</option><option value="Album / cover art" data-price="20">Album / cover art — from $20</option><option value="Gaming decal" data-price="7.25">Gaming decal — $7.25</option><option value="Gaming banner" data-price="0">Gaming banner — quote</option><option value="Other custom artwork" data-price="0">Other custom artwork — quote</option><option value="$5 preview request" data-price="5">$5 preview request</option><option value="VIP Membership request — $2.99/month" data-price="2.99">VIP Membership request — $2.99/month (manual setup)</option></select><p id="estimate" class="muted" aria-live="polite">Choose a service to see its starting price.</p></div><div><label for="payment">Preferred payment method</label><select id="payment"><option>Cash App</option><option>PayPal</option></select></div><div><label for="style">Preferred style</label><input id="style" required placeholder="Example: red and black, glossy, graffiti..."></div><div><label for="details">Describe your design</label><textarea id="details" required placeholder="Words, colors, effects, main picture and how you want it to look..."></textarea></div><button class="btn" type="submit">Continue with order request</button><p class="muted" style="font-size:12px">This opens a prefilled email. Your request is sent only after you press Send. Attach your image references to that email.</p></form></div></div></div></section></main>
+<section class="dark" id="account"><div class="wrap"><div class="eyebrow">Customer account</div><h2>Sign in <span>or join</span></h2><p class="muted">Create a customer account to place an order, or sign in to continue. Your account is used for customer access to the shop.</p><div class="authWrap"><div class="authCard"><div id="authStatus" class="authMessage" role="status" aria-live="polite">Connect your Supabase project to enable customer accounts.</div><div id="accountSignedIn" hidden><p class="accountStatus">Signed in as <strong id="accountEmail"></strong></p><div class="authActions"><button id="signOutBtn" class="btn" type="button">Sign out</button><a class="authLink" href="#order">Continue to order</a></div></div><div id="accountSignedOut"><div class="authTabs"><button id="showSignup" class="active" type="button">Create account</button><button id="showLogin" type="button">Log in</button></div><form id="signupForm" class="authForm"><label for="signupName">Name</label><input id="signupName" autocomplete="name" required placeholder="Your name"><label for="signupEmail">Email</label><input id="signupEmail" type="email" autocomplete="email" required placeholder="you@example.com"><label for="signupPassword">Password</label><input id="signupPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="At least 8 characters"><button class="btn" type="submit">Create customer account</button></form><form id="loginForm" class="authForm" hidden><label for="loginEmail">Email</label><input id="loginEmail" type="email" autocomplete="email" required placeholder="you@example.com"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Your password"><button class="btn" type="submit">Log in</button><button id="forgotPassword" class="authLink" type="button">Forgot password?</button></form></div></div></div></div></section>
+<section class="dark" id="order"><div class="wrap"><div class="eyebrow">Let's create something</div><h2>Place an <span>order</span></h2><p class="muted">Send your preferred style, the main picture you want us to use and what you want it to look like. We’ll send you a preview. If you like it, we can continue from there.</p><div id="orderLocked" class="orderLocked">You must <a href="#account">create a customer account or log in</a> before placing an order. After signing in, this order form will unlock.</div><div id="orderGrid" class="orderGrid" hidden><aside class="panel"><h3>Contact & payment</h3><div class="line"><b>Email</b><br><a href="mailto:Monopolyboyzgaming@gmail.com">Monopolyboyzgaming@gmail.com</a></div><div class="line"><b>Starting prices</b><br>Logos $15 · Cover art $20 · Gaming decals $7.25</div><div class="line"><b>Preview</b><br>$5 — refundable if you decide not to continue after reviewing it.</div><div class="pay"><div><b>PayPal</b><p class="muted">Scan the QR code to pay your $5 preview fee.</p><img class="paypalqr" src="paypal-qr.png" alt="Monopoly Boyz PayPal payment QR code"><p class="muted">Please confirm the recipient shown in PayPal before sending.</p></div><div><b>Cash App</b><p class="muted">Pay securely through Cash App:</p><p><a href="https://cash.app/$MonopolyBoii007" target="_blank" rel="noopener">$MonopolyBoii007 — Pay with Cash App</a></p></div><div><b>Card checkout</b><p class="coming">Card Checkout For Square Soon</p><p class="muted">Card payments are not active yet. Square checkout will be added when the payment link is ready.</p></div></div><div class="notice"><b>Order & payment:</b> Your request opens a prefilled email and is not submitted until you press Send. Attach your reference pictures. Pay through Cash App or PayPal only after the shop confirms your quote and payment amount. Card checkout is not live yet; a Square or Stripe checkout link is needed to activate it.</div><p class="muted">Only pay through a payment link confirmed by the shop.</p></aside>
+<div class="panel"><h3>Tell us what you want</h3><form id="orderForm"><div class="row"><div><label for="name">Name / username</label><input id="name" required></div><div><label for="contact">Best contact</label><input id="contact" placeholder="Email or social handle"></div></div><div><label for="service">Service</label><select id="service" required><option value="">Choose one</option><option value="Custom logo" data-price="15">Custom logo — from $15</option><option value="Album / cover art" data-price="20">Album / cover art — from $20</option><option value="Gaming decal" data-price="7.25">Gaming decal — $7.25</option><option value="Gaming banner" data-price="0">Gaming banner — quote</option><option value="Other custom artwork" data-price="0">Other custom artwork — quote</option><option value="$5 preview request" data-price="5">$5 preview request</option></select><p id="estimate" class="muted" aria-live="polite">Choose a service to see its starting price.</p></div><div><label for="payment">Preferred payment method</label><select id="payment"><option>Cash App</option><option>PayPal</option><option>Card checkout (link required)</option></select></div><div><label for="style">Preferred style</label><input id="style" required placeholder="Example: red and black, glossy, graffiti..."></div><div><label for="details">Describe your design</label><textarea id="details" required placeholder="Words, colors, effects, main picture and how you want it to look..."></textarea></div><button class="btn" type="submit">Continue with order request</button><p class="muted" style="font-size:12px">This opens a prefilled email. Your request is sent only after you press Send. Attach your image references to that email.</p></form></div></div></div></section></main>
 <footer><div class="wrap"><b style="color:white">MONOPOLY BOYZ CUSTOM ART WORK SHOP</b><br>Contact: <a href="mailto:Monopolyboyzgaming@gmail.com">Monopolyboyzgaming@gmail.com</a><p>© 2026 Monopoly Boyz Custom Art Work Shop. All rights reserved. Original artwork created by the shop may not be copied, resold or redistributed without written permission. Customers are responsible for having permission to use any photos, logos, characters or other materials they provide. Third-party names and trademarks remain the property of their respective owners.</p></div></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL = "https://xzujitncldfhziusbfqz.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_yjmX4VliF04rUzEB0KpMSg_VDBeU3o0";
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
 document.querySelectorAll('img').forEach(img=>{img.addEventListener('error',()=>{img.classList.add('image-missing');img.alt='Artwork image unavailable — check that the images folder was uploaded with the website.';});});
 const serviceSelect=document.getElementById('service'), estimate=document.getElementById('estimate');
 serviceSelect.addEventListener('change',()=>{const opt=serviceSelect.selectedOptions[0], price=opt?.dataset.price;estimate.textContent=!serviceSelect.value?'Choose a service to see its starting price.':price==='0'?'Price: custom quote confirmed before work begins.':'Starting price: $'+Number(price).toFixed(2)+' · final quote confirmed before work begins.';});
-const accountMessage = document.getElementById('accountMessage');
-const orderHistory = document.getElementById('orderHistory');
-const orderHistoryIntro = document.getElementById('orderHistoryIntro');
-const logoutButton = document.getElementById('logoutButton');
-let currentSession = null;
+document.getElementById('orderForm').addEventListener('submit',e=>{e.preventDefault();let v=id=>document.getElementById(id).value;let opt=serviceSelect.selectedOptions[0];let price=opt?.dataset.price==='0'?'Custom quote':('$'+Number(opt?.dataset.price||0).toFixed(2)+' starting price');let subject=encodeURIComponent('Custom artwork order — '+v('service'));let body=encodeURIComponent('Hello Monopoly Boyz!\n\nName: '+v('name')+'\nBest contact: '+v('contact')+'\nService: '+v('service')+'\nEstimated starting price: '+price+'\nPreferred payment: '+v('payment')+'\nPreferred style: '+v('style')+'\nDesign details: '+v('details')+'\n\nPlease confirm the final quote and payment instructions before I pay. I will attach my reference picture(s).');location.href='mailto:Monopolyboyzgaming@gmail.com?subject='+subject+'&body='+body;});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+  // Public browser credentials only. Replace the URL with the Project URL from Supabase > Project Settings > API.
+  const SUPABASE_URL = 'https://xzujitncldfhziusbfqz.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_yjmX4VliF04rUzEB0KpMSg_VDBeU3o0';
+  const statusEl = document.getElementById('authStatus');
+  const signedInEl = document.getElementById('accountSignedIn');
+  const signedOutEl = document.getElementById('accountSignedOut');
+  const orderLocked = document.getElementById('orderLocked');
+  const orderGrid = document.getElementById('orderGrid');
+  const signupForm = document.getElementById('signupForm');
+  const loginForm = document.getElementById('loginForm');
+  const signupTab = document.getElementById('showSignup');
+  const loginTab = document.getElementById('showLogin');
+  let supabaseClient = null;
+  let currentSession = null;
 
-function showAccountMessage(message) { accountMessage.textContent = message; }
-function escapeHtml(value) { return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
-
-async function refreshOrderHistory() {
-  if (!currentSession) {
-    orderHistoryIntro.textContent = 'Sign in to see orders connected to your account.';
-    orderHistory.innerHTML = '';
+  function message(text, isError=false) {
+    statusEl.textContent = text;
+    statusEl.style.borderLeftColor = isError ? '#ffb020' : 'var(--r)';
+    statusEl.hidden = false;
+  }
+  function setMode(mode) {
+    const signup = mode === 'signup';
+    signupForm.hidden = !signup;
+    loginForm.hidden = signup;
+    signupTab.classList.toggle('active', signup);
+    loginTab.classList.toggle('active', !signup);
+  }
+  function renderSession(session) {
+    currentSession = session;
+    const signedIn = !!session?.user;
+    signedInEl.hidden = !signedIn;
+    signedOutEl.hidden = signedIn;
+    orderLocked.hidden = signedIn;
+    orderGrid.hidden = !signedIn;
+    if (signedIn) document.getElementById('accountEmail').textContent = session.user.email || 'Customer';
+  }
+  if (new URLSearchParams(location.search).get('confirmed') === '1') {
+    message('Email confirmation link opened. If your account is confirmed, log in below to continue.');
+  }
+  if (!window.supabase?.createClient) {
+    message('Customer login could not load. Please refresh this page and try again.', true);
     return;
   }
-  orderHistoryIntro.textContent = 'Your latest order requests:';
-  const { data, error } = await supabaseClient.from('shop_orders')
-    .select('id,service,status,total,created_at')
-    .eq('customer_id', currentSession.user.id)
-    .order('created_at', { ascending: false }).limit(20);
-  if (error) {
-    orderHistory.textContent = 'Could not load orders: ' + error.message;
+  if (SUPABASE_URL.includes('PASTE_YOUR_')) {
+    message('One setup step remains: add your Supabase Project URL to this website before customer accounts can work.');
+    renderSession(null);
     return;
   }
-  if (!data.length) {
-    orderHistory.textContent = 'No orders yet. Submit your first request using the order form.';
+  try {
+    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+      auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true }
+    });
+  } catch (e) {
+    message('Supabase configuration is invalid. Check the Project URL and publishable key.', true);
     return;
   }
-  orderHistory.innerHTML = data.map(order =>
-    '<div class="line"><b>' + escapeHtml(order.service) + '</b><br>Status: ' +
-    escapeHtml(order.status.replaceAll('_',' ')) + '<br><small>' +
-    escapeHtml(new Date(order.created_at).toLocaleString()) +
-    ' · Total: $' + Number(order.total).toFixed(2) + '</small></div>'
-  ).join('');
-}
 
-function applySession(session) {
-  currentSession = session;
-  logoutButton.style.display = session ? 'inline-block' : 'none';
-  document.getElementById('loginButton').style.display = session ? 'none' : 'inline-block';
-  document.getElementById('signupButton').style.display = session ? 'none' : 'inline-block';
-  document.getElementById('accountEmail').disabled = !!session;
-  document.getElementById('accountPassword').disabled = !!session;
-  showAccountMessage(session ? 'Signed in as ' + session.user.email : 'You are not signed in.');
-}
-
-function finishEmailConfirmation(session) {
-  const params = new URLSearchParams(window.location.search);
-  if (!params.has('confirmed')) return;
-  if (!session?.user) {
-    showAccountMessage('Your email link was opened. If confirmation just finished, sign in to continue.');
-    return;
-  }
-  window.history.replaceState({}, document.title, window.location.pathname + '#home');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-  showAccountMessage('Email confirmed — welcome to Monopoly Boyz Customs!');
-}
-
-document.getElementById('signupButton').addEventListener('click', async () => {
-  const email = document.getElementById('accountEmail').value.trim();
-  const password = document.getElementById('accountPassword').value;
-  if (!email || password.length < 8) { showAccountMessage('Enter a valid email and a password with at least 8 characters.'); return; }
-  showAccountMessage('Creating your account…');
-  const { data, error } = await supabaseClient.auth.signUp({
-    email,
-    password,
-    options: { emailRedirectTo: window.location.origin + '/?confirmed=1' }
+  signupTab.addEventListener('click', () => setMode('signup'));
+  loginTab.addEventListener('click', () => setMode('login'));
+  signupForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const button = signupForm.querySelector('button[type="submit"]');
+    button.disabled = true; button.textContent = 'Creating account…';
+    try {
+      const { data, error } = await supabaseClient.auth.signUp({
+        email: document.getElementById('signupEmail').value.trim(),
+        password: document.getElementById('signupPassword').value,
+        options: {
+          data: { full_name: document.getElementById('signupName').value.trim() },
+          emailRedirectTo: `${location.origin}/?confirmed=1`
+        }
+      });
+      if (error) throw error;
+      if (data.session) {
+        message('Your account is ready. You are signed in and can place an order.');
+        renderSession(data.session);
+      } else {
+        message('Account created. Check your inbox (and spam folder) for the confirmation email, then return here and log in.');
+      }
+    } catch (error) {
+      const msg = error?.message || 'Could not create your account.';
+      message(msg.includes('rate') || msg.includes('limit') ? 'Supabase is limiting signup or confirmation emails right now. Wait for the limit window to reset; custom SMTP may be needed for reliable email delivery.' : msg, true);
+    } finally { button.disabled = false; button.textContent = 'Create customer account'; }
   });
-  if (error) { showAccountMessage('Sign-up error: ' + error.message); return; }
-  if (data.session) await applySession(data.session);
-  else showAccountMessage('Account created. Check your email for the confirmation link, then come back and sign in.');
-});
+  loginForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const button = loginForm.querySelector('button[type="submit"]');
+    button.disabled = true; button.textContent = 'Logging in…';
+    try {
+      const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email: document.getElementById('loginEmail').value.trim(),
+        password: document.getElementById('loginPassword').value
+      });
+      if (error) throw error;
+      message('You are signed in. Your order form is now unlocked.');
+      renderSession(data.session);
+    } catch (error) { message(error?.message || 'Unable to log in.', true); }
+    finally { button.disabled = false; button.textContent = 'Log in'; }
+  });
+  document.getElementById('forgotPassword').addEventListener('click', async () => {
+    const email = document.getElementById('loginEmail').value.trim();
+    if (!email) { message('Enter your email address above first, then tap Forgot password.', true); return; }
+    try {
+      const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: `${location.origin}/?reset=1` });
+      if (error) throw error;
+      message('If an account exists for that email, a password reset link has been sent. Check your inbox and spam folder.');
+    } catch (error) { message(error?.message || 'Could not send the reset email.', true); }
+  });
+  document.getElementById('signOutBtn').addEventListener('click', async () => {
+    const { error } = await supabaseClient.auth.signOut();
+    if (error) { message(error.message, true); return; }
+    renderSession(null); setMode('login'); message('You have signed out. Log in again before placing an order.');
+  });
+  supabaseClient.auth.getSession().then(({ data, error }) => {
+    if (error) message(error.message, true);
+    renderSession(data?.session || null);
+  });
+  supabaseClient.auth.onAuthStateChange((_event, session) => renderSession(session));
+  // Defense in depth for the visible order form: a customer must have a live session.
+  document.getElementById('orderForm').addEventListener('submit', (event) => {
+    if (!currentSession?.user) {
+      event.preventDefault();
+      orderGrid.hidden = true; orderLocked.hidden = false;
+      message('Please log in before placing an order.', true);
+      location.hash = '#account';
+    }
+  }, true);
+})();
+</script>
 
-document.getElementById('loginButton').addEventListener('click', async () => {
-  const email = document.getElementById('accountEmail').value.trim();
-  const password = document.getElementById('accountPassword').value;
-  if (!email || !password) { showAccountMessage('Enter your email and password first.'); return; }
-  showAccountMessage('Signing in…');
-  const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-  if (error) { showAccountMessage('Sign-in error: ' + error.message); return; }
-  await applySession(data.session);
-});
-
-logoutButton.addEventListener('click', async () => {
-  const { error } = await supabaseClient.auth.signOut();
-  if (error) { showAccountMessage('Sign-out error: ' + error.message); return; }
-  await applySession(null);
-});
-
-supabaseClient.auth.getSession().then(({ data, error }) => {
-  if (error) showAccountMessage('Session check error: ' + error.message);
-  const session = data?.session ?? null;
-  applySession(session);
-  finishEmailConfirmation(session);
-  refreshOrderHistory();
-});
-supabaseClient.auth.onAuthStateChange((event, session) => {
-  // Keep this callback synchronous. Calling Supabase again from inside the
-  // auth callback can hold the auth lock and leave the page appearing signed out.
-  applySession(session);
-  setTimeout(() => refreshOrderHistory(), 0);
-  if (event === 'SIGNED_IN') finishEmailConfirmation(session);
-});
-
-document.getElementById('orderForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  if (!currentSession) {
-    showAccountMessage('Please create an account or sign in before submitting an order.');
-    document.getElementById('account').scrollIntoView({ behavior: 'smooth' });
-    return;
-  }
-  const v = id => document.getElementById(id).value.trim();
-  const payment = v('payment');
-  if (!['Cash App','PayPal'].includes(payment)) {
-    alert('Please choose Cash App or PayPal. Card checkout is not active yet.');
-    return;
-  }
-  const submitButton = e.submitter;
-  submitButton.disabled = true;
-  submitButton.textContent = 'Submitting…';
-  const payload = {
-    customer_id: currentSession.user.id,
-    service: v('service'),
-    design_details: v('details'),
-    preferred_style: v('style'),
-    contact_info: [currentSession.user.email, v('contact')].filter(Boolean).join(' | '),
-    payment_method: payment
-  };
-  const { error } = await supabaseClient.from('shop_orders').insert(payload);
-  submitButton.disabled = false;
-  submitButton.textContent = 'Continue with order request';
-  if (error) {
-    alert('Order could not be saved: ' + error.message);
-    return;
-  }
-  alert('Your order request was submitted to Monopoly Boyz Customs. The shop will confirm your quote and payment instructions. Please email your reference pictures to Monopolyboyzgaming@gmail.com and include your account email.');
-  document.getElementById('orderForm').reset();
-  estimate.textContent = 'Choose a service to see its starting price.';
-  await refreshOrderHistory();
-});
-</script></body></html>
+</body></html>
