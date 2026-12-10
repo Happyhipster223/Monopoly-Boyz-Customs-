@@ -116,7 +116,7 @@ document.getElementById('signupButton').addEventListener('click', async () => {
   const password = document.getElementById('accountPassword').value;
   if (!email || password.length < 8) { showAccountMessage('Enter a valid email and a password with at least 8 characters.'); return; }
   showAccountMessage('Creating your account…');
-  const { data, error } = await supabaseClient.auth.signUp({ email, password });
+  const { data, error } = await supabaseClient.auth.signUp({\n    email,\n    password,\n    options: { emailRedirectTo: window.location.origin + '/?confirmed=1' }\n  });
   if (error) { showAccountMessage('Sign-up error: ' + error.message); return; }
   if (data.session) await applySession(data.session);
   else showAccountMessage('Account created. Check your email for the confirmation link, then come back and sign in.');
@@ -139,7 +139,7 @@ logoutButton.addEventListener('click', async () => {
 });
 
 supabaseClient.auth.getSession().then(({ data }) => applySession(data.session));
-supabaseClient.auth.onAuthStateChange((_event, session) => { applySession(session); });
+supabaseClient.auth.onAuthStateChange(async (event, session) => {\n  await applySession(session);\n  // After the customer confirms their email, return them to the shop homepage.\n  if (event === 'SIGNED_IN' && new URLSearchParams(window.location.search).has('confirmed')) {\n    window.history.replaceState({}, document.title, window.location.pathname + '#home');\n    window.scrollTo({ top: 0, behavior: 'smooth' });\n    showAccountMessage('Email confirmed — welcome to Monopoly Boyz Customs!');\n  }\n});
 
 document.getElementById('orderForm').addEventListener('submit', async e => {
   e.preventDefault();
