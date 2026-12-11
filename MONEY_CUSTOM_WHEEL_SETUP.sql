@@ -79,22 +79,25 @@ begin
     );
   end if;
 
-  -- Server-side weighted draw. Mega Win (2 custom designs) is intentionally rare.
+  -- Server-side weighted draw: six visible slices, one exact database result.
+  -- Updated odds: 65% total prize outcomes, 35% Win Nothing; Mega Win is 0.1%.
   v_roll := random() * 100;
-  if v_roll < 25 then
+  if v_roll < 15 then
     v_prize := 'Free Banner';
-  elsif v_roll < 50 then
+  elsif v_roll < 30 then
     v_prize := '15% OFF Next Purchase';
-  elsif v_roll < 75 then
+  elsif v_roll < 45 then
     v_prize := '$5 OFF Next Purchase';
-  elsif v_roll < 99.9 then
+  elsif v_roll < 64.9 then
     v_prize := '1 Free Spin';
     update public.mbc_wheel_accounts
       set bonus_spins = bonus_spins + 1, updated_at = v_now
       where user_id = v_user
       returning * into v_state;
-  else
+  elsif v_roll < 65 then
     v_prize := 'MEGA WIN — 2 Custom Designs';
+  else
+    v_prize := 'WIN NOTHING';
   end if;
 
   return jsonb_build_object(
