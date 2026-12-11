@@ -10,7 +10,8 @@
 h1{letter-spacing:0;text-shadow:3px 3px 0 #080808,5px 5px 0 #8c0010,0 0 24px #ed102688}
 h2{text-shadow:2px 2px 0 #080808,3px 3px 0 #79000b}
 #smokeIntro{position:fixed;inset:0;z-index:99;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at center,#280008 0%,#080808 58%,#000 100%);animation:introFade 1s ease 3.15s forwards;pointer-events:none}
-#smokeIntro .intro-logo{position:relative;z-index:2;display:block;width:min(82vw,680px);max-height:76vh;height:auto;object-fit:contain;padding:18px;filter:drop-shadow(0 0 18px #ed1026aa) drop-shadow(0 8px 22px #000);animation:titleRise 2.6s ease both}
+#smokeIntro .intro-title{position:relative;z-index:2;padding:24px;text-align:center;font-family:'Rubik Wet Paint',Impact,'Arial Black',sans-serif;font-size:clamp(42px,10vw,104px);line-height:.95;color:#ed1026;letter-spacing:1px;-webkit-text-stroke:1px #050505;text-shadow:3px 3px 0 #050505,6px 6px 0 #78000b,0 0 25px #ff102d,0 0 55px #8d0012;animation:titleRise 2.6s ease both}
+#smokeIntro .intro-title span{display:block;color:#080808;-webkit-text-stroke:1.5px #ed1026;text-shadow:2px 2px 0 #ed1026,0 0 24px #ed1026}
 .smoke-cloud{position:absolute;inset:-30%;opacity:.72;filter:blur(22px);background:
 radial-gradient(ellipse at 18% 72%,#aaa 0%,#5558 10%,transparent 28%),
 radial-gradient(ellipse at 78% 32%,#777 0%,#3339 12%,transparent 30%),
@@ -20,12 +21,29 @@ radial-gradient(ellipse at 42% 20%,#ddd5 0%,transparent 24%);animation:smokeDrif
 @keyframes smokeDrift{0%{translate:-5% 4%;scale:.95;filter:blur(25px)}100%{translate:6% -5%;scale:1.12;filter:blur(34px)}}
 @keyframes titleRise{0%{opacity:0;transform:translateY(35px) scale(.88);filter:blur(12px)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
 @keyframes introFade{to{opacity:0;visibility:hidden}}
-@media(prefers-reduced-motion:reduce){#smokeIntro,.smoke-cloud,.intro-title,.intro-logo{animation:none!important}#smokeIntro{display:none}}
+@media(prefers-reduced-motion:reduce){#smokeIntro,.smoke-cloud,.intro-title{animation:none!important}#smokeIntro{display:none}}
 
 .authWrap{max-width:760px;margin:28px auto 0}.authCard{background:#151515;border:1px solid #3b2528;border-top:3px solid var(--r);padding:24px}.authTabs{display:flex;gap:10px;margin-bottom:18px}.authTabs button{flex:1;background:#242424;color:#eee;border:1px solid #444;padding:12px;font-weight:900;cursor:pointer}.authTabs button.active{background:var(--r);border-color:var(--r)}.authForm{display:grid;gap:12px}.authForm[hidden]{display:none}.authMessage{padding:12px;background:#211114;border-left:3px solid var(--r);color:#eee;line-height:1.5;margin:12px 0}.authActions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}.authLink{background:none;border:0;color:#ff6978;text-decoration:underline;cursor:pointer;padding:8px 0;font:inherit}.accountStatus{color:#bbb;font-size:13px;line-height:1.6}.accountStatus strong{color:#fff}.orderLocked{border:1px solid #6a1722;background:#1c0d10;padding:20px;margin:24px 0;line-height:1.7}.orderLocked a{color:#ff6978;font-weight:bold}.accountNav{color:#ff6978!important}
+
+/* MONEY CUSTOM WHEEL */
+.wheel-section{background:radial-gradient(ellipse at 50% 42%,#39000b 0%,#130307 42%,#080808 78%);position:relative;overflow:hidden}
+.wheel-section:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 15% 20%,#7773,transparent 28%),radial-gradient(ellipse at 85% 75%,#a0001b55,transparent 35%);filter:blur(24px);pointer-events:none}
+.wheel-wrap{position:relative;z-index:1;max-width:850px;margin:26px auto 0;padding:24px;background:linear-gradient(145deg,#1d1d1d,#090909 55%,#260008);border:1px solid #76202b;box-shadow:0 0 35px #ed102633, inset 0 0 24px #000;border-radius:18px;text-align:center}
+.wheel-brand{font-family:'Rubik Wet Paint',Impact,sans-serif;color:#ff243c;font-size:clamp(25px,5vw,42px);text-shadow:3px 3px #000,0 0 18px #ed1026;letter-spacing:1px;margin:0 0 8px}
+.wheel-sub{color:#ddd;font-size:13px;line-height:1.6;margin:0 auto 20px;max-width:550px}
+.wheel-stage{position:relative;width:min(82vw,390px);aspect-ratio:1;margin:0 auto 20px;filter:drop-shadow(0 0 18px #ed102655)}
+.wheel-pointer{position:absolute;z-index:3;top:-9px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:17px solid transparent;border-right:17px solid transparent;border-top:0;border-bottom:34px solid #fff;filter:drop-shadow(0 3px 3px #000)}
+.wheel-disc{position:absolute;inset:8px;border:8px solid #d7b46a;border-radius:50%;background:conic-gradient(from -22.5deg,#ed1026 0 45deg,#171717 45deg 90deg,#9d071a 90deg 135deg,#242424 135deg 180deg,#ed1026 180deg 225deg,#171717 225deg 270deg,#9d071a 270deg 315deg,#242424 315deg 360deg);box-shadow:inset 0 0 0 3px #080808,0 0 0 4px #090909;transition:transform 5s cubic-bezier(.12,.72,.08,1);overflow:hidden}
+.wheel-disc:after{content:"";position:absolute;inset:39%;border-radius:50%;background:radial-gradient(circle,#f7d98c,#8b0012 72%,#080808 74%);border:4px solid #f5d68b;box-shadow:0 0 18px #000}
+.wheel-label{position:absolute;left:50%;top:50%;width:42%;transform-origin:0 0;color:#fff;font-size:clamp(9px,2.2vw,12px);font-weight:900;text-shadow:1px 2px 2px #000;text-align:center;line-height:1.15}
+.wheel-label:nth-child(1){transform:rotate(0deg) translate(9px,-50%)}.wheel-label:nth-child(2){transform:rotate(45deg) translate(9px,-50%)}.wheel-label:nth-child(3){transform:rotate(90deg) translate(9px,-50%)}.wheel-label:nth-child(4){transform:rotate(135deg) translate(9px,-50%)}.wheel-label:nth-child(5){transform:rotate(180deg) translate(9px,-50%)}.wheel-label:nth-child(6){transform:rotate(225deg) translate(9px,-50%)}.wheel-label:nth-child(7){transform:rotate(270deg) translate(9px,-50%)}.wheel-label:nth-child(8){transform:rotate(315deg) translate(9px,-50%)}
+.wheel-center{position:absolute;z-index:2;inset:39%;display:grid;place-items:center;border-radius:50%;font-family:'Rubik Wet Paint',Impact,sans-serif;color:#fff;font-size:clamp(11px,2.8vw,17px);text-shadow:1px 2px #000;pointer-events:none}
+.wheel-meta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}.wheel-pill{border:1px solid #65202a;background:#090909;padding:9px 13px;border-radius:999px;color:#eee;font-size:12px}.wheel-action{min-width:190px;border-radius:5px;box-shadow:0 0 18px #ed102655}.wheel-action:disabled{opacity:.5;cursor:not-allowed}.wheel-result{min-height:28px;margin:16px auto 0;color:#ff6576;font-weight:900;font-size:18px}.wheel-note{font-size:11px;color:#aaa;line-height:1.6;max-width:600px;margin:12px auto 0}
+@media(max-width:520px){.wheel-wrap{padding:18px 10px}.wheel-stage{width:min(84vw,340px)}}
+
 </style></head><body>
-<div id="smokeIntro" aria-label="Monopoly Boyz Custom Art Work Shop"><div class="smoke-cloud"></div><div class="smoke-cloud two"></div><img class="intro-logo" src="monopoly-boyz-customs-main-logo.png" alt="Monopoly Boyz Customs logo"></div>
-<header><div class="wrap"><nav><a class="brand" href="#home" aria-label="Monopoly Boyz Customs home"><img class="brand-logo" src="monopoly-boyz-customs-main-logo.png" alt="Monopoly Boyz Customs logo"></a><div class="links"><a href="#services">Services</a><a href="#work">Portfolio</a><a href="#order">Order</a><a class="accountNav" href="#account">Account</a><a id="adminNav" href="#admin" hidden>Admin</a></div></nav></div></header>
+<div id="smokeIntro" aria-label="Monopoly Boyz Custom Art Work Shop"><div class="smoke-cloud"></div><div class="smoke-cloud two"></div><div class="intro-title">MONOPOLY<span>BOYZ</span></div></div>
+<header><div class="wrap"><nav><a class="brand" href="#home" aria-label="Monopoly Boyz Customs home"><img class="brand-logo" src="monopoly-boyz-customs-main-logo.png" alt="Monopoly Boyz Customs logo"></a><div class="links"><a href="#services">Services</a><a href="#work">Portfolio</a><a href="#order">Order</a><a href="#money-wheel">Rewards</a><a class="accountNav" href="#account">Account</a><a id="adminNav" href="#admin" hidden>Admin</a></div></nav></div></header>
 <main id="home"><section class="hero"><div class="wrap heroGrid"><div><div class="eyebrow">Custom designs · Made to stand out</div><h1>MONOPOLY <span>BOYZ</span><br>ART SHOP</h1><p>One vision. Your style. Custom cover art, gaming banners, decals and logos made around the look you want. Bring your idea — we’ll bring it to life.</p><a class="btn" href="#order">Start an order</a></div><img class="hero-art" src="monopoly-boyz-feature.png" alt="Monopoly Boyz red and black featured artwork"></div></section>
 <section id="services"><div class="wrap"><div class="eyebrow">What we create</div><h2>Pick your <span>custom</span></h2><p class="muted">Every design is custom-made around your requested style, colors, images and wording. Prices are starting prices; detailed work may require a quote.</p><div class="services">
 <article class="service"><div class="eyebrow">01 · Branding</div><h3>Custom logos</h3><div class="price">From $15</div><p>Personal logos, crew branding, business marks and custom text designs.</p></article>
@@ -37,6 +55,9 @@ radial-gradient(ellipse at 42% 20%,#ddd5 0%,transparent 24%);animation:smokeDrif
 <section class="dark" id="work"><div class="wrap"><div class="eyebrow">Past design inspiration</div><h2>The <span>portfolio</span></h2><p class="muted">A look at the styles and artwork direction. Your order will be designed to your own brief.</p><div class="gallery"><figure><img src="monopoly-boyz-feature.png" alt="Monopoly Boyz featured red noir artwork" loading="lazy"><figcaption>MONOPOLY BOYZ · FEATURED RED NOIR ARTWORK<span class="work-price">Custom cover art · from $20</span></figcaption></figure><figure><img src="portfolio-01.jpeg" alt="Custom art example 1" loading="lazy"><figcaption>MONOPOLY BOYZ · CUSTOM COVER ART #01 · FROM $20</figcaption></figure><figure><img src="portfolio-02.jpeg" alt="Custom art example 2" loading="lazy"><figcaption>MONOPOLY BOYZ · CUSTOM COVER ART #02 · FROM $20</figcaption></figure><figure><img src="portfolio-03.jpeg" alt="Custom art example 3" loading="lazy"><figcaption>MONOPOLY BOYZ · CUSTOM COVER ART #03 · FROM $20</figcaption></figure><figure><img src="portfolio-04.webp" alt="Custom art example 4" loading="lazy"><figcaption>MONOPOLY BOYZ · CUSTOM COVER ART #04 · FROM $20</figcaption></figure><figure><img src="portfolio-05.webp" alt="Custom art example 5" loading="lazy"><figcaption>MONOPOLY BOYZ · CUSTOM COVER ART #05 · FROM $20</figcaption></figure><figure><img src="portfolio-06.jpeg" alt="Custom art example 6" loading="lazy"><figcaption>MONOPOLY BOYZ · CUSTOM COVER ART #06 · FROM $20</figcaption></figure><figure><img src="portfolio-07.webp" alt="Custom art example 7" loading="lazy"><figcaption>MONOPOLY BOYZ · CUSTOM LOGO DESIGN #07 · FROM $15</figcaption></figure><figure><img src="portfolio-08.jpeg" alt="Custom art example 8" loading="lazy"><figcaption>MONOPOLY BOYZ · CUSTOM LOGO DESIGN #08 · FROM $15</figcaption></figure><figure><img src="portfolio-09.jpeg" alt="Custom art example 9" loading="lazy"><figcaption>MONOPOLY BOYZ · CUSTOM LOGO DESIGN #09 · FROM $15</figcaption></figure><figure><img src="portfolio-10.jpeg" alt="Custom art example 10" loading="lazy"><figcaption>MONOPOLY BOYZ · GAMING BANNER DESIGN #10 · QUOTE</figcaption></figure><figure><img src="portfolio-11.webp" alt="Snow City color portrait artwork" loading="lazy"><figcaption>Snow City · Color Character Artwork<span class="work-price">Custom artwork · portfolio</span></figcaption></figure><figure><img src="portfolio-12.jpeg" alt="Snow City monochrome street portrait" loading="lazy"><figcaption>Snow City · Black & White Street Portrait<span class="work-price">Custom artwork · portfolio</span></figcaption></figure><figure><img src="portfolio-13.jpeg" alt="Snow City portrait with white SUV" loading="lazy"><figcaption>Snow City · White SUV Portrait<span class="work-price">Custom artwork · portfolio</span></figcaption></figure><figure><img src="portfolio-14.webp" alt="Snow City rainy street portrait" loading="lazy"><figcaption>Snow City · Rainy Night Street Portrait<span class="work-price">Custom artwork · portfolio</span></figcaption></figure><figure><img src="portfolio-15.webp" alt="Custom duo character portrait" loading="lazy"><figcaption>Custom Character Artwork · Duo Portrait<span class="work-price">Custom artwork · portfolio</span></figcaption></figure></div><div class="concepts-head"><div class="eyebrow">Fresh visual directions</div><h2>Cover art <span>concepts</span></h2><p class="muted">Original Monopoly Boyz sample concepts to help you choose a direction. These are examples, not completed customer orders.</p></div><div class="gallery concepts"><figure><img src="concept-cover-01.jpg" alt="Dark red recording studio cover art concept" loading="lazy"><figcaption>STUDIO / MUSIC COVER CONCEPT<span class="work-price">Cover art · from $20</span></figcaption></figure><figure><img src="concept-cover-02.jpg" alt="Black muscle car and rainy city cover art concept" loading="lazy"><figcaption>NIGHT DRIVE COVER CONCEPT<span class="work-price">Cover art · from $20</span></figcaption></figure><figure><img src="concept-cover-03.jpg" alt="Dark jeweled crown and smoke cover art concept" loading="lazy"><figcaption>CROWN / LUXURY COVER CONCEPT<span class="work-price">Cover art · from $20</span></figcaption></figure></div></div></section>
 <section><div class="wrap"><div class="eyebrow">Simple from start to finish</div><h2>How it <span>works</span></h2><div class="steps"><article class="step"><b>01</b><h3>Send your idea</h3><p>Tell us what you want, the words, colors, size and overall vibe.</p></article><article class="step"><b>02</b><h3>Share references</h3><p>Send your main picture and examples of the style you want.</p></article><article class="step"><b>03</b><h3>Preview</h3><p>Request a $5 preview. If you decline after seeing it, the fee is refundable.</p></article><article class="step"><b>04</b><h3>Approve & continue</h3><p>Confirm the final price and payment details before the full project continues.</p></article></div></div></section>
 <section class="dark" id="account"><div class="wrap"><div class="eyebrow">Customer account</div><h2>Sign in <span>or join</span></h2><p class="muted">Create a customer account to place an order, or sign in to continue. Your account is used for customer access to the shop.</p><div class="authWrap"><div class="authCard"><div id="authStatus" class="authMessage" role="status" aria-live="polite">Connect your Supabase project to enable customer accounts.</div><div id="accountSignedIn" hidden><p class="accountStatus">Signed in as <strong id="accountEmail"></strong></p><div class="authActions"><button id="signOutBtn" class="btn" type="button">Sign out</button><a class="authLink" href="#order">Continue to order</a></div></div><div id="accountSignedOut"><div class="authTabs"><button id="showSignup" class="active" type="button">Create account</button><button id="showLogin" type="button">Log in</button></div><form id="signupForm" class="authForm"><label for="signupName">Name</label><input id="signupName" autocomplete="name" required placeholder="Your name"><label for="signupEmail">Email</label><input id="signupEmail" type="email" autocomplete="email" required placeholder="you@example.com"><label for="signupPassword">Password</label><input id="signupPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="At least 8 characters"><button class="btn" type="submit">Create customer account</button></form><form id="loginForm" class="authForm" hidden><label for="loginEmail">Email</label><input id="loginEmail" type="email" autocomplete="email" required placeholder="you@example.com"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Your password"><button class="btn" type="submit">Log in</button><button id="forgotPassword" class="authLink" type="button">Forgot password?</button></form></div></div></div></div></section>
+
+<section class="wheel-section" id="money-wheel"><div class="wrap"><div class="eyebrow">Customer rewards</div><h2>Spin to <span>win</span></h2><div class="wheel-wrap"><h3 class="wheel-brand">MONEY CUSTOM WHEEL</h3><p class="wheel-sub">Your chance to win shop rewards. New accounts start with 3 free spins, then receive 1 free spin every 24 hours.</p><div class="wheel-stage"><div class="wheel-pointer"></div><div class="wheel-disc" id="wheelDisc"><span class="wheel-label">FREE<br>BANNER</span><span class="wheel-label">15%<br>OFF</span><span class="wheel-label">$5<br>OFF</span><span class="wheel-label">1 FREE<br>SPIN</span><span class="wheel-label">MEGA<br>WIN</span><span class="wheel-label">FREE<br>BANNER</span><span class="wheel-label">15%<br>OFF</span><span class="wheel-label">$5<br>OFF</span></div><div class="wheel-center">MBC</div></div><div class="wheel-meta"><span class="wheel-pill" id="wheelSpins">Free spins: Sign in</span><span class="wheel-pill" id="wheelTimer">Next spin: —</span></div><button class="btn wheel-action" id="spinWheelBtn" type="button" disabled>Sign in to spin</button><div class="wheel-result" id="wheelResult" role="status" aria-live="polite"></div><p class="wheel-note">Prizes are selected securely by the shop database. Mega Win is a rare prize. One spin is available per 24 hours after your 3 welcome spins, unless you win a bonus spin.</p></div></div></section>
+
 <section class="dark" id="admin" hidden><div class="wrap"><div class="eyebrow">Private shop controls</div><h2>Admin <span>dashboard</span></h2><div class="panel"><h3>Administrator access active</h3><p class="muted">Signed in as the shop administrator. Customer accounts do not receive this section.</p><p>Customer order requests are currently sent by email, so they will appear in the shop inbox rather than in a stored order queue. A database-backed order manager can be added as a separate upgrade.</p><a class="btn" href="mailto:Monopolyboyzgaming@gmail.com?subject=Monopoly%20Boyz%20Shop%20Admin">Open shop email</a></div></div></section>
 <section class="dark" id="order"><div class="wrap"><div class="eyebrow">Let's create something</div><h2>Place an <span>order</span></h2><p class="muted">Send your preferred style, the main picture you want us to use and what you want it to look like. We’ll send you a preview. If you like it, we can continue from there.</p><div id="orderLocked" class="orderLocked">You must <a href="#account">create a customer account or log in</a> before placing an order. After signing in, this order form will unlock.</div><div id="orderGrid" class="orderGrid" hidden><aside class="panel"><h3>Contact & payment</h3><div class="line"><b>Email</b><br><a href="mailto:Monopolyboyzgaming@gmail.com">Monopolyboyzgaming@gmail.com</a></div><div class="line"><b>Starting prices</b><br>Logos $15 · Cover art $20 · Gaming decals $7.25</div><div class="line"><b>Preview</b><br>$5 — refundable if you decide not to continue after reviewing it.</div><div class="pay"><div><b>PayPal</b><p class="muted">Scan the QR code to pay your $5 preview fee.</p><img class="paypalqr" src="paypal-qr.png" alt="Monopoly Boyz PayPal payment QR code"><p class="muted">Please confirm the recipient shown in PayPal before sending.</p></div><div><b>Cash App</b><p class="muted">Pay securely through Cash App:</p><p><a href="https://cash.app/$MonopolyBoii007" target="_blank" rel="noopener">$MonopolyBoii007 — Pay with Cash App</a></p></div><div><b>Card checkout</b><p class="coming">Card Checkout For Square Soon</p><p class="muted">Card payments are not active yet. Square checkout will be added when the payment link is ready.</p></div></div><div class="notice"><b>Order & payment:</b> Your request opens a prefilled email and is not submitted until you press Send. Attach your reference pictures. Pay through Cash App or PayPal only after the shop confirms your quote and payment amount. Card checkout is not live yet; a Square or Stripe checkout link is needed to activate it.</div><p class="muted">Only pay through a payment link confirmed by the shop.</p></aside>
 <div class="panel"><h3>Tell us what you want</h3><form id="orderForm"><div class="row"><div><label for="name">Name / username</label><input id="name" required></div><div><label for="contact">Best contact</label><input id="contact" placeholder="Email or social handle"></div></div><div><label for="service">Service</label><select id="service" required><option value="">Choose one</option><option value="Custom logo" data-price="15">Custom logo — from $15</option><option value="Album / cover art" data-price="20">Album / cover art — from $20</option><option value="Gaming decal" data-price="7.25">Gaming decal — $7.25</option><option value="Gaming banner" data-price="0">Gaming banner — quote</option><option value="Other custom artwork" data-price="0">Other custom artwork — quote</option><option value="$5 preview request" data-price="5">$5 preview request</option></select><p id="estimate" class="muted" aria-live="polite">Choose a service to see its starting price.</p></div><div><label for="payment">Preferred payment method</label><select id="payment"><option>Cash App</option><option>PayPal</option><option>Card checkout (link required)</option></select></div><div><label for="style">Preferred style</label><input id="style" required placeholder="Example: red and black, glossy, graffiti..."></div><div><label for="details">Describe your design</label><textarea id="details" required placeholder="Words, colors, effects, main picture and how you want it to look..."></textarea></div><button class="btn" type="submit">Continue with order request</button><p class="muted" style="font-size:12px">This opens a prefilled email. Your request is sent only after you press Send. Attach your image references to that email.</p></form></div></div></div></section></main>
@@ -67,6 +88,12 @@ document.getElementById('orderForm').addEventListener('submit',e=>{e.preventDefa
   const ADMIN_EMAIL = 'monopolykash0@gmail.com';
   const adminNav = document.getElementById('adminNav');
   const adminSection = document.getElementById('admin');
+  const spinButton = document.getElementById('spinWheelBtn');
+  const wheelDisc = document.getElementById('wheelDisc');
+  const wheelSpins = document.getElementById('wheelSpins');
+  const wheelTimer = document.getElementById('wheelTimer');
+  const wheelResult = document.getElementById('wheelResult');
+  let wheelCountdown = null;
 
   function message(text, isError=false) {
     statusEl.textContent = text;
@@ -88,8 +115,65 @@ document.getElementById('orderForm').addEventListener('submit',e=>{e.preventDefa
     orderLocked.hidden = signedIn;
     orderGrid.hidden = !signedIn;
     if (signedIn) document.getElementById('accountEmail').textContent = session.user.email || 'Customer';
+    spinButton.disabled = !signedIn;
+    spinButton.textContent = signedIn ? 'SPIN THE WHEEL' : 'Sign in to spin';
+    if (signedIn) loadWheelStatus(); else { wheelSpins.textContent = 'Free spins: Sign in'; wheelTimer.textContent = 'Next spin: —'; wheelResult.textContent = ''; if (wheelCountdown) clearInterval(wheelCountdown); }
     checkAdmin(session);
   }
+
+  function startWheelCountdown(seconds) {
+    if (wheelCountdown) clearInterval(wheelCountdown);
+    let left = Math.max(0, Number(seconds) || 0);
+    const paint = () => {
+      if (left <= 0) { wheelTimer.textContent = 'Next spin: Ready'; spinButton.disabled = !currentSession?.user; if (wheelCountdown) clearInterval(wheelCountdown); return; }
+      const h = Math.floor(left / 3600), m = Math.floor((left % 3600) / 60), sec = left % 60;
+      wheelTimer.textContent = `Next spin: ${h}h ${m}m ${sec}s`;
+      left--;
+    };
+    paint(); wheelCountdown = setInterval(paint, 1000);
+  }
+  async function loadWheelStatus() {
+    if (!supabaseClient || !currentSession?.user) return;
+    try {
+      const { data, error } = await supabaseClient.rpc('mbc_get_money_custom_wheel_status');
+      if (error) throw error;
+      const welcome = Number(data.welcome_spins_remaining || 0), bonus = Number(data.bonus_spins || 0);
+      wheelSpins.textContent = `Welcome spins: ${welcome} · Bonus spins: ${bonus}`;
+      spinButton.disabled = !data.can_spin;
+      spinButton.textContent = data.can_spin ? 'SPIN THE WHEEL' : 'SPIN UNLOCKS IN 24 HOURS';
+      startWheelCountdown(data.remaining_seconds || 0);
+    } catch (error) {
+      wheelSpins.textContent = 'Wheel setup required';
+      wheelTimer.textContent = 'Run MONEY_CUSTOM_WHEEL_SETUP.sql';
+      spinButton.disabled = true;
+      wheelResult.textContent = 'The wheel database setup must be completed by the shop owner.';
+    }
+  }
+  spinButton.addEventListener('click', async () => {
+    if (!currentSession?.user || !supabaseClient) { wheelResult.textContent = 'Please sign in first.'; return; }
+    spinButton.disabled = true; spinButton.textContent = 'SPINNING…'; wheelResult.textContent = '';
+    try {
+      const { data, error } = await supabaseClient.rpc('mbc_spin_money_custom_wheel');
+      if (error) throw error;
+      if (!data.ok) {
+        wheelResult.textContent = data.message || 'Your next spin is not ready.';
+        await loadWheelStatus(); return;
+      }
+      const prize = data.prize;
+      // Visual animation is decorative; the database has already chosen the authoritative prize.
+      const target = prize.includes('MEGA') ? 4 : prize.includes('Banner') ? 0 : prize.includes('15%') ? 1 : prize.includes('$5') ? 2 : 3;
+      const current = Number(wheelDisc.dataset.rotation || 0);
+      const segmentCenter = target * 45 + 22.5;
+      const rotation = Math.ceil(current / 360) * 360 + 360 * 6 + (360 - segmentCenter);
+      wheelDisc.style.transform = `rotate(${rotation}deg)`; wheelDisc.dataset.rotation = String(rotation);
+      await new Promise(resolve => setTimeout(resolve, 5200));
+      wheelResult.textContent = `YOU WON: ${prize}!`;
+      await loadWheelStatus();
+    } catch (error) {
+      wheelResult.textContent = error?.message || 'The spin could not be completed. Please try again.';
+      await loadWheelStatus();
+    }
+  });
 
   async function checkAdmin(session) {
     // Email comparison only controls visibility; database role + RLS is the authorization source.
@@ -99,10 +183,7 @@ document.getElementById('orderForm').addEventListener('submit',e=>{e.preventDefa
       const { data, error } = await supabaseClient.from('mbc_profiles').select('role').eq('id', session.user.id).maybeSingle();
       if (error) throw error;
       if (data?.role === 'admin') { adminNav.hidden = false; adminSection.hidden = false; }
-} catch (e) {
-  console.error('Admin verification error:', e);
-  message('Admin verification failed: ' + e.message, true);
-}
+    } catch (e) { message('Signed in, but admin access is not enabled yet. Complete the Supabase admin setup steps in ADMIN_SETUP.sql.', true); }
   }
 
   if (new URLSearchParams(location.search).get('confirmed') === '1') {
