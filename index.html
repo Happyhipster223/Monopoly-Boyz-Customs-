@@ -10,6 +10,7 @@
 h1{letter-spacing:0;text-shadow:3px 3px 0 #080808,5px 5px 0 #8c0010,0 0 24px #ed102688}
 h2{text-shadow:2px 2px 0 #080808,3px 3px 0 #79000b}
 #smokeIntro{position:fixed;inset:0;z-index:99;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at center,#280008 0%,#080808 58%,#000 100%);animation:introFade 1s ease 3.15s forwards;pointer-events:none}
+#smokeIntro .intro-logo{position:relative;z-index:2;display:block;width:min(76vw,560px);max-height:48vh;object-fit:contain;padding:10px;filter:drop-shadow(0 0 18px #ed1026) drop-shadow(0 0 38px #8d0012);animation:titleRise 2.6s ease both}
 #smokeIntro .intro-title{position:relative;z-index:2;padding:24px;text-align:center;font-family:'Rubik Wet Paint',Impact,'Arial Black',sans-serif;font-size:clamp(42px,10vw,104px);line-height:.95;color:#ed1026;letter-spacing:1px;-webkit-text-stroke:1px #050505;text-shadow:3px 3px 0 #050505,6px 6px 0 #78000b,0 0 25px #ff102d,0 0 55px #8d0012;animation:titleRise 2.6s ease both}
 #smokeIntro .intro-title span{display:block;color:#080808;-webkit-text-stroke:1.5px #ed1026;text-shadow:2px 2px 0 #ed1026,0 0 24px #ed1026}
 .smoke-cloud{position:absolute;inset:-30%;opacity:.72;filter:blur(22px);background:
@@ -42,7 +43,7 @@ radial-gradient(ellipse at 42% 20%,#ddd5 0%,transparent 24%);animation:smokeDrif
 @media(max-width:520px){.wheel-wrap{padding:18px 10px}.wheel-stage{width:min(84vw,340px)}}
 
 </style></head><body>
-<div id="smokeIntro" aria-label="Monopoly Boyz Custom Art Work Shop"><div class="smoke-cloud"></div><div class="smoke-cloud two"></div><div class="intro-title">MONOPOLY<span>BOYZ</span></div></div>
+<div id="smokeIntro" aria-hidden="true"><div class="smoke-cloud"></div><div class="smoke-cloud two"></div><img class="intro-logo" src="monopoly-boyz-customs-main-logo.png" alt=""></div>
 <header><div class="wrap"><nav><a class="brand" href="#home" aria-label="Monopoly Boyz Customs home"><img class="brand-logo" src="monopoly-boyz-customs-main-logo.png" alt="Monopoly Boyz Customs logo"></a><div class="links"><a href="#services">Services</a><a href="#work">Portfolio</a><a href="#order">Order</a><a href="#money-wheel">Rewards</a><a class="accountNav" href="#account">Account</a><a id="adminNav" href="#admin" hidden>Admin</a><a id="adminSettingsNav" href="#admin-settings" hidden>Settings</a></div></nav></div></header>
 <main id="home"><section class="hero"><div class="wrap heroGrid"><div><div class="eyebrow">Custom designs · Made to stand out</div><img class="hero-main-logo" src="monopoly-boyz-customs-main-logo.png" alt="Monopoly Boyz Customs main logo"><h1>MONOPOLY <span>BOYZ</span><br>ART SHOP</h1><p>One vision. Your style. Custom cover art, gaming banners, decals and logos made around the look you want. Bring your idea — we’ll bring it to life.</p><a class="btn" href="#order">Start an order</a></div><img class="hero-art" src="monopoly-boyz-feature.png" alt="Monopoly Boyz red and black featured artwork"></div></section>
 <section id="services"><div class="wrap"><div class="eyebrow">What we create</div><h2>Pick your <span>custom</span></h2><p class="muted">Every design is custom-made around your requested style, colors, images and wording. Prices are starting prices; detailed work may require a quote.</p><div class="services">
