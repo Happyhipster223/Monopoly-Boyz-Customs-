@@ -99,7 +99,10 @@ document.getElementById('orderForm').addEventListener('submit',e=>{e.preventDefa
       const { data, error } = await supabaseClient.from('mbc_profiles').select('role').eq('id', session.user.id).maybeSingle();
       if (error) throw error;
       if (data?.role === 'admin') { adminNav.hidden = false; adminSection.hidden = false; }
-    } catch (e) { message('Signed in, but admin access is not enabled yet. Complete the Supabase admin setup steps in ADMIN_SETUP.sql.', true); }
+} catch (e) {
+  console.error('Admin verification error:', e);
+  message('Admin verification failed: ' + e.message, true);
+}
   }
 
   if (new URLSearchParams(location.search).get('confirmed') === '1') {
