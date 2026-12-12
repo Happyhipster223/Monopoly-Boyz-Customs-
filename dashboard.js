@@ -54,4 +54,47 @@ if(admin){
  async function check(session){const u=session?.user;if(!u){$('#adminNav').hidden=true;$('#adminSettingsNav').hidden=true;return;}const r=await db.from('mbc_profiles').select('role').eq('id',u.id).maybeSingle();const ok=!r.error&&r.data?.role==='admin';$('#adminNav').hidden=!ok;$('#adminSettingsNav').hidden=!ok;$('#customerSettingsNav').hidden=false;$('#mbcAdminEmail').textContent=ok?(u.email||'Admin'): 'Not verified';if(ok){$('#admin').hidden=false;$('#admin-settings').hidden=false;refresh();loadArt();loadDiscounts();}}
  db.auth.getSession().then(({data})=>check(data?.session));db.auth.onAuthStateChange((_e,s)=>check(s));
 }
+
+  const profileForm=$('#customerProfileForm');
+  if(profileForm&&!$('#mbcAvatarFile')){
+    const block=document.createElement('div');block.className='mbc-avatar-box';
+    block.innerHTML='<img id="mbcAvatarPreview" alt="Profile picture"><div><label for="mbcAvatarFile">Profile picture</label><input id="mbcAvatarFile" type="file" accept="image/png,image/jpeg,image/webp"><button id="mbcAvatarUpload" class="btn secondary-btn" type="button">Upload picture</button><p id="mbcAvatarMsg" class="settings-message"></p></div>';
+    profileForm.prepend(block);
+  }
+  $('#mbcAvatarUpload')?.addEventListener('click',async()=>{
+    const file=$('#mbcAvatarFile').files[0],out=$('#mbcAvatarMsg');
+    if(!file){out.textContent='Choose an image first.';return;}
+    if(file.size>5242880){out.textContent='Choose an image under 5 MB.';return;}
+    const {data:{user}}=await db.auth.getUser();if(!user){out.textContent='Sign in first.';return;}
+    out.textContent='Uploading…';const ext=(file.name.split('.').pop()||'jpg').toLowerCase(),path=user.id+'/profile-'+Date.now()+'.'+ext;
+    const up=await db.storage.from('mbc-avatars').upload(path,file,{upsert:false,contentType:file.type});
+    if(up.error){out.textContent=up.error.message;return;}
+    const url=db.storage.from('mbc-avatars').getPublicUrl(path).data.publicUrl;
+    const save=await db.auth.updateUser({data:{...(user.user_metadata||{}),avatar_url:url}});
+    if(save.error){out.textContent=save.error.message;return;}
+    $('#mbcAvatarPreview').src=url;out.textContent='Profile picture updated.';
+  });
+  db.auth.getUser().then(({data})=>{const url=data?.user?.user_metadata?.avatar_url;if(url&&$('#mbcAvatarPreview'))$('#mbcAvatarPreview').src=url;});
+  const originalRpc=db.rpc.bind(db);
+  db.rpc=async(name,args)=>{
+    const result=await originalRpc(name,args);
+    if(name==='mbc_spin_money_custom_wheel'&&!result.error&&result.data?.ok){
+      const {data:{user}}=await db.auth.getUser();
+      if(user) await db.from('mbc_wheel_history').insert({customer_id:user.id,customer_email:user.email||null,prize:result.data.prize,spin_source:result.data.spin_source});
+    }
+    return result;
+  };
+  const rewardsPanel=$('[data-panel="rewards"]');
+  if(rewardsPanel&&!$('#mbcWheelHistory')){
+    const box=document.createElement('div');box.className='mbc-card';box.innerHTML='<h3>Customer prize history</h3><p>Recent prizes returned by the secure Money Custom Wheel.</p><div id="mbcWheelHistory">Loading prize history…</div>';
+    rewardsPanel.append(box);
+  }
+  async function loadWheelHistory(){
+    const box=$('#mbcWheelHistory');if(!box)return;
+    const {data,error}=await db.from('mbc_wheel_history').select('customer_email,prize,spin_source,created_at').order('created_at',{ascending:false}).limit(100);
+    if(error){box.textContent='Run MBC_DASHBOARD_SETUP.sql to enable prize history. '+error.message;return;}
+    box.replaceChildren();if(!data?.length){box.textContent='No recorded prizes yet.';return;}
+    data.forEach(item=>{const p=document.createElement('p');p.className='mbc-recent';p.textContent=(item.customer_email||'Customer')+' · '+item.prize+' · '+item.spin_source+' · '+new Date(item.created_at).toLocaleString();box.append(p);});
+  }
+
 })();
