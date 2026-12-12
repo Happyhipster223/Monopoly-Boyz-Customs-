@@ -42,3 +42,21 @@ drop policy if exists "MBC avatar owner update" on storage.objects;
 create policy "MBC avatar owner update" on storage.objects for update to authenticated
 using(bucket_id='mbc-avatars' and (storage.foldername(name))[1]=auth.uid()::text)
 with check(bucket_id='mbc-avatars' and (storage.foldername(name))[1]=auth.uid()::text);
+
+-- Store the prize result returned by the trusted wheel RPC for customer and admin history.
+create table if not exists public.mbc_wheel_history (
+ id uuid primary key default gen_random_uuid(),
+ customer_id uuid not null references auth.users(id) on delete cascade,
+ customer_email text,
+ prize text not null,
+ spin_source text,
+ created_at timestamptz not null default now()
+);
+alter table public.mbc_wheel_history enable row level security;
+drop policy if exists "Customers read own wheel history" on public.mbc_wheel_history;
+create policy "Customers read own wheel history" on public.mbc_wheel_history for select to authenticated using(customer_id=auth.uid());
+drop policy if exists "Customers record own wheel results" on public.mbc_wheel_history;
+create policy "Customers record own wheel results" on public.mbc_wheel_history for insert to authenticated with check(customer_id=auth.uid());
+drop policy if exists "Admins read all wheel history" on public.mbc_wheel_history;
+create policy "Admins read all wheel history" on public.mbc_wheel_history for select to authenticated
+using(exists(select 1 from public.mbc_profiles p where p.id=auth.uid() and p.role='admin'));
