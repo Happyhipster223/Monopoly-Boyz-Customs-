@@ -68,10 +68,60 @@
    const {error:upErr}=await client.storage.from('mbc-customer-uploads').upload(path,blob,{contentType:'image/png',upsert:false});
    if(upErr)throw new Error('Preview upload failed: '+upErr.message);
    const details=['Customer Design Studio submission','Design type: '+type,'Main wording: '+$('headline').value,'Second line: '+$('subline').value,'Text color: '+$('textColor').value,'Background: '+$('bgColor').value,'Font: '+$('font').value,'Starting price: '+(p?'$'+p.toFixed(2):'Custom quote'),'Extra instructions: '+$('details').value].join('\n');
-   const payload={customer_id:session.user.id,customer_email:session.user.email,customer_name:session.user.user_metadata?.full_name||session.user.email?.split('@')[0]||'Customer',service:'Customer Design Studio — '+type,estimated_price:p?'From $'+p.toFixed(2):'Custom quote',payment_method:$('payment').value,style:'Customer-created studio design',details,reference_files:['private:'+path],status:'New',payment_status:'Unpaid'};
+   const payload={customer_id:session.user.id,customer_email:session.user.email,customer_name:session.user.user_metadata?.full_name||session.user.email?.split('@')[0]||'Customer',service:type,estimated_price:p?'
+  }catch(e){status(e.message||'Could not submit your design. Please try again.','error');btn.disabled=false;btn.textContent='Submit design for order'}
+ });
+ async function handlePaypalReturn(){
+  const params=new URLSearchParams(window.location.search),orderId=params.get('order_id'),token=params.get('token');
+  if(params.get('paypal')==='return'&&orderId&&token){
+   status('Confirming your PayPal payment securely…');
+   try{
+    const {data,error}=await client.functions.invoke('studio-paypal-checkout',{body:{action:'capture',order_id:orderId,paypal_order_id:token}});
+    if(error||!data?.success)throw new Error(data?.error||error?.message||'Payment confirmation failed. Contact the shop with your PayPal receipt.');
+    status('Payment verified: 
+})();
+</script></body></html>+p.toFixed(2):'Custom quote',payment_method:$('payment').value,style:'Customer Design Studio',details,reference_files:['private:'+path],status:'New',payment_status:'Unpaid'};
    const {data,error}=await client.from('mbc_orders').insert(payload).select('id').single();
    if(error)throw new Error('Order could not be saved: '+error.message);
-   status('Your design was submitted successfully. Order #'+data.id.slice(0,8)+'. It is saved in your MBC customer account as unpaid. The shop will confirm the final total and send the secure payment instructions. Your watermarked preview is stored privately; no clean artwork has been released.','success');
+   if($('payment').value==='PayPal'){
+    const {data:checkout,error:checkoutError}=await client.functions.invoke('studio-paypal-checkout',{body:{action:'create',order_id:data.id}});
+    if(checkoutError||!checkout?.approval_url)throw new Error(checkout?.error||checkoutError?.message||'PayPal checkout could not start. Your order was saved; contact the shop to complete payment.');
+    status('Order #'+data.id.slice(0,8)+' saved. Opening secure PayPal checkout for 
+  }catch(e){status(e.message||'Could not submit your design. Please try again.','error');btn.disabled=false;btn.textContent='Submit design for order'}
+ });
+ loadSession();price();paint();
+})();
+</script></body></html>+checkout.amount+'. Your full artwork remains locked until PayPal confirms payment.','success');
+    window.location.assign(checkout.approval_url);return;
+   }
+   status('Your design was submitted as order #'+data.id.slice(0,8)+'. It is saved as UNPAID. Cash App payment must be confirmed by the shop before any clean artwork is released. Your watermarked preview is stored privately.','success');
+   btn.textContent='Design submitted';
+  }catch(e){status(e.message||'Could not submit your design. Please try again.','error');btn.disabled=false;btn.textContent='Submit design for order'}
+ });
+ loadSession();price();paint();
+})();
+</script></body></html>+data.amount+' received for order #'+orderId.slice(0,8)+'. Your order is now marked PAID. The shop will prepare your final artwork.','success');
+   }catch(e){status(e.message||'Could not verify payment. No clean artwork has been released.','error')}
+   window.history.replaceState({},'',window.location.pathname);
+  }else if(params.get('paypal')==='cancel'){status('PayPal checkout was cancelled. Your order remains unpaid; you can contact the shop to retry.','error');window.history.replaceState({},'',window.location.pathname)}
+ }
+ loadSession().then(handlePaypalReturn);price();paint();
+})();
+</script></body></html>+p.toFixed(2):'Custom quote',payment_method:$('payment').value,style:'Customer Design Studio',details,reference_files:['private:'+path],status:'New',payment_status:'Unpaid'};
+   const {data,error}=await client.from('mbc_orders').insert(payload).select('id').single();
+   if(error)throw new Error('Order could not be saved: '+error.message);
+   if($('payment').value==='PayPal'){
+    const {data:checkout,error:checkoutError}=await client.functions.invoke('studio-paypal-checkout',{body:{action:'create',order_id:data.id}});
+    if(checkoutError||!checkout?.approval_url)throw new Error(checkout?.error||checkoutError?.message||'PayPal checkout could not start. Your order was saved; contact the shop to complete payment.');
+    status('Order #'+data.id.slice(0,8)+' saved. Opening secure PayPal checkout for 
+  }catch(e){status(e.message||'Could not submit your design. Please try again.','error');btn.disabled=false;btn.textContent='Submit design for order'}
+ });
+ loadSession();price();paint();
+})();
+</script></body></html>+checkout.amount+'. Your full artwork remains locked until PayPal confirms payment.','success');
+    window.location.assign(checkout.approval_url);return;
+   }
+   status('Your design was submitted as order #'+data.id.slice(0,8)+'. It is saved as UNPAID. Cash App payment must be confirmed by the shop before any clean artwork is released. Your watermarked preview is stored privately.','success');
    btn.textContent='Design submitted';
   }catch(e){status(e.message||'Could not submit your design. Please try again.','error');btn.disabled=false;btn.textContent='Submit design for order'}
  });
