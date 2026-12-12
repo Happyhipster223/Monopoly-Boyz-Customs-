@@ -39,18 +39,31 @@ create policy "MBC admins read all orders" on public.mbc_orders for select to au
 drop policy if exists "MBC admins update orders" on public.mbc_orders;
 create policy "MBC admins update orders" on public.mbc_orders for update to authenticated using (exists (select 1 from public.mbc_profiles p where p.id = auth.uid() and p.role = 'admin')) with check (exists (select 1 from public.mbc_profiles p where p.id = auth.uid() and p.role = 'admin'));
 
--- Private file bucket. Customers can upload/read only their own order folder; admins can manage all artwork.
+-- Keep mbc-artwork public for the portfolio. Customer uploads and previews use a separate private bucket.
 insert into storage.buckets (id,name,public,file_size_limit,allowed_mime_types)
-values ('mbc-artwork','mbc-artwork',false,10485760,array['image/jpeg','image/png','image/webp','image/gif'])
+values ('mbc-customer-uploads','mbc-customer-uploads',false,10485760,array['image/jpeg','image/png','image/webp','image/gif'])
 on conflict (id) do update set public=false, file_size_limit=10485760, allowed_mime_types=array['image/jpeg','image/png','image/webp','image/gif'];
+
 drop policy if exists "MBC customer upload own artwork" on storage.objects;
-create policy "MBC customer upload own artwork" on storage.objects for insert to authenticated with check (bucket_id='mbc-artwork' and (storage.foldername(name))[1]=auth.uid()::text);
-drop policy if exists "MBC users read permitted artwork" on storage.objects;
-create policy "MBC users read permitted artwork" on storage.objects for select to authenticated using (bucket_id='mbc-artwork' and ((storage.foldername(name))[1]=auth.uid()::text or exists (select 1 from public.mbc_profiles p where p.id=auth.uid() and p.role='admin')));
-drop policy if exists "MBC admin upload artwork" on storage.objects;
-create policy "MBC admin upload artwork" on storage.objects for insert to authenticated with check (bucket_id='mbc-artwork' and exists (select 1 from public.mbc_profiles p where p.id=auth.uid() and p.role='admin'));
-drop policy if exists "MBC admin update artwork" on storage.objects;
-create policy "MBC admin update artwork" on storage.objects for update to authenticated using (bucket_id='mbc-artwork' and exists (select 1 from public.mbc_profiles p where p.id=auth.uid() and p.role='admin')) with check (bucket_id='mbc-artwork' and exists (select 1 from public.mbc_profiles p where p.id=auth.uid() and p.role='admin'));
+drop policy if exists "MBC customers upload own private references" on storage.objects;
+create policy "MBC customers upload own private references" on storage.objects for insert to authenticated
+with check (bucket_id='mbc-customer-uploads' and (storage.foldername(name))[1]=auth.uid()::text);
+drop policy if exists "MBC customers read own private references" on storage.objects;
+create policy "MBC customers read own private references" on storage.objects for select to authenticated
+using (bucket_id='mbc-customer-uploads' and (storage.foldername(name))[1]=auth.uid()::text);
+drop policy if exists "MBC admins read private customer uploads" on storage.objects;
+create policy "MBC admins read private customer uploads" on storage.objects for select to authenticated
+using (bucket_id='mbc-customer-uploads' and exists(select 1 from public.mbc_profiles p where p.id=auth.uid() and p.role='admin'));
+drop policy if exists "MBC admins upload private customer previews" on storage.objects;
+create policy "MBC admins upload private customer previews" on storage.objects for insert to authenticated
+with check (bucket_id='mbc-customer-uploads' and exists(select 1 from public.mbc_profiles p where p.id=auth.uid() and p.role='admin'));
+drop policy if exists "MBC admins update private customer previews" on storage.objects;
+create policy "MBC admins update private customer previews" on storage.objects for update to authenticated
+using (bucket_id='mbc-customer-uploads' and exists(select 1 from public.mbc_profiles p where p.id=auth.uid() and p.role='admin'))
+with check (bucket_id='mbc-customer-uploads' and exists(select 1 from public.mbc_profiles p where p.id=auth.uid() and p.role='admin'));
+drop policy if exists "MBC admins delete private customer uploads" on storage.objects;
+create policy "MBC admins delete private customer uploads" on storage.objects for delete to authenticated
+using (bucket_id='mbc-customer-uploads' and exists(select 1 from public.mbc_profiles p where p.id=auth.uid() and p.role='admin'));
 
 -- In-site notifications generated automatically when orders are received or their status changes.
 create table if not exists public.mbc_notifications (
