@@ -9,6 +9,7 @@
 <section class="studio">
 <aside class="panel"><h2>Design controls</h2>
 <div class="field"><label for="kind">What are you creating?</label><select id="kind"><option value="Album / cover art" data-price="20">Album / cover art — from $20</option><option value="Custom logo" data-price="15">Custom logo — from $15</option><option value="Gaming decal" data-price="7.25">Gaming decal — $7.25</option><option value="Gaming banner" data-price="0">Gaming banner — custom quote</option><option value="Other custom artwork" data-price="0">Other custom artwork — custom quote</option></select></div>
+<div class="field"><label for="payment">Preferred payment</label><select id="payment"><option value="PayPal">PayPal Business</option><option value="Cash App">Cash App</option></select></div>
 <div class="field"><label for="headline">Main wording</label><input id="headline" maxlength="42" value="YOUR DESIGN"></div>
 <div class="field"><label for="subline">Second line</label><input id="subline" maxlength="55" placeholder="Add artist name, slogan, or details"></div>
 <div class="grid2"><div class="field"><label for="textColor">Text color</label><input id="textColor" type="color" value="#ed1026"></div><div class="field"><label for="bgColor">Background</label><input id="bgColor" type="color" value="#171717"></div></div>
@@ -67,7 +68,7 @@
    const {error:upErr}=await client.storage.from('mbc-customer-uploads').upload(path,blob,{contentType:'image/png',upsert:false});
    if(upErr)throw new Error('Preview upload failed: '+upErr.message);
    const details=['Customer Design Studio submission','Design type: '+type,'Main wording: '+$('headline').value,'Second line: '+$('subline').value,'Text color: '+$('textColor').value,'Background: '+$('bgColor').value,'Font: '+$('font').value,'Starting price: '+(p?'$'+p.toFixed(2):'Custom quote'),'Extra instructions: '+$('details').value].join('\n');
-   const payload={customer_id:session.user.id,customer_email:session.user.email,customer_name:session.user.user_metadata?.full_name||session.user.email?.split('@')[0]||'Customer',service:'Customer Design Studio — '+type,estimated_price:p?'From $'+p.toFixed(2):'Custom quote',payment_method:'PayPal',style:'Customer-created studio design',details,reference_files:['private:'+path],status:'New',payment_status:'Unpaid'};
+   const payload={customer_id:session.user.id,customer_email:session.user.email,customer_name:session.user.user_metadata?.full_name||session.user.email?.split('@')[0]||'Customer',service:'Customer Design Studio — '+type,estimated_price:p?'From $'+p.toFixed(2):'Custom quote',payment_method:$('payment').value,style:'Customer-created studio design',details,reference_files:['private:'+path],status:'New',payment_status:'Unpaid'};
    const {data,error}=await client.from('mbc_orders').insert(payload).select('id').single();
    if(error)throw new Error('Order could not be saved: '+error.message);
    status('Your design was submitted successfully. Order #'+data.id.slice(0,8)+'. It is saved in your MBC customer account as unpaid. The shop will confirm the final total and send the secure payment instructions. Your watermarked preview is stored privately; no clean artwork has been released.','success');
