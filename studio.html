@@ -83,7 +83,7 @@
 </script></body></html>+p.toFixed(2):'Custom quote',payment_method:$('payment').value,style:'Customer Design Studio',details,reference_files:['private:'+path],status:'New',payment_status:'Unpaid'};
    const {data,error}=await client.from('mbc_orders').insert(payload).select('id').single();
    if(error)throw new Error('Order could not be saved: '+error.message);
-   if($('payment').value==='PayPal'){
+   if($('payment').value==='PayPal'&&p>0){
     const {data:checkout,error:checkoutError}=await client.functions.invoke('studio-paypal-checkout',{body:{action:'create',order_id:data.id}});
     if(checkoutError||!checkout?.approval_url)throw new Error(checkout?.error||checkoutError?.message||'PayPal checkout could not start. Your order was saved; contact the shop to complete payment.');
     status('Order #'+data.id.slice(0,8)+' saved. Opening secure PayPal checkout for 
@@ -94,7 +94,7 @@
 </script></body></html>+checkout.amount+'. Your full artwork remains locked until PayPal confirms payment.','success');
     window.location.assign(checkout.approval_url);return;
    }
-   status('Your design was submitted as order #'+data.id.slice(0,8)+'. It is saved as UNPAID. Cash App payment must be confirmed by the shop before any clean artwork is released. Your watermarked preview is stored privately.','success');
+   status('Your design was submitted as order #'+data.id.slice(0,8)+'. It is saved as UNPAID. '+(p===0?'This service needs a custom quote; the shop will confirm the amount and send payment instructions. ':'Cash App payment must be confirmed by the shop before any clean artwork is released. ')+'Your watermarked preview is stored privately.','success');
    btn.textContent='Design submitted';
   }catch(e){status(e.message||'Could not submit your design. Please try again.','error');btn.disabled=false;btn.textContent='Submit design for order'}
  });
