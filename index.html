@@ -350,8 +350,9 @@ serviceSelect.addEventListener('change',()=>{const opt=serviceSelect.selectedOpt
     if(error){message(error.message.includes('mbc_orders')?'Order history is not set up yet. Run ORDER_HISTORY_SETUP.sql in Supabase SQL Editor, then try again.':'Order could not be saved: '+error.message,true);return;}
     const subject=encodeURIComponent('Custom artwork order — '+payload.service+' — '+String(data.id).slice(0,8));
     const body=encodeURIComponent(`Hello Monopoly Boyz!\n\nOrder ID: ${data.id}\nName: ${payload.customer_name}\nEmail: ${payload.customer_email}\nBest contact: ${payload.contact}\nService: ${payload.service}\nEstimated starting price: ${price}\nPreferred payment: ${payload.payment_method}\nPreferred style: ${payload.style}\nDesign details: ${payload.details}\n\nPlease confirm the final quote and payment instructions before I pay. Reference images uploaded: ${uploaded.length}.`);
-    message('Order received! Your order is saved to your account and reference uploads are attached.');
-    await loadCustomerOrders(); await loadCustomerNotifications(); // Order is stored in the account; email is optional for direct follow-up.
+    message('Order saved! Your request is in your account. Your email app will open with the order details so you can send the shop a copy.');
+    await loadCustomerOrders(); await loadCustomerNotifications();
+    window.location.href = `mailto:Monopolyboyzgaming@gmail.com?subject=${subject}&body=${body}`;
     
   });
 
