@@ -215,7 +215,7 @@ begin
     on conflict(user_id) do nothing;
     update public.mbc_world_accounts
       set points_balance=greatest(0,points_balance+p_points),
-          lifetime_points=case when p_points>0 then lifetime_points+p_points else lifetime_points end,
+          lifetime_points=case when p_points>0 and p_source_type in ('order','referral') then lifetime_points+p_points else lifetime_points end,
           updated_at=now()
       where user_id=p_user;
   end if;
