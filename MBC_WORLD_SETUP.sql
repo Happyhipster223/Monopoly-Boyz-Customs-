@@ -60,6 +60,33 @@ create table if not exists public.mbc_world_flash_sales (
   check (ends_at > starts_at)
 );
 
+
+-- Shared flash-sale source: MBC WORLD offers also power the public Gold countdown.
+create table if not exists public.mbc_flash_sales (
+  id uuid primary key default gen_random_uuid(),
+  title text not null,
+  description text,
+  discount_percent numeric(5,2) not null check (discount_percent > 0 and discount_percent <= 100),
+  starts_at timestamptz not null default now(),
+  ends_at timestamptz not null,
+  active boolean not null default true,
+  created_at timestamptz not null default now(),
+  check (ends_at > starts_at)
+);
+alter table public.mbc_flash_sales enable row level security;
+drop policy if exists "MBC flash sales public read" on public.mbc_flash_sales;
+create policy "MBC flash sales public read" on public.mbc_flash_sales
+for select to anon, authenticated using (
+  (active = true and starts_at <= now() and ends_at > now())
+  or exists(select 1 from public.mbc_profiles p where p.id = auth.uid() and p.role = 'admin')
+);
+drop policy if exists "MBC admins manage flash sales" on public.mbc_flash_sales;
+create policy "MBC admins manage flash sales" on public.mbc_flash_sales
+for all to authenticated
+using (exists(select 1 from public.mbc_profiles p where p.id = auth.uid() and p.role = 'admin'))
+with check (exists(select 1 from public.mbc_profiles p where p.id = auth.uid() and p.role = 'admin'));
+create index if not exists mbc_flash_sales_active_idx on public.mbc_flash_sales(active, starts_at, ends_at);
+
 -- Ensure the existing MBC discount table exists so approved $5/$10 rewards
 -- can create codes that the shop's existing discount workflow can see.
 create table if not exists public.mbc_discounts (
