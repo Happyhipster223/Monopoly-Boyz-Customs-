@@ -94,7 +94,23 @@
   document.addEventListener('click',e=>{
     const worldNav=e.target.closest('#mbcWorldNav');
     const isAdmin=user?.email?.toLowerCase()==='monopolykash0@gmail.com';
-    if(worldNav&&isAdmin){e.preventDefault();location.hash='#admin';setTimeout(()=>document.querySelector('.mbc-side [data-tab="rewards"]')?.click(),80);return;}
+    if(worldNav&&isAdmin){
+      e.preventDefault();
+      let attempts=0;
+      const openRewards=()=>{
+        const adminNav=$('#adminNav');
+        const rewardsTab=document.querySelector('.mbc-side [data-tab="rewards"]');
+        if(adminNav&&!adminNav.hidden&&rewardsTab){
+          location.hash='#admin';
+          setTimeout(()=>rewardsTab.click(),120);
+          return;
+        }
+        if(attempts++<60){setTimeout(openRewards,100);return;}
+        alert('Admin access is not ready yet. Please sign out and sign back in, then try MBC WORLD again.');
+      };
+      openRewards();
+      return;
+    }
     const redeem=e.target.closest('[data-mbc-redeem]');if(redeem){e.preventDefault();if(user)redeemReward(redeem.dataset.mbcRedeem);else location.hash='#account';}
     if(e.target.closest('#mbcWorldCopyCode')){const c=$('#mbcWorldReferralCode')?.textContent;if(c)copy(c).then(()=>message('Referral code copied.'));}
     if(e.target.closest('#mbcWorldCopyLink')){const c=$('#mbcWorldReferralCode')?.textContent;if(c)copy(location.origin+location.pathname+'?ref='+encodeURIComponent(c)).then(()=>message('Invite link copied.'));}
