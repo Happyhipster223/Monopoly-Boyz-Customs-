@@ -112,7 +112,7 @@ radial-gradient(ellipse at 42% 20%,#ddd5 0%,transparent 24%);animation:smokeDrif
 <div class="panel" id="admin-live-deal-settings"><h3>Gold live-deal countdown</h3><p class="muted">Control how much time remains on the public Gaming Decals offer. The countdown is shared with every visitor.</p><div class="account-check-grid"><div><small>Current deal</small><strong>Gaming Decals · 20% off</strong></div><div><small>Sale price</small><strong>$5.80 (regular $7.25)</strong></div></div><label for="adminDealHours">Set countdown duration</label><select id="adminDealHours"><option value="1">1 hour</option><option value="3">3 hours</option><option value="6">6 hours</option><option value="12">12 hours</option><option value="24" selected>24 hours</option><option value="48">48 hours</option><option value="72">72 hours</option><option value="168">7 days (1 week)</option></select><div class="authActions"><button id="saveDealTime" class="btn" type="button">Set / extend countdown</button><button id="endLiveDeal" class="btn secondary-btn" type="button">End live deal</button></div><p id="adminDealMessage" class="settings-message" role="status"></p></div><div class="panel" id="admin-system-check"><h3>System & access check</h3><div class="account-check-grid"><div><small>Signed-in account</small><strong id="adminCheckEmail">—</strong></div><div><small>Role check</small><strong id="adminCheckRole">Checking…</strong></div><div><small>Wheel configuration</small><strong>Managed by secure database functions</strong></div><div><small>Order storage</small><strong>Email request workflow</strong></div></div><p class="muted">Wheel odds and spin limits remain protected database-side. Customer orders are stored in Supabase and managed from the Admin Dashboard.</p></div>
 </div></div></div></section>
 
-<section class="wheel-section" id="money-wheel"><div class="wrap"><div class="eyebrow">Customer rewards</div><h2>Spin to <span>win</span></h2><div class="wheel-wrap"><h3 class="wheel-brand">MONEY CUSTOM WHEEL</h3><p class="wheel-sub">Your chance to win shop rewards. New accounts start with 3 free spins, then receive 1 free spin every 24 hours.</p><div class="wheel-stage"><div class="wheel-pointer"></div><div class="wheel-disc" id="wheelDisc"><span class="wheel-label">FREE<br>BANNER</span><span class="wheel-label">15%<br>OFF</span><span class="wheel-label">$5<br>OFF</span><span class="wheel-label">1 FREE<br>SPIN</span><span class="wheel-label">MEGA<br>WIN</span><span class="wheel-label">WIN<br>NOTHING</span></div><div class="wheel-center">MBC</div></div><div class="wheel-meta"><span class="wheel-pill" id="wheelSpins">Free spins: Sign in</span><span class="wheel-pill" id="wheelTimer">Next spin: —</span></div><button class="btn wheel-action" id="spinWheelBtn" type="button" disabled>Sign in to spin</button><div class="wheel-result" id="wheelResult" role="status" aria-live="polite"></div><p class="wheel-note">Prizes are selected securely by the shop database. WIN NOTHING awards no prize or discount. Mega Win is a rare prize. One spin is available per 24 hours after your 3 welcome spins, unless you win a bonus spin.</p></div></div></section>
+<section class="wheel-section" id="money-wheel"><div class="wrap"><div class="eyebrow">Customer rewards</div><h2>Spin to <span>win</span></h2><div class="wheel-wrap"><h3 class="wheel-brand">MONEY CUSTOM WHEEL</h3><p class="wheel-sub">Your chance to win shop rewards. New accounts start with 3 free spins, then receive 1 free spin every 24 hours.</p><div class="wheel-stage"><div class="wheel-pointer"></div><div class="wheel-disc" id="wheelDisc"><span class="wheel-label">FREE<br>BANNER</span><span class="wheel-label">15%<br>OFF</span><span class="wheel-label">$5<br>OFF</span><span class="wheel-label">1 FREE<br>SPIN</span><span class="wheel-label">MEGA<br>WIN</span><span class="wheel-label">WIN<br>NOTHING</span></div><div class="wheel-center">MBC</div></div><div class="wheel-meta"><span class="wheel-pill" id="wheelSpins">Free spins: Sign in</span><span class="wheel-pill" id="wheelTimer">Next spin: —</span></div><button class="btn wheel-action" id="spinWheelBtn" type="button" disabled>Sign in to spin</button><button class="btn secondary-btn" id="buyWheelSpinsBtn" type="button" disabled>BUY 3 MORE SPINS — $1.99</button><p class="wheel-note" id="wheelPurchaseStatus" role="status" aria-live="polite">Sign in to purchase additional spins. PayPal must confirm payment before spins are added.</p><div class="wheel-result" id="wheelResult" role="status" aria-live="polite"></div><p class="wheel-note">Prizes are selected securely by the shop database. WIN NOTHING awards no prize or discount. Mega Win is a rare prize. One spin is available per 24 hours after your 3 welcome spins, unless you win a bonus spin.</p></div></div></section>
 
 <section class="dark" id="admin" hidden><div class="wrap"><div class="eyebrow">Private shop controls</div><h2>Admin <span>dashboard</span></h2><div class="panel"><h3>Administrator access active</h3><p class="muted">Signed in as the shop administrator. Customer accounts do not receive this section.</p><a class="btn" href="mailto:Monopolyboyzgaming@gmail.com?subject=Monopoly%20Boyz%20Shop%20Admin">Open shop email</a></div><div class="panel" id="admin-service-manager"><h3>Manage prices & services</h3><p class="muted">Edit the starting prices displayed to customers. Service catalog controls are stored in Supabase after setup.</p><div class="row"><input id="serviceNameAdmin" placeholder="Service name"><input id="servicePriceAdmin" placeholder="Price, e.g. 20 or Quote"></div><button id="saveServiceAdmin" class="btn" type="button">Add / update service</button><div id="adminServiceList" class="order-history"></div></div><div class="panel" id="admin-order-manager"><h3>All customer orders</h3><p class="muted">Review incoming requests, search by customer or service, and update order progress.</p><div class="row"><input id="adminOrderSearch" type="search" placeholder="Search customer, email, service or order #"><select id="adminOrderFilter"><option value="all">All statuses</option><option>New</option><option>Accepted</option><option>In progress</option><option>Preview Ready</option><option>Waiting for customer</option><option>Completed</option><option>Declined</option><option>Cancelled</option></select></div><div id="adminOrderList" class="order-history"><p class="muted">Loading orders…</p></div><button id="refreshAdminOrders" class="btn secondary-btn" type="button">Refresh all orders</button></div></div></section>
 
@@ -152,6 +152,8 @@ serviceSelect.addEventListener('change',()=>{const opt=serviceSelect.selectedOpt
   const adminSettingsNav = document.getElementById('adminSettingsNav');
   const adminSettingsSection = document.getElementById('admin-settings');
   const spinButton = document.getElementById('spinWheelBtn');
+  const buyWheelSpinsButton = document.getElementById('buyWheelSpinsBtn');
+  const wheelPurchaseStatus = document.getElementById('wheelPurchaseStatus');
   const wheelDisc = document.getElementById('wheelDisc');
   const wheelSpins = document.getElementById('wheelSpins');
   const wheelTimer = document.getElementById('wheelTimer');
@@ -188,6 +190,8 @@ serviceSelect.addEventListener('change',()=>{const opt=serviceSelect.selectedOpt
     if (signedIn) document.getElementById('accountEmail').textContent = session.user.email || 'Customer';
     spinButton.disabled = !signedIn;
     spinButton.textContent = signedIn ? 'SPIN THE WHEEL' : 'Sign in to spin';
+    buyWheelSpinsButton.disabled = !signedIn;
+    buyWheelSpinsButton.textContent = signedIn ? 'BUY 3 MORE SPINS — $1.99' : 'Sign in to buy spins';
     if (signedIn) loadWheelStatus(); else { wheelSpins.textContent = 'Free spins: Sign in'; wheelTimer.textContent = 'Next spin: —'; wheelResult.textContent = ''; if (wheelCountdown) clearInterval(wheelCountdown); }
     checkAdmin(session);
     routeSettings();
@@ -249,6 +253,64 @@ serviceSelect.addEventListener('change',()=>{const opt=serviceSelect.selectedOpt
     }
   });
 
+
+  buyWheelSpinsButton.addEventListener('click', async () => {
+    if (!currentSession?.user || !supabaseClient) {
+      wheelPurchaseStatus.textContent = 'Please sign in before purchasing spins.';
+      return;
+    }
+    buyWheelSpinsButton.disabled = true;
+    buyWheelSpinsButton.textContent = 'OPENING PAYPAL…';
+    wheelPurchaseStatus.textContent = 'Creating your secure $1.99 PayPal checkout…';
+    try {
+      const { data, error } = await supabaseClient.functions.invoke('paypal-wheel-spins', {
+        body: { action: 'create' }
+      });
+      if (error || !data?.approval_url || !data?.purchase_id) {
+        throw new Error(data?.error || error?.message || 'PayPal checkout could not be started.');
+      }
+      sessionStorage.setItem('mbcPendingWheelPurchase', data.purchase_id);
+      window.location.assign(data.approval_url);
+    } catch (error) {
+      wheelPurchaseStatus.textContent = error?.message || 'Could not open PayPal checkout. Please try again.';
+      buyWheelSpinsButton.disabled = false;
+      buyWheelSpinsButton.textContent = 'BUY 3 MORE SPINS — $1.99';
+    }
+  });
+
+  async function finishWheelPaypalReturn(session) {
+    const params = new URLSearchParams(location.search);
+    const action = params.get('wheel_paypal');
+    if (action === 'cancel') {
+      sessionStorage.removeItem('mbcPendingWheelPurchase');
+      history.replaceState({}, '', location.pathname + '#money-wheel');
+      wheelPurchaseStatus.textContent = 'PayPal checkout was cancelled. No spins were charged or added.';
+      return;
+    }
+    if (action !== 'return') return;
+    const purchaseId = sessionStorage.getItem('mbcPendingWheelPurchase');
+    const paypalOrderId = params.get('token');
+    if (!session?.access_token || !purchaseId || !paypalOrderId) {
+      wheelPurchaseStatus.textContent = 'We could not match this PayPal return to your purchase. Please sign in again or contact the shop before paying again.';
+      return;
+    }
+    buyWheelSpinsButton.disabled = true;
+    wheelPurchaseStatus.textContent = 'Verifying your PayPal payment securely…';
+    const { data, error } = await supabaseClient.functions.invoke('paypal-wheel-spins', {
+      body: { action: 'capture', purchase_id: purchaseId, paypal_order_id: paypalOrderId }
+    });
+    if (error || !data?.success || !data?.credited) {
+      wheelPurchaseStatus.textContent = data?.error || error?.message || 'Payment confirmation is pending. No spins were added yet. Contact the shop with your PayPal receipt if needed.';
+      buyWheelSpinsButton.disabled = false;
+      return;
+    }
+    sessionStorage.removeItem('mbcPendingWheelPurchase');
+    history.replaceState({}, '', location.pathname + '#money-wheel');
+    wheelPurchaseStatus.textContent = 'Payment verified! 3 additional spins have been added to your account.';
+    await loadWheelStatus();
+    buyWheelSpinsButton.disabled = false;
+    buyWheelSpinsButton.textContent = 'BUY 3 MORE SPINS — $1.99';
+  }
 
   function paintFlashSaleCountdown(){const banner=document.getElementById('mbc-live-deal');if(!banner||!activeFlashSale)return;const left=Math.max(0,new Date(activeFlashSale.ends_at).getTime()-Date.now());if(left<=0){banner.hidden=true;activeFlashSale=null;if(flashSaleTicker)clearInterval(flashSaleTicker);loadLiveFlashSale();return;}const t=Math.floor(left/1000),d=Math.floor(t/86400),hh=Math.floor((t%86400)/3600),mm=Math.floor((t%3600)/60),ss=t%60;document.getElementById('liveDealCountdown').textContent=(d?d+'d ':'')+[hh,mm,ss].map(v=>String(v).padStart(2,'0')).join(':');}
   async function loadLiveFlashSale(){if(!supabaseClient)return;const {data,error}=await supabaseClient.from('mbc_flash_sales').select('*').eq('active',true).lte('starts_at',new Date().toISOString()).gte('ends_at',new Date().toISOString()).order('ends_at',{ascending:true}).limit(1).maybeSingle();if(error){console.warn('Flash sale lookup:',error.message);return;}activeFlashSale=data||null;if(currentSession?.user)loadCustomerServices();const banner=document.getElementById('mbc-live-deal');if(!banner)return;if(!activeFlashSale){const fallbackEnd=new Date('2026-12-19T05:38:38.049991Z').getTime();banner.hidden=Date.now()>=fallbackEnd;if(flashSaleTicker)clearInterval(flashSaleTicker);const card=[...document.querySelectorAll('#services .service')].find(c=>c.querySelector('h3')?.textContent.toLowerCase().includes('gaming decal'));const p=card?.querySelector('.price');if(p){p.textContent='$7.25';p.classList.remove('gold-deal-price');}return;}banner.hidden=false;document.getElementById('liveDealTitle').textContent=activeFlashSale.title;document.getElementById('liveDealDescription').textContent=activeFlashSale.description;document.getElementById('liveDealWas').textContent='$7.25';document.getElementById('liveDealNow').textContent='$'+(7.25*(1-Number(activeFlashSale.discount_percent)/100)).toFixed(2);if(flashSaleTicker)clearInterval(flashSaleTicker);paintFlashSaleCountdown();flashSaleTicker=setInterval(paintFlashSaleCountdown,1000);const card=[...document.querySelectorAll('#services .service')].find(c=>c.querySelector('h3')?.textContent.toLowerCase().includes('gaming decal'));if(card){const p=card.querySelector('.price');if(p){p.textContent='Was $7.25 · Now $'+(7.25*(1-Number(activeFlashSale.discount_percent)/100)).toFixed(2)+' ('+activeFlashSale.discount_percent+'% off)';p.classList.add('gold-deal-price');}}const hrs=document.getElementById('adminDealHours');if(hrs){const rem=Math.max(1,Math.ceil((new Date(activeFlashSale.ends_at).getTime()-Date.now())/3600000));hrs.value=String([1,3,6,12,24,48,72,168].find(v=>v>=rem)||168);}}
@@ -555,6 +617,7 @@ serviceSelect.addEventListener('change',()=>{const opt=serviceSelect.selectedOpt
     if (error) message(error.message, true);
     renderSession(data?.session || null);
     if (data?.session) await finishPaypalReturn(data.session);
+    if (data?.session) await finishWheelPaypalReturn(data.session);
   });
   supabaseClient.auth.onAuthStateChange((event, session) => {
     if (event === 'PASSWORD_RECOVERY') {
