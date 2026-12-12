@@ -101,7 +101,7 @@
     if(e.target.closest('#mbcWorldApplyBtn'))applyReferral();
   });
   async function redeemReward(k){await redeem(k);}
-  function sessionChanged(s){user=s?.user||null;if(!user){if($('#mbcWorldNav'))$('#mbcWorldNav').hidden=true;return;}const isAdmin=user.email?.toLowerCase()==='monopolykash0@gmail.com';installCustomer();const nav=$('#mbcWorldNav');if(nav&&isAdmin){nav.href='#admin';nav.textContent='MBC WORLD';}if(!isAdmin)loadCustomer();if(isAdmin){installAdmin();loadAdmin();}}
+  function sessionChanged(s){user=s?.user||null;if(!user){if($('#mbcWorldNav'))$('#mbcWorldNav').hidden=true;return;}const isAdmin=user.email?.toLowerCase()==='monopolykash0@gmail.com';installCustomer();const nav=$('#mbcWorldNav');if(nav&&isAdmin){nav.href='#admin';nav.textContent='MBC WORLD';nav.hidden=false;}if(!isAdmin)loadCustomer();if(isAdmin){installAdmin();loadAdmin();}}
   window.addEventListener('mbc-session-change',e=>{db=window.__mbcClient;sessionChanged(e.detail);});
   function boot(){if(!window.__mbcClient||!window.__mbcSession)return false;db=window.__mbcClient;sessionChanged(window.__mbcSession);return true;}
   if(!boot()){let tries=0;const timer=setInterval(()=>{tries++;if(boot()||tries>80)clearInterval(timer);},250);}
