@@ -56,7 +56,17 @@ radial-gradient(ellipse at 42% 20%,#ddd5 0%,transparent 24%);animation:smokeDrif
   const endAt = new Date('2026-12-19T05:38:38.049991Z').getTime();
   const banner = document.getElementById('mbc-live-deal');
   const clock = document.getElementById('liveDealCountdown');
-  if (banner) { banner.hidden = false; banner.removeAttribute('hidden'); banner.style.setProperty('display','block','important'); banner.style.setProperty('visibility','visible','important'); }
+  function syncDealHomeOnly(){
+    // This is a single-page site: show the flash-deal countdown only at the Home route.
+    const isHome = !location.hash || location.hash === '#home';
+    if (banner) {
+      banner.hidden = !isHome;
+      banner.style.setProperty('display', isHome ? 'block' : 'none', 'important');
+      banner.style.setProperty('visibility', isHome ? 'visible' : 'hidden', 'important');
+    }
+  }
+  syncDealHomeOnly();
+  window.addEventListener('hashchange', syncDealHomeOnly);
   function paintPublicDealClock(){
     if(!clock) return;
     const left=Math.max(0,endAt-Date.now());
