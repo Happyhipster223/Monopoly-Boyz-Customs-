@@ -46,7 +46,8 @@ radial-gradient(ellipse at 42% 20%,#ddd5 0%,transparent 24%);animation:smokeDrif
 .settings-page{min-height:75vh;padding:48px 0}.settings-layout{display:grid;grid-template-columns:220px 1fr;gap:18px;margin-top:25px;align-items:start}.settings-menu{position:sticky;top:90px;display:grid;gap:8px;background:#151515;border:1px solid #333;padding:14px}.settings-menu a{padding:12px;color:#eee;text-decoration:none;border-left:3px solid #65000d;background:#0c0c0c;font-size:12px;font-weight:bold;text-transform:uppercase}.settings-menu a:hover{border-color:var(--r);color:#ff6978}.settings-content{display:grid;gap:16px}.settings-content .panel{scroll-margin-top:95px}.settings-message{color:#ff6978;min-height:18px;font-size:13px}.secondary-btn{margin-top:12px;background:#333}.checkline{display:flex;align-items:center;gap:10px;margin:12px 0;color:#ddd}.checkline input{width:auto;accent-color:var(--r)}.account-check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.account-check-grid>div{background:#0b0b0b;border:1px solid #333;padding:13px;min-width:0}.account-check-grid small{display:block;color:#999;text-transform:uppercase;font-size:10px;margin-bottom:6px}.account-check-grid strong{display:block;overflow-wrap:anywhere;font-size:13px;color:#fff}.order-history{display:grid;gap:12px;margin:16px 0}.order-card{background:#0b0b0b;border:1px solid #3c2528;border-left:4px solid var(--r);padding:15px}.order-card-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.order-card h4{margin:0 0 8px;text-transform:uppercase}.order-card p{margin:6px 0;color:#bbb;font-size:13px;line-height:1.55;overflow-wrap:anywhere}.order-card select{max-width:260px;margin-top:8px}.order-number{color:#ff6978;font-size:11px;font-weight:bold}.order-status{display:inline-block;padding:5px 8px;background:#251014;border:1px solid #70202b;color:#ff8995;font-size:11px;font-weight:bold;text-transform:uppercase}.order-admin-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}body.settings-view main>section:not(.settings-page){display:none}body.settings-view footer{display:none}body.settings-view .settings-page{display:block}body.settings-view .settings-page[hidden]{display:none}@media(max-width:650px){.settings-layout{grid-template-columns:1fr}.settings-menu{position:static;grid-template-columns:1fr 1fr}.account-check-grid{grid-template-columns:1fr}.settings-page{padding:34px 0}}
 
 .upload-list a,.preview-link{color:#ff6978;font-weight:bold}.order-file{display:block;margin:7px 0;font-size:12px}.notification-list{display:grid;gap:9px}.notification-item{background:#0b0b0b;border-left:3px solid var(--r);padding:12px;font-size:13px;color:#ddd}.notification-item small{display:block;color:#999;margin-top:5px}.admin-order-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.admin-order-buttons .btn{padding:10px 13px}.payment-state{color:#ff6978;font-weight:bold}#work .gallery:not(.concepts){display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 18px;scrollbar-color:#ed1026 #151515}#work .gallery:not(.concepts) figure{flex:0 0 min(78vw,290px);scroll-snap-align:start}.testimonial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:25px}.testimonial{background:#151515;border:1px solid #333;border-top:3px solid var(--r);padding:20px}.testimonial p{color:#ccc;line-height:1.6}.testimonial b{color:#ff6978}@media(max-width:650px){.testimonial-grid{grid-template-columns:1fr}}
-</style></head><body>
+</style>
+<link rel="stylesheet" href="dashboard.css"></head><body>
 <div id="smokeIntro" aria-hidden="true"><div class="smoke-cloud"></div><div class="smoke-cloud two"></div><img class="intro-logo" src="monopoly-boyz-customs-main-logo.png" alt=""></div>
 <header><div class="wrap"><nav><a class="brand" href="#home" aria-label="Monopoly Boyz Customs home"><img class="brand-logo" src="monopoly-boyz-customs-main-logo.png" alt="Monopoly Boyz Customs logo"></a><div class="links"><a href="#services">Services</a><a href="#work">Portfolio</a><a href="#order">Order</a><a href="#money-wheel">Rewards</a><a class="accountNav" href="#account">Account</a><a id="customerSettingsNav" href="#customer-settings-page" hidden>Settings</a><a id="adminNav" href="#admin" hidden>Admin</a><a id="adminSettingsNav" href="#admin-settings" hidden>Settings</a></div></nav></div></header>
 <main id="home"><section class="hero"><div class="wrap heroGrid"><div><div class="eyebrow">Custom designs · Made to stand out</div><img class="hero-main-logo" src="monopoly-boyz-customs-main-logo.png" alt="Monopoly Boyz Customs main logo"><h1>MONOPOLY <span>BOYZ</span><br>ART SHOP</h1><p>One vision. Your style. Custom cover art, gaming banners, decals and logos made around the look you want. Bring your idea — we’ll bring it to life.</p><a class="btn" href="#order">Start an order</a></div><img class="hero-art" src="monopoly-boyz-feature.png" alt="Monopoly Boyz red and black featured artwork"></div></section>
@@ -136,6 +137,7 @@ serviceSelect.addEventListener('change',()=>{const opt=serviceSelect.selectedOpt
   }
   function renderSession(session) {
     currentSession = session;
+    window.__mbcSession = session;
     const signedIn = !!session?.user;
     signedInEl.hidden = !signedIn || passwordRecoveryMode;
     signedOutEl.hidden = signedIn || passwordRecoveryMode;
@@ -212,7 +214,7 @@ serviceSelect.addEventListener('change',()=>{const opt=serviceSelect.selectedOpt
   async function checkAdmin(session) {
     // Email comparison only controls visibility; database role + RLS is the authorization source.
     adminNav.hidden = true; adminSection.hidden = true; adminSettingsNav.hidden = true; adminSettingsSection.hidden = true;
-    if (!session?.user || (session.user.email || '').toLowerCase() !== ADMIN_EMAIL) return;
+    if (!session?.user) return;
     try {
       const { data, error } = await supabaseClient.from('mbc_profiles').select('role').eq('id', session.user.id).maybeSingle();
       if (error) throw error;
@@ -241,6 +243,7 @@ serviceSelect.addEventListener('change',()=>{const opt=serviceSelect.selectedOpt
     return;
   }
 
+  window.__mbcClient = supabaseClient;
   const orderStatuses = ['New','Accepted','In progress','Preview Ready','Waiting for customer','Completed','Declined','Cancelled'];
   const safeText = (value) => String(value ?? '—');
   function renderOrderCards(container, orders, isAdmin=false) {
@@ -484,4 +487,5 @@ serviceSelect.addEventListener('change',()=>{const opt=serviceSelect.selectedOpt
 })();
 </script>
 
+<script src="dashboard.js"></script>
 </body></html>
