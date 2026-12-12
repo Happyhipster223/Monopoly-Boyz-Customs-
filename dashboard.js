@@ -6,7 +6,7 @@ const nav=$('.links');
 if(nav) nav.innerHTML='<a href="#home">Home</a><a href="#services">Services</a><a href="#work">Portfolio</a><a href="#order">Order</a><a href="#money-wheel">Rewards</a><a href="#account">Account</a><a id="customerSettingsNav" href="#customer-settings-page" hidden>My Account</a><a id="adminNav" href="#admin" hidden>Dashboard</a><a id="adminSettingsNav" href="#admin-settings" hidden>Settings</a>';
 const pages={'home':()=>$('#home > .hero'),'services':()=>$('#services'),'work':()=>$('#work'),'order':()=>$('#order'),'account':()=>$('#account'),'money-wheel':()=>$('#money-wheel'),'customer-settings-page':()=>$('#customer-settings-page'),'admin':()=>$('#admin'),'admin-settings':()=>$('#admin-settings')};
 function showPage(){
- let key=(location.hash||'#home').slice(1), target=pages[key]?.();
+ let key=(location.hash||'#home').slice(1), target=pages[key]?.() || document.getElementById(key);
  if(!target){if(key.startsWith('customer-'))target=pages['customer-settings-page']();else if(key.startsWith('admin-'))target=pages['admin-settings']();else return;}
  if(key==='admin'&&$('#adminNav')?.hidden){location.hash='#account';return;}
  if(key==='admin-settings'&&$('#adminSettingsNav')?.hidden){location.hash='#account';return;}
