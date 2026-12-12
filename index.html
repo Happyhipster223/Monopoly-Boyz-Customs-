@@ -366,6 +366,19 @@ serviceSelect.addEventListener('change',()=>{const opt=serviceSelect.selectedOpt
     const {data,error}=await supabaseClient.from('mbc_orders').insert(payload).select('id').single();
     if(submit){submit.disabled=false;submit.textContent='Continue with order request';}
     if(error){message(error.message.includes('mbc_orders')?'Order history is not set up yet. Run ORDER_HISTORY_SETUP.sql in Supabase SQL Editor, then try again.':'Order could not be saved: '+error.message,true);return;}
+    if (payload.payment_method === 'PayPal') {
+      message('Order saved. Opening secure PayPal checkout for your $5 preview fee…');
+      sessionStorage.setItem('mbcPendingPaypalOrder', data.id);
+      const { data: checkout, error: checkoutError } = await supabaseClient.functions.invoke('paypal-preview-checkout', { body: { action: 'create-preview', order_id: data.id } });
+      if (checkoutError || !checkout?.approval_url) {
+        sessionStorage.removeItem('mbcPendingPaypalOrder');
+        message(checkout?.error || checkoutError?.message || 'Could not start PayPal checkout. Your order is saved; contact the shop for help.', true);
+        await loadCustomerOrders();
+        return;
+      }
+      location.href = checkout.approval_url;
+      return;
+    }
     const subject=encodeURIComponent('Custom artwork order — '+payload.service+' — '+String(data.id).slice(0,8));
     const body=encodeURIComponent(`Hello Monopoly Boyz!\n\nOrder ID: ${data.id}\nName: ${payload.customer_name}\nEmail: ${payload.customer_email}\nBest contact: ${payload.contact}\nService: ${payload.service}\nEstimated starting price: ${price}\nPreferred payment: ${payload.payment_method}\nPreferred style: ${payload.style}\nDesign details: ${payload.details}\n\nPlease confirm the final quote and payment instructions before I pay. Reference images uploaded: ${uploaded.length}.`);
     message('Order saved! Your request is in your account. Your email app will open with the order details so you can send the shop a copy.');
@@ -515,9 +528,32 @@ serviceSelect.addEventListener('change',()=>{const opt=serviceSelect.selectedOpt
     if (error) { message(error.message, true); return; }
     renderSession(null); setMode('login'); message('You have signed out. Log in again before placing an order.');
   });
+  async function finishPaypalReturn(session) {
+    const params = new URLSearchParams(location.search);
+    if (params.get('paypal') !== 'return') return;
+    const orderId = sessionStorage.getItem('mbcPendingPaypalOrder');
+    const paypalOrderId = params.get('token');
+    if (!session?.access_token || !orderId || !paypalOrderId) {
+      message('PayPal returned to the site, but this order could not be matched. Please contact the shop before paying again.', true);
+      return;
+    }
+    message('Confirming your PayPal payment securely…');
+    const { data, error } = await supabaseClient.functions.invoke('paypal-preview-checkout', {
+      body: { action: 'capture-preview', order_id: orderId, paypal_order_id: paypalOrderId }
+    });
+    if (error || !data?.success) {
+      message(data?.error || error?.message || 'Payment confirmation is pending. Please contact the shop with your PayPal receipt.', true);
+      return;
+    }
+    sessionStorage.removeItem('mbcPendingPaypalOrder');
+    history.replaceState({}, '', location.pathname + '#account');
+    message('Your $5 preview payment is confirmed! Your order is saved and the shop can begin preparing your preview.');
+    await loadCustomerOrders();
+  }
   supabaseClient.auth.getSession().then(({ data, error }) => {
     if (error) message(error.message, true);
     renderSession(data?.session || null);
+    if (data?.session) await finishPaypalReturn(data.session);
   });
   supabaseClient.auth.onAuthStateChange((event, session) => {
     if (event === 'PASSWORD_RECOVERY') {
