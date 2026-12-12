@@ -75,15 +75,6 @@ if(admin){
     $('#mbcAvatarPreview').src=url;out.textContent='Profile picture updated.';
   });
   db.auth.getUser().then(({data})=>{const url=data?.user?.user_metadata?.avatar_url;if(url&&$('#mbcAvatarPreview'))$('#mbcAvatarPreview').src=url;});
-  const originalRpc=db.rpc.bind(db);
-  db.rpc=async(name,args)=>{
-    const result=await originalRpc(name,args);
-    if(name==='mbc_spin_money_custom_wheel'&&!result.error&&result.data?.ok){
-      const {data:{user}}=await db.auth.getUser();
-      if(user) await db.from('mbc_wheel_history').insert({customer_id:user.id,customer_email:user.email||null,prize:result.data.prize,spin_source:result.data.spin_source});
-    }
-    return result;
-  };
   const rewardsPanel=$('[data-panel="rewards"]');
   if(rewardsPanel&&!$('#mbcWheelHistory')){
     const box=document.createElement('div');box.className='mbc-card';box.innerHTML='<h3>Customer prize history</h3><p>Recent prizes returned by the secure Money Custom Wheel.</p><div id="mbcWheelHistory">Loading prize history…</div>';
