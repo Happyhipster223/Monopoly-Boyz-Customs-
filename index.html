@@ -258,6 +258,9 @@ serviceSelect.addEventListener('change',()=>{const opt=serviceSelect.selectedOpt
   }
 
   window.__mbcClient = supabaseClient;
+  // Load the public flash-sale banner immediately for every visitor, without waiting for login/session restoration.
+  loadLiveFlashSale();
+  setInterval(loadLiveFlashSale, 60000);
   const orderStatuses = ['New','Accepted','In progress','Preview Ready','Waiting for customer','Completed','Declined','Cancelled'];
   const safeText = (value) => String(value ?? '—');
   function renderOrderCards(container, orders, isAdmin=false) {
