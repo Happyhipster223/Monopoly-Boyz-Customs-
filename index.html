@@ -50,7 +50,25 @@ radial-gradient(ellipse at 42% 20%,#ddd5 0%,transparent 24%);animation:smokeDrif
 <link rel="stylesheet" href="dashboard.css"><link rel="stylesheet" href="mbc-world.css"></head><body>
 <div id="smokeIntro" aria-hidden="true"><div class="smoke-cloud"></div><div class="smoke-cloud two"></div><img class="intro-logo" src="monopoly-boyz-customs-main-logo.png" alt=""></div>
 <header><div class="wrap"><nav><a class="brand" href="#home" aria-label="Monopoly Boyz Customs home"><img class="brand-logo" src="monopoly-boyz-customs-main-logo.png" alt="Monopoly Boyz Customs logo"></a><div class="links"><a href="#about-mbc">About MBC</a><a href="#services">Services</a><a href="#work">Portfolio</a><a href="#order">Order</a><a href="#money-wheel">Rewards</a><a class="accountNav" href="#account">Account</a><a id="customerSettingsNav" href="#customer-settings-page" hidden>Settings</a><a id="adminNav" href="#admin" hidden>Admin</a><a id="adminSettingsNav" href="#admin-settings" hidden>Settings</a></div></nav></div></header>
-<main id="home"><section id="mbc-live-deal" class="mbc-live-deal" hidden aria-live="polite"><div class="wrap"><div class="deal-kicker">✦ GOLD FLASH DEAL ✦</div><h2 id="liveDealTitle">Gaming Decals — 20% OFF</h2><p id="liveDealDescription">Limited-time savings on Gaming Decals.</p><div class="deal-price"><span id="liveDealWas">$7.25</span><strong id="liveDealNow">$5.80</strong></div><div class="deal-clock-label">OFFER ENDS IN</div><div id="liveDealCountdown" class="deal-countdown">--:--:--</div></div></section><section class="hero"><div class="wrap heroGrid"><div><div class="eyebrow">Custom designs · Made to stand out</div><img class="hero-main-logo" src="monopoly-boyz-customs-main-logo.png" alt="Monopoly Boyz Customs main logo"><h1>MONOPOLY <span>BOYZ</span><br>ART SHOP</h1><p>One vision. Your style. Custom cover art, gaming banners, decals and logos made around the look you want. Bring your idea — we’ll bring it to life.</p><a class="btn" href="#order">Start an order</a></div><img class="hero-art" src="monopoly-boyz-feature.png" alt="Monopoly Boyz red and black featured artwork"></div></section>
+<main id="home"><section id="mbc-live-deal" class="mbc-live-deal" aria-live="polite"><div class="wrap"><div class="deal-kicker">✦ GOLD FLASH DEAL ✦</div><h2 id="liveDealTitle">Gaming Decals — 20% OFF</h2><p id="liveDealDescription">Limited-time savings on Gaming Decals.</p><div class="deal-price"><span id="liveDealWas">$7.25</span><strong id="liveDealNow">$5.80</strong></div><div class="deal-clock-label">OFFER ENDS IN</div><div id="liveDealCountdown" class="deal-countdown">--:--:--</div></div></section><script>
+(function(){
+  // Immediate public-homepage countdown fallback; Supabase refreshes the official sale end time.
+  const endAt = new Date('2026-12-19T05:38:38.049991Z').getTime();
+  const banner = document.getElementById('mbc-live-deal');
+  const clock = document.getElementById('liveDealCountdown');
+  if (banner) banner.hidden = false;
+  function paintPublicDealClock(){
+    if(!clock) return;
+    const left=Math.max(0,endAt-Date.now());
+    const total=Math.floor(left/1000), days=Math.floor(total/86400);
+    const hours=Math.floor((total%86400)/3600), minutes=Math.floor((total%3600)/60), seconds=total%60;
+    clock.textContent=(days?days+'d ':'')+[hours,minutes,seconds].map(v=>String(v).padStart(2,'0')).join(':');
+    if(left<=0 && banner) banner.hidden=true;
+  }
+  paintPublicDealClock();
+  setInterval(paintPublicDealClock,1000);
+})();
+</script><section class="hero"><div class="wrap heroGrid"><div><div class="eyebrow">Custom designs · Made to stand out</div><img class="hero-main-logo" src="monopoly-boyz-customs-main-logo.png" alt="Monopoly Boyz Customs main logo"><h1>MONOPOLY <span>BOYZ</span><br>ART SHOP</h1><p>One vision. Your style. Custom cover art, gaming banners, decals and logos made around the look you want. Bring your idea — we’ll bring it to life.</p><a class="btn" href="#order">Start an order</a></div><img class="hero-art" src="monopoly-boyz-feature.png" alt="Monopoly Boyz red and black featured artwork"></div></section>
 <section id="about-mbc" class="dark"><div class="wrap"><div class="eyebrow">Meet the MBC crew</div><h2>Creative work. <span>Built around you.</span></h2><p class="muted">Monopoly Boyz Customs is a custom digital-art studio and online order shop. This website is your place to explore our work, learn what we create, send in an order, share reference images, and keep up with your order and rewards.</p><div class="services">
 <article class="service"><div class="eyebrow">What this website does</div><h3>Your online art shop</h3><p>Browse services and portfolio examples, request custom work, upload inspiration images, choose an available payment option, and use your customer account to follow your orders.</p></article>
 <article class="service"><div class="eyebrow">What the crew creates</div><h3>Custom designs</h3><p>Our creative crew can work on logos, business and crew branding, music cover art, gaming decals, gaming banners, profile graphics, character artwork, and other custom digital designs.</p></article>
