@@ -3,16 +3,24 @@
   'use strict';
   let db=null, user=null, busy=false;
   const $=(s,r=document)=>r.querySelector(s);
-  const tier=p=>p>=3000?'VIP':p>=1500?'Gold':p>=500?'Silver':'Starter';
+  const tier=p=>p>=3000?'Premium':p>=1500?'Gold':p>=500?'Silver':'Starter';
   const next=p=>p<500?500:p<1500?1500:p<3000?3000:null;
   const date=v=>v?new Date(v).toLocaleDateString():'—';
   function message(t,bad){const el=$('#mbcWorldMessage');if(!el)return;el.textContent=t||'';el.hidden=!t;el.classList.toggle('is-error',!!bad);}
   function copy(t){if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t);const x=document.createElement('textarea');x.value=t;document.body.append(x);x.select();document.execCommand('copy');x.remove();return Promise.resolve();}
   function installCustomer(){
-    const settings=$('#customer-settings-page');if(!settings||$('#mbcWorldPanel'))return;
-    const p=document.createElement('section');p.id='mbcWorldPanel';p.className='mbc-world-page';
+    let page=$('#mbc-world-page');
+    if(!page){
+      page=document.createElement('section');page.id='mbc-world-page';page.className='dark';
+      const wrap=document.createElement('div');wrap.className='wrap';page.append(wrap);
+      const adminSection=$('#admin');if(adminSection&&adminSection.parentNode)adminSection.parentNode.insertBefore(page,adminSection);else document.querySelector('main')?.append(page);
+    }
+    const mount=$('#mbc-world-page .wrap');
+    if(!mount||$('#mbcWorldPanel'))return;
+    const p=document.createElement('div');p.id='mbcWorldPanel';p.className='mbc-world-page';
     p.innerHTML=
       '<div class="mbc-world-heading"><div><span class="mbc-world-kicker">MONOPOLY BOYZ CUSTOMS</span><h2>MBC <em>WORLD</em></h2><p>Your points, perks, referrals and member rewards — all in one place.</p></div><span class="mbc-world-stamp">MEMBER CLUB</span></div>'+
+      '<div class="mbc-world-packages"><article class="mbc-world-package silver"><span class="mbc-world-kicker">MEMBER TIER 01</span><h3>SILVER</h3><strong>500 POINTS</strong><p>Unlock Silver status after earning 500 lifetime points.</p><small>Earn 1 point per whole dollar on completed orders.</small></article><article class="mbc-world-package gold"><span class="mbc-world-kicker">MEMBER TIER 02</span><h3>GOLD</h3><strong>1,500 POINTS</strong><p>Unlock Gold status after earning 1,500 lifetime points.</p><small>Includes the same MBC WORLD rewards and referral program.</small></article><article class="mbc-world-package premium"><span class="mbc-world-kicker">TOP MEMBER TIER</span><h3>PREMIUM</h3><strong>3,000 POINTS</strong><p>Unlock Premium status after earning 3,000 lifetime points.</p><small>Highest current loyalty tier in MBC WORLD.</small></article></div>'+
       '<div id="mbcWorldMessage" class="mbc-world-message" role="status" hidden></div>'+
       '<div class="mbc-world-stats"><article><small>AVAILABLE POINTS</small><strong id="mbcWorldPoints">—</strong><span>Ready to redeem</span></article><article><small>MEMBERSHIP LEVEL</small><strong id="mbcWorldTier">—</strong><span id="mbcWorldTierHint">Your status</span></article><article><small>LIFETIME POINTS</small><strong id="mbcWorldLifetime">—</strong><span>Earned so far</span></article></div>'+
       '<div class="mbc-world-progress"><div class="mbc-world-progress-top"><b id="mbcWorldProgressTitle">Your next level</b><span id="mbcWorldProgressText">—</span></div><div class="mbc-world-track"><span id="mbcWorldProgressBar"></span></div></div>'+
@@ -20,11 +28,11 @@
       '<article class="mbc-world-card"><span class="mbc-world-kicker">MEMBER PERKS</span><h3>Rewards Shop</h3><p>Trade points for shop rewards. Requests are reviewed before a reward is issued.</p><div class="mbc-world-reward"><div><b>$5 OFF</b><small>500 points</small></div><button type="button" data-mbc-redeem="discount_5">REDEEM</button></div><div class="mbc-world-reward"><div><b>$10 OFF</b><small>950 points</small></div><button type="button" data-mbc-redeem="discount_10">REDEEM</button></div><div class="mbc-world-reward"><div><b>FREE GAMING DECAL</b><small>700 points</small></div><button type="button" data-mbc-redeem="free_decal">REDEEM</button></div></article></div>'+
       '<article class="mbc-world-card mbc-world-flash"><div class="mbc-world-card-head"><div><span class="mbc-world-kicker">LIMITED TIME</span><h3>Flash Sales</h3></div><span class="mbc-world-live">LIVE OFFERS</span></div><div id="mbcWorldFlashSales">Loading current offers…</div></article>'+
       '<div class="mbc-world-grid mbc-world-lower"><article class="mbc-world-card"><h3>My Reward Requests</h3><div id="mbcWorldRedemptions" class="mbc-world-list">Loading…</div></article><article class="mbc-world-card"><h3>My Referrals</h3><div id="mbcWorldReferrals" class="mbc-world-list">Loading…</div></article></div>'+
-      '<p class="mbc-world-footnote">Earn 1 point for every whole dollar on completed orders. Tiers are based on lifetime points: Starter, Silver (500), Gold (1,500) and VIP (3,000). Referral bonuses are awarded after the referred customer’s first completed order.</p>';
-    settings.prepend(p);
+      '<p class="mbc-world-footnote">Earn 1 point for every whole dollar on completed orders. Levels are Starter, Silver (500), Gold (1,500) and Premium (3,000). Referral bonuses are awarded after the referred customer’s first completed order.</p>';
+    mount.append(p);
     const actions=$('#accountSignedIn .authActions');
-    if(actions&&!$('#mbcWorldAccountLink')){const a=document.createElement('a');a.id='mbcWorldAccountLink';a.className='btn';a.href='#customer-settings-page';a.textContent='MBC WORLD';actions.prepend(a);}
-    const nav=$('.links');if(nav&&!$('#mbcWorldNav')){const a=document.createElement('a');a.id='mbcWorldNav';a.href='#customer-settings-page';a.textContent='MBC WORLD';a.hidden=true;nav.append(a);}
+    if(actions&&!$('#mbcWorldAccountLink')){const a=document.createElement('a');a.id='mbcWorldAccountLink';a.className='btn';a.href='#mbc-world-page';a.textContent='MBC WORLD';actions.prepend(a);}
+    const nav=$('.links');if(nav&&!$('#mbcWorldNav')){const a=document.createElement('a');a.id='mbcWorldNav';a.href='#mbc-world-page';a.textContent='MBC WORLD';a.hidden=true;nav.append(a);}
     const ref=new URLSearchParams(location.search).get('ref');if(ref)$('#mbcWorldApplyCode').value=ref.toUpperCase();
   }
   function row(title,sub,status,code){const el=document.createElement('div');el.className='mbc-world-list-row';const left=document.createElement('div');const b=document.createElement('b');b.textContent=title;const small=document.createElement('small');small.textContent=sub;left.append(b,small);if(code){const c=document.createElement('small');c.className='mbc-world-issued-code';c.textContent='CODE: '+code;left.append(c);}const badge=document.createElement('span');badge.className='mbc-world-status '+(status==='Approved'||status==='Used'||status==='rewarded'?'good':status==='Declined'?'bad':'pending');badge.textContent=status;el.append(left,badge);return el;}
@@ -44,8 +52,8 @@
       const a=results[0].data,refs=results[1].data||[],reds=results[2].data||[],sales=results[3].data||[],ledger=results[4].data||[];
       const bal=Number(a.points_balance||0),life=Number(a.lifetime_points||0),t=tier(life),n=next(life);
       $('#mbcWorldPoints').textContent=bal.toLocaleString();$('#mbcWorldTier').textContent=t;$('#mbcWorldLifetime').textContent=life.toLocaleString();
-      $('#mbcWorldTierHint').textContent=n===null?'Top member level unlocked':(n-life)+' points to '+(n===500?'Silver':n===1500?'Gold':'VIP');
-      $('#mbcWorldProgressTitle').textContent=n===null?'VIP status unlocked':'Progress to '+(n===500?'Silver':n===1500?'Gold':'VIP');
+      $('#mbcWorldTierHint').textContent=n===null?'Top member level unlocked':(n-life)+' points to '+(n===500?'Silver':n===1500?'Gold':'Premium');
+      $('#mbcWorldProgressTitle').textContent=n===null?'Premium status unlocked':'Progress to '+(n===500?'Silver':n===1500?'Gold':'Premium');
       $('#mbcWorldProgressText').textContent=n===null?'MAX LEVEL':life.toLocaleString()+' / '+n.toLocaleString()+' pts';
       const floor=n===500?0:n===1500?500:1500,ceil=n===500?500:n===1500?1000:1500;
       $('#mbcWorldProgressBar').style.width=n===null?'100%':Math.max(0,Math.min(100,(life-floor)/ceil*100))+'%';
@@ -92,32 +100,28 @@
     sales.forEach(x=>{const r=document.createElement('div');r.className='mbc-world-admin-rowline';const i=document.createElement('div');const b=document.createElement('b');b.textContent=x.title;const s=document.createElement('small');s.textContent=x.discount_label+' · ends '+date(x.ends_at);i.append(b,s);const btn=document.createElement('button');btn.type='button';btn.className='mbc-world-mini-btn';btn.textContent=x.active?'DEACTIVATE':'ACTIVATE';btn.onclick=async()=>{const u=await db.from('mbc_world_flash_sales').update({active:!x.active}).eq('id',x.id);if(u.error)alert(u.error.message);else loadAdmin();};r.append(i,btn);sm.append(r);});
   }
   document.addEventListener('click',e=>{
-    const worldNav=e.target.closest('#mbcWorldNav');
-    const isAdmin=user?.email?.toLowerCase()==='monopolykash0@gmail.com';
-    if(worldNav&&isAdmin){
-      e.preventDefault();
-      let attempts=0;
-      const openRewards=()=>{
-        const adminNav=$('#adminNav');
-        const rewardsTab=document.querySelector('.mbc-side [data-tab="rewards"]');
-        if(adminNav&&!adminNav.hidden&&rewardsTab){
-          location.hash='#admin';
-          setTimeout(()=>rewardsTab.click(),120);
-          return;
-        }
-        if(attempts++<60){setTimeout(openRewards,100);return;}
-        alert('Admin access is not ready yet. Please sign out and sign back in, then try MBC WORLD again.');
-      };
-      openRewards();
-      return;
-    }
     const redeem=e.target.closest('[data-mbc-redeem]');if(redeem){e.preventDefault();if(user)redeemReward(redeem.dataset.mbcRedeem);else location.hash='#account';}
     if(e.target.closest('#mbcWorldCopyCode')){const c=$('#mbcWorldReferralCode')?.textContent;if(c)copy(c).then(()=>message('Referral code copied.'));}
     if(e.target.closest('#mbcWorldCopyLink')){const c=$('#mbcWorldReferralCode')?.textContent;if(c)copy(location.origin+location.pathname+'?ref='+encodeURIComponent(c)).then(()=>message('Invite link copied.'));}
     if(e.target.closest('#mbcWorldApplyBtn'))applyReferral();
   });
   async function redeemReward(k){await redeem(k);}
-  function sessionChanged(s){user=s?.user||null;if(!user){if($('#mbcWorldNav'))$('#mbcWorldNav').hidden=true;return;}const isAdmin=user.email?.toLowerCase()==='monopolykash0@gmail.com';installCustomer();const nav=$('#mbcWorldNav');if(nav&&isAdmin){nav.href='#admin';nav.textContent='MBC WORLD';nav.hidden=false;}if(!isAdmin)loadCustomer();if(isAdmin){installAdmin();loadAdmin();}}
+  function sessionChanged(s){
+    user=s?.user||null;
+    const page=$('#mbc-world-page'),nav=$('#mbcWorldNav');
+    if(!user){
+      if(nav)nav.hidden=true;
+      if(page)page.hidden=true;
+      if(location.hash==='#mbc-world-page')location.hash='#account';
+      return;
+    }
+    const isAdmin=user.email?.toLowerCase()==='monopolykash0@gmail.com';
+    installCustomer();
+    if($('#mbc-world-page'))$('#mbc-world-page').hidden=false;
+    if(nav){nav.href='#mbc-world-page';nav.textContent='MBC WORLD';nav.hidden=false;}
+    loadCustomer();
+    if(isAdmin){installAdmin();loadAdmin();}
+  }
   window.addEventListener('mbc-session-change',e=>{db=window.__mbcClient;sessionChanged(e.detail);});
   function boot(){if(!window.__mbcClient||!window.__mbcSession)return false;db=window.__mbcClient;sessionChanged(window.__mbcSession);return true;}
   if(!boot()){let tries=0;const timer=setInterval(()=>{tries++;if(boot()||tries>80)clearInterval(timer);},250);}
