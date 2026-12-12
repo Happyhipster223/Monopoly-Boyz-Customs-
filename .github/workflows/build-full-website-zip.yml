@@ -1,0 +1,24 @@
+name: Build full website ZIP
+on:
+  push:
+    branches:
+      - mbc-gallery-images-dec2026
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package complete website source
+        run: |
+          mkdir -p package
+          rsync -a --exclude='.git' --exclude='.github' --exclude='*.zip' --exclude='package' ./ package/
+          cd package
+          zip -qr ../Monopoly-Boyz-Customs-Full-Website.zip .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: monopoly-boyz-customs-full-website
+          path: Monopoly-Boyz-Customs-Full-Website.zip
+          if-no-files-found: error
