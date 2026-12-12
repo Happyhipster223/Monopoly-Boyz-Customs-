@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080808"><title>Customer Design Studio | Monopoly Boyz Customs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik+Wet+Paint&family=Anton&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#ed1026;--gold:#d8ae55;--bg:#080808;--panel:#151515;--line:#333}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#31060c 0,transparent 42%),var(--bg);color:#f5f5f5;font-family:Arial,sans-serif}.wrap{width:min(1180px,94%);margin:auto}header{border-bottom:1px solid #383033;background:#080808eF;position:sticky;top:0;z-index:5}.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:1000;letter-spacing:1px;text-decoration:none}.brand span{color:var(--red)}.nav a:last-child{color:#f5d58c;text-decoration:none;font-size:13px}.hero{padding:35px 0 20px}.eyebrow{color:#f1c875;letter-spacing:3px;font-size:11px;font-weight:bold;text-transform:uppercase}.hero h1{font-size:clamp(34px,6vw,62px);line-height:.98;margin:12px 0;text-transform:uppercase}.hero h1 span{color:var(--red)}.hero p{max-width:720px;color:#aaa;line-height:1.7}.studio{display:grid;grid-template-columns:330px minmax(0,1fr);gap:18px;align-items:start;padding:18px 0 60px}.panel{background:linear-gradient(145deg,#191919,#101010);border:1px solid #383838;border-radius:12px;padding:18px}.panel h2{font-size:16px;text-transform:uppercase;margin:0 0 16px;letter-spacing:1px}.field{margin:0 0 14px}.field label{display:block;font-size:11px;color:#bbb;text-transform:uppercase;font-weight:bold;margin-bottom:7px;letter-spacing:.6px}.field input,.field select,.field textarea{width:100%;background:#080808;border:1px solid #454545;color:white;border-radius:6px;padding:11px;font:inherit}.field input[type=color]{height:42px;padding:4px}.field input[type=file]{font-size:12px}.field textarea{min-height:76px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pricebox{background:#210a0e;border:1px solid #64202a;border-radius:9px;padding:14px;margin:16px 0}.pricebox small{color:#c6a5a8;text-transform:uppercase;letter-spacing:1px}.pricebox strong{display:block;font-size:27px;color:#f1c875;margin-top:5px}.hint{font-size:12px;color:#aaa;line-height:1.6}.btn{border:0;border-radius:6px;padding:13px 16px;background:var(--red);color:white;font-weight:900;text-transform:uppercase;letter-spacing:.6px;cursor:pointer;width:100%}.btn:disabled{opacity:.55;cursor:not-allowed}.btn.secondary{background:#292929;border:1px solid #555}.previewPanel{min-width:0}.previewTop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}.previewTop h2{margin:0}.tag{font-size:10px;border:1px solid #775c27;color:#f1c875;padding:6px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:1px}.canvasWrap{width:100%;max-width:760px;margin:auto;background:#050505;border:1px solid #454545;padding:10px;border-radius:10px}.canvasWrap canvas{width:100%;height:auto;display:block;background:#151515;aspect-ratio:1}.underCanvas{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#aaa;font-size:11px;margin-top:10px}.notice{border-left:3px solid var(--gold);background:#211b10;padding:12px;color:#ddd;font-size:12px;line-height:1.6;margin-top:14px}.status{margin-top:12px;padding:12px;border:1px solid #444;border-radius:7px;color:#ddd;font-size:13px;line-height:1.5;display:none}.status.error{border-color:#9b2632;color:#ffb8c0}.status.success{border-color:#4c8059;color:#b7e6c1}footer{border-top:1px solid #333;padding:24px 0;color:#888;font-size:12px}@media(max-width:850px){.studio{grid-template-columns:1fr}.previewPanel{order:-1}}@media(max-width:520px){.nav{height:58px}.hero{padding-top:25px}.panel{padding:14px}.studio{padding-top:10px}.previewTop{align-items:flex-start;flex-direction:column}}
+</style></head><body>
+<header><div class="wrap nav"><a class="brand" href="index.html">MONOPOLY <span>BOYZ</span> CUSTOMS</a><a href="index.html#account">Customer account / Sign in</a></div></header>
+<main class="wrap"><section class="hero"><div class="eyebrow">MBC customer creative lab</div><h1>Build your design.<br><span>Make it yours.</span></h1><p>Create a custom concept in the browser, preview it with a protective watermark, and submit it as an order. Your selected product's starting price is shown before you submit.</p></section>
+<section class="studio">
+<aside class="panel"><h2>Design controls</h2>
+<div class="field"><label for="kind">What are you creating?</label><select id="kind"><option value="Album / cover art" data-price="20">Album / cover art — from $20</option><option value="Custom logo" data-price="15">Custom logo — from $15</option><option value="Gaming decal" data-price="7.25">Gaming decal — $7.25</option><option value="Gaming banner" data-price="0">Gaming banner — custom quote</option><option value="Other custom artwork" data-price="0">Other custom artwork — custom quote</option></select></div>
+<div class="field"><label for="headline">Main wording</label><input id="headline" maxlength="42" value="YOUR DESIGN"></div>
+<div class="field"><label for="subline">Second line</label><input id="subline" maxlength="55" placeholder="Add artist name, slogan, or details"></div>
+<div class="grid2"><div class="field"><label for="textColor">Text color</label><input id="textColor" type="color" value="#ed1026"></div><div class="field"><label for="bgColor">Background</label><input id="bgColor" type="color" value="#171717"></div></div>
+<div class="field"><label for="font">Letter style</label><select id="font"><option value="Anton">Bold / Impact</option><option value="Rubik Wet Paint">Drip / Street</option><option value="Oswald">Clean / Modern</option><option value="Arial">Classic</option></select></div>
+<div class="field"><label for="size">Main text size</label><input id="size" type="range" min="42" max="116" value="82"></div>
+<div class="field"><label for="artImage">Add your own image / reference</label><input id="artImage" type="file" accept="image/png,image/jpeg,image/webp"></div>
+<div class="field"><label for="details">Extra instructions for the artist</label><textarea id="details" maxlength="1200" placeholder="Colors, theme, effects, placement, anything you want changed..."></textarea></div>
+<div class="pricebox"><small>Your selected starting price</small><strong id="price">$20.00</strong><div class="hint" id="priceNote">Final total is confirmed before payment if extra work changes the quote.</div></div>
+<button class="btn" id="submitDesign">Submit design for order</button>
+<button class="btn secondary" id="resetDesign" type="button" style="margin-top:9px">Reset preview</button>
+<div class="notice">PREVIEW PROTECTION: the preview includes an MBC watermark. Clean, full-quality artwork is not delivered or unlocked until payment is verified by the shop. Screenshots cannot be completely blocked by a website.</div>
+<div id="studioStatus" class="status" role="status" aria-live="polite"></div>
+<p class="hint">Sign in to your existing MBC customer account before submitting. <a href="index.html#account" style="color:#f1c875">Sign in here</a>.</p>
+</aside>
+<section class="panel previewPanel"><div class="previewTop"><h2>Your live preview</h2><span class="tag">Watermarked preview only</span></div><div class="canvasWrap"><canvas id="designCanvas" width="1000" height="1000" aria-label="Live design preview"></canvas></div><div class="underCanvas"><span>Square artwork preview · 1000 × 1000</span><span>Original files stay protected</span></div></section>
+</section></main><footer><div class="wrap">© Monopoly Boyz Customs · Customer Design Studio · <a href="index.html" style="color:#bbb">Return to main shop</a></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+ const SUPABASE_URL='https://xzujitncldfhziusbfqz.supabase.co';
+ const SUPABASE_PUBLISHABLE_KEY='sb_publishable_yjmX4VliF04rUzEB0KpMSg_VDBeU3o0';
+ const client=window.supabase?.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
+ const canvas=document.getElementById('designCanvas'),ctx=canvas.getContext('2d');
+ const $=id=>document.getElementById(id);let uploadedImage=null,session=null;
+ function status(msg,type=''){const el=$('studioStatus');el.textContent=msg;el.className='status '+type;el.style.display='block'}
+ function selected(){return $('kind').selectedOptions[0]}
+ function price(){const p=Number(selected().dataset.price||0);$('price').textContent=p?new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(p):'Custom quote';$('priceNote').textContent=p?'Starting price shown. The shop confirms any additional charge before payment.':'The shop will review your design and confirm a quote before payment.';return p}
+ function paint(){
+  const bg=$('bgColor').value,fg=$('textColor').value,font=$('font').value,size=Number($('size').value);
+  ctx.clearRect(0,0,1000,1000);ctx.fillStyle=bg;ctx.fillRect(0,0,1000,1000);
+  if(uploadedImage){const r=Math.min(900/uploadedImage.width,690/uploadedImage.height);const w=uploadedImage.width*r,h=uploadedImage.height*r;ctx.globalAlpha=.78;ctx.drawImage(uploadedImage,(1000-w)/2,100+(690-h)/2,w,h);ctx.globalAlpha=1}
+  const grad=ctx.createLinearGradient(0,0,1000,1000);grad.addColorStop(0,'#ffffff12');grad.addColorStop(1,'#00000055');ctx.fillStyle=grad;ctx.fillRect(0,0,1000,1000);
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='900 '+size+'px "'+font+'", Impact, sans-serif';ctx.lineWidth=7;ctx.strokeStyle='#000000';ctx.fillStyle=fg;
+  const title=$('headline').value.trim().slice(0,42)||'YOUR DESIGN';let words=title.split(' '),lines=[],line='';
+  for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>850&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);
+  const start=lines.length>1?690-(lines.length-1)*size*.55:710;
+  lines.slice(0,3).forEach((t,i)=>{ctx.strokeText(t,500,start+i*size*1.08,900);ctx.fillText(t,500,start+i*size*1.08,900)});
+  const sub=$('subline').value.trim();if(sub){ctx.font='600 38px Oswald,Arial,sans-serif';ctx.fillStyle='#ffffff';ctx.strokeText(sub,500,825,850);ctx.fillText(sub,500,825,850)}
+  ctx.save();ctx.translate(500,500);ctx.rotate(-Math.PI/5);ctx.font='900 74px Arial';ctx.textAlign='center';ctx.fillStyle='rgba(255,255,255,.23)';ctx.fillText('MONOPOLY BOYZ CUSTOMS',0,0);ctx.restore();
+  ctx.strokeStyle='#ffffff33';ctx.lineWidth=3;ctx.strokeRect(25,25,950,950);
+ }
+ ['headline','subline','textColor','bgColor','font','size'].forEach(id=>$(id).addEventListener('input',paint));
+ $('kind').addEventListener('change',price);
+ $('artImage').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;if(f.size>8*1024*1024){status('Please use an image smaller than 8 MB.','error');e.target.value='';return}const url=URL.createObjectURL(f),img=new Image();img.onload=()=>{uploadedImage=img;paint();URL.revokeObjectURL(url)};img.onerror=()=>status('That image could not be loaded.','error');img.src=url});
+ $('resetDesign').addEventListener('click',()=>{$('headline').value='YOUR DESIGN';$('subline').value='';$('textColor').value='#ed1026';$('bgColor').value='#171717';$('font').value='Anton';$('size').value='82';$('details').value='';$('artImage').value='';uploadedImage=null;price();paint();status('Preview reset.')});
+ async function loadSession(){if(!client){status('Customer login is unavailable. Open the main shop and sign in.','error');return}const {data}=await client.auth.getSession();session=data.session;client.auth.onAuthStateChange((_e,s)=>session=s)}
+ $('submitDesign').addEventListener('click',async()=>{
+  const btn=$('submitDesign');if(!client){status('Customer login could not load. Please return to the main shop.','error');return}
+  if(!session?.user){status('Please sign in to your MBC customer account first. Your design is still on this screen.','error');return}
+  btn.disabled=true;btn.textContent='Submitting design…';
+  try{
+   const p=price(),type=selected().value;
+   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+   if(!blob)throw new Error('Could not prepare your preview.');
+   const path=session.user.id+'/studio-preview-'+Date.now()+'.png';
+   const {error:upErr}=await client.storage.from('mbc-customer-uploads').upload(path,blob,{contentType:'image/png',upsert:false});
+   if(upErr)throw new Error('Preview upload failed: '+upErr.message);
+   const details=['Customer Design Studio submission','Design type: '+type,'Main wording: '+$('headline').value,'Second line: '+$('subline').value,'Text color: '+$('textColor').value,'Background: '+$('bgColor').value,'Font: '+$('font').value,'Starting price: '+(p?'$'+p.toFixed(2):'Custom quote'),'Extra instructions: '+$('details').value].join('\n');
+   const payload={customer_id:session.user.id,customer_email:session.user.email,customer_name:session.user.user_metadata?.full_name||session.user.email?.split('@')[0]||'Customer',service:'Customer Design Studio — '+type,estimated_price:p?'From $'+p.toFixed(2):'Custom quote',payment_method:'PayPal',style:'Customer-created studio design',details,reference_files:['private:'+path],status:'New',payment_status:'Unpaid'};
+   const {data,error}=await client.from('mbc_orders').insert(payload).select('id').single();
+   if(error)throw new Error('Order could not be saved: '+error.message);
+   status('Your design was submitted successfully. Order #'+data.id.slice(0,8)+'. It is saved in your MBC customer account as unpaid. The shop will confirm the final total and send the secure payment instructions. Your watermarked preview is stored privately; no clean artwork has been released.','success');
+   btn.textContent='Design submitted';
+  }catch(e){status(e.message||'Could not submit your design. Please try again.','error');btn.disabled=false;btn.textContent='Submit design for order'}
+ });
+ loadSession();price();paint();
+})();
+</script></body></html>
