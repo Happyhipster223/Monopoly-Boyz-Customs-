@@ -550,7 +550,7 @@ serviceSelect.addEventListener('change',()=>{const opt=serviceSelect.selectedOpt
     message('Your $5 preview payment is confirmed! Your order is saved and the shop can begin preparing your preview.');
     await loadCustomerOrders();
   }
-  supabaseClient.auth.getSession().then(({ data, error }) => {
+  supabaseClient.auth.getSession().then(async ({ data, error }) => {
     if (error) message(error.message, true);
     renderSession(data?.session || null);
     if (data?.session) await finishPaypalReturn(data.session);
