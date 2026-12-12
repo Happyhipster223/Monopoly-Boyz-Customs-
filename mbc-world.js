@@ -106,7 +106,7 @@
     if(e.target.closest('#mbcWorldApplyBtn'))applyReferral();
   });
   async function redeemReward(k){await redeem(k);}
-  function sessionChanged(s){
+  async function sessionChanged(s){
     user=s?.user||null;
     const page=$('#mbc-world-page'),nav=$('#mbcWorldNav');
     if(!user){
@@ -115,7 +115,8 @@
       if(location.hash==='#mbc-world-page')location.hash='#account';
       return;
     }
-    const isAdmin=user.email?.toLowerCase()==='monopolykash0@gmail.com';
+    const {data:adminProfile,error:adminProfileError}=await db.from('mbc_profiles').select('role').eq('id',user.id).maybeSingle();
+    const isAdmin=!adminProfileError&&adminProfile?.role==='admin';
     installCustomer();
     if($('#mbc-world-page'))$('#mbc-world-page').hidden=false;
     if(nav){nav.href='#mbc-world-page';nav.textContent='MBC WORLD';nav.hidden=false;}
