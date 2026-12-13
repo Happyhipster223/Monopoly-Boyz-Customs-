@@ -65,7 +65,7 @@
    const stamp=Date.now(),path=session.user.id+'/studio-preview-'+stamp+'.png';
    const {error:uploadError}=await db.storage.from('mbc-customer-uploads').upload(path,blob,{contentType:'image/png',upsert:false});
    if(uploadError)throw new Error('Private preview upload failed: '+uploadError.message);let originalPath='';const originalFile=$('artImage').files?.[0];if(originalFile){originalPath=session.user.id+'/studio-original-'+stamp+'-'+originalFile.name.replace(/[^a-zA-Z0-9._-]/g,'_');const {error:originalError}=await db.storage.from('mbc-customer-uploads').upload(originalPath,originalFile,{contentType:originalFile.type,upsert:false});if(originalError)throw new Error('Original picture upload failed: '+originalError.message)}
-   const details=['Customer Design Studio submission','Design type: '+type,'Main wording: '+$('headline').value,'Second line: '+$('subline').value,'Text color: '+$('textColor').value,'Background: '+$('bgColor').value,'Font: '+$('font').value,'Starting price including Pro: '+(amount?'
+   const details=['Customer Design Studio submission','Design type: '+type,'Main wording: '+$('headline').value,'Second line: '+$('subline').value,'Text color: '+$('textColor').value,'Background: '+$('bgColor').value,'Font: '+$('font').value,'Starting price including Pro: '+(amount?'$'+amount.toFixed(2):'Custom quote'),'Studio Pro: '+(pro?'YES (+$10.00)':'No'),'Premium effect: '+(pro?$('effect').value:'Standard'),'Premium frame: '+(pro?$('frame').value:'Standard'),'Picture scale: '+(pro?$('imageScale').value+'%':'Standard'),'Picture rotation: '+(pro?$('imageRotate').value+' degrees':'Standard'),'Picture brightness: '+(pro?$('imageBrightness').value+'%':'Standard'),'Original image: '+(originalPath?'private:'+originalPath:'None'),'Extra instructions: '+$('details').value].join('\\n');
    const payload={customer_id:session.user.id,customer_email:session.user.email,customer_name:session.user.user_metadata?.full_name||session.user.email?.split('@')[0]||'Customer',service:type,estimated_price:amount?'$'+amount.toFixed(2):'Custom quote',payment_method:payment,style:'Customer Design Studio',details,reference_files:['private:'+path,...(originalPath?['private:'+originalPath]:[])],status:'New',payment_status:'Unpaid'};
    const {data:order,error}=await db.from('mbc_orders').insert(payload).select('id').single();if(error)throw new Error('Order could not be saved: '+error.message);
    if(payment==='PayPal'&&amount>0){
@@ -88,29 +88,5 @@
   }else if(q.get('paypal')==='cancel'){status('PayPal checkout was cancelled. Your order remains unpaid.','error');history.replaceState({},'',location.pathname)}
  }
  loadSession().then(handlePaypalReturn);price();paint();const c=$('designCanvas');c.addEventListener('pointerdown',e=>{if(!uploadedImage)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)*1000/r.width,y=(e.clientY-r.top)*1000/r.height;isDragging=Math.abs(x-imageX)<470&&Math.abs(y-imageY)<430;dragOffsetX=x-imageX;dragOffsetY=y-imageY;if(isDragging)c.setPointerCapture(e.pointerId)});c.addEventListener('pointermove',e=>{if(!isDragging)return;const r=c.getBoundingClientRect();imageX=(e.clientX-r.left)*1000/r.width-dragOffsetX;imageY=(e.clientY-r.top)*1000/r.height-dragOffsetY;paint()});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>c.addEventListener(ev,()=>{isDragging=false}));
-})();
-</script></body></html>+amount.toFixed(2):'Custom quote'),'Studio Pro: '+(pro?'YES (+$10.00)':'No'),'Premium effect: '+(pro?$('effect').value:'Standard'),'Premium frame: '+(pro?$('frame').value:'Standard'),'Picture scale: '+(pro?$('imageScale').value+'%':'Standard'),'Picture rotation: '+(pro?$('imageRotate').value+' degrees':'Standard'),'Picture brightness: '+(pro?$('imageBrightness').value+'%':'Standard'),'Original image: '+(originalPath?'private:'+originalPath:'None'),'Extra instructions: '+$('details').value].join('\n');
-   const payload={customer_id:session.user.id,customer_email:session.user.email,customer_name:session.user.user_metadata?.full_name||session.user.email?.split('@')[0]||'Customer',service:type,estimated_price:amount?'$'+amount.toFixed(2):'Custom quote',payment_method:payment,style:'Customer Design Studio',details,reference_files:['private:'+path],status:'New',payment_status:'Unpaid'};
-   const {data:order,error}=await db.from('mbc_orders').insert(payload).select('id').single();if(error)throw new Error('Order could not be saved: '+error.message);
-   if(payment==='PayPal'&&amount>0){
-    const {data:checkout,error:checkoutError}=await db.functions.invoke('studio-paypal-checkout',{body:{action:'create',order_id:order.id}});
-    if(checkoutError||!checkout?.approval_url)throw new Error(checkout?.error||checkoutError?.message||'PayPal checkout could not start. Your order was saved; contact the shop to complete payment.');
-    status('Order #'+order.id.slice(0,8)+' saved. Opening secure PayPal checkout. Your artwork stays locked until PayPal confirms payment.','success');window.location.assign(checkout.approval_url);return;
-   }
-   if(payment==='Cash App'&&amount>0){$('cashAppPay').style.display='block';status('Order #'+order.id.slice(0,8)+' saved. Use the Cash App button below to pay. Cash App link payments cannot automatically notify this website, so your order remains UNPAID until the shop verifies the payment.','success')}
-   else status('Order #'+order.id.slice(0,8)+' submitted. The shop will review your custom quote and contact you before payment. Your watermarked preview is stored privately.','success');
-   btn.textContent='Design submitted';
-  }catch(error){status(error.message||'Could not submit your design. Please try again.','error');btn.disabled=false;btn.textContent='Submit design for order'}
- });
- async function handlePaypalReturn(){
-  const q=new URLSearchParams(location.search),orderId=q.get('order_id'),token=q.get('token');
-  if(q.get('paypal')==='return'&&orderId&&token){
-   status('Confirming your PayPal payment securely…');
-   try{const {data,error}=await db.functions.invoke('studio-paypal-checkout',{body:{action:'capture',order_id:orderId,paypal_order_id:token}});if(error||!data?.success)throw new Error(data?.error||error?.message||'Payment confirmation failed. Contact the shop with your PayPal receipt.');status('PayPal payment verified for order #'+orderId.slice(0,8)+'. Your order is now marked PAID.','success')}
-   catch(error){status(error.message||'Could not verify payment. No clean artwork has been released.','error')}
-   history.replaceState({},'',location.pathname);
-  }else if(q.get('paypal')==='cancel'){status('PayPal checkout was cancelled. Your order remains unpaid.','error');history.replaceState({},'',location.pathname)}
- }
- loadSession().then(handlePaypalReturn);price();paint();
 })();
 </script></body></html>
