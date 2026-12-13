@@ -83,17 +83,15 @@
       '<div class="mbc-world-admin-block"><h4>Create a flash sale</h4><form id="mbcWorldFlashForm" class="mbc-world-flash-form"><label>Offer title<input name="title" required maxlength="90" placeholder="Weekend custom-art special"></label><label>Offer details<input name="description" maxlength="220" placeholder="Short description customers will see"></label><div class="mbc-world-admin-row"><label>Discount percent<input name="discount_percent" type="number" min="1" max="100" step="1" required placeholder="20"></label><label>Ends on<input name="ends_at" type="datetime-local" required></label></div><button class="btn" type="submit">PUBLISH FLASH SALE</button><p id="mbcWorldFlashAdminMessage"></p></form></div><div class="mbc-world-admin-block"><h4>Live and scheduled offers</h4><div id="mbcWorldAdminSales">Loading…</div></div>';
     mount.append(box);
     const rewardBlock=box.querySelector('.mbc-world-admin-block');
-    const rewardsPanel=$('[data-panel="rewards"]');
-    if(rewardBlock&&rewardsPanel){
+    if(rewardBlock){
       const note=document.createElement('p');
       note.className='mbc-world-admin-note';
-      note.textContent='Review customer reward requests here. Approving a discount creates its code automatically; declining returns the points.';
+      note.textContent='Review MBC WORLD points requests here. Approving a discount creates its code automatically; declining returns the points to the customer.';
       rewardBlock.insertBefore(note,rewardBlock.querySelector('#mbcWorldAdminRedemptions'));
       const refreshButton=document.createElement('button');
       refreshButton.type='button';refreshButton.id='mbcWorldRedemptionRefresh';
       refreshButton.className='btn secondary-btn';refreshButton.textContent='REFRESH REQUESTS';
       rewardBlock.insertBefore(refreshButton,rewardBlock.querySelector('#mbcWorldAdminRedemptions'));
-      rewardsPanel.append(rewardBlock);
       refreshButton.addEventListener('click',loadAdmin);
     }
     $('#mbcWorldAdminRefresh').addEventListener('click',loadAdmin);
