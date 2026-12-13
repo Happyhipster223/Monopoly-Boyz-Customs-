@@ -81,7 +81,22 @@
       '<div class="mbc-world-admin-stats"><div><small>MEMBER ACCOUNTS</small><b id="mbcWorldAdminMembers">—</b></div><div><small>REFERRALS</small><b id="mbcWorldAdminReferrals">—</b></div><div><small>PENDING REWARDS</small><b id="mbcWorldAdminPending">—</b></div></div>'+
       '<div class="mbc-world-admin-block"><h4>Reward requests</h4><div id="mbcWorldAdminRedemptions">Loading…</div></div><div class="mbc-world-admin-block"><h4>Referral activity</h4><div id="mbcWorldAdminReferralList">Loading…</div></div><div class="mbc-world-admin-block"><h4>Member points</h4><div id="mbcWorldAdminMembersList">Loading…</div></div>'+
       '<div class="mbc-world-admin-block"><h4>Create a flash sale</h4><form id="mbcWorldFlashForm" class="mbc-world-flash-form"><label>Offer title<input name="title" required maxlength="90" placeholder="Weekend custom-art special"></label><label>Offer details<input name="description" maxlength="220" placeholder="Short description customers will see"></label><div class="mbc-world-admin-row"><label>Discount percent<input name="discount_percent" type="number" min="1" max="100" step="1" required placeholder="20"></label><label>Ends on<input name="ends_at" type="datetime-local" required></label></div><button class="btn" type="submit">PUBLISH FLASH SALE</button><p id="mbcWorldFlashAdminMessage"></p></form></div><div class="mbc-world-admin-block"><h4>Live and scheduled offers</h4><div id="mbcWorldAdminSales">Loading…</div></div>';
-    mount.append(box);$('#mbcWorldAdminRefresh').addEventListener('click',loadAdmin);
+    mount.append(box);
+    const rewardBlock=box.querySelector('.mbc-world-admin-block');
+    const rewardsPanel=$('[data-panel="rewards"]');
+    if(rewardBlock&&rewardsPanel){
+      const note=document.createElement('p');
+      note.className='mbc-world-admin-note';
+      note.textContent='Review customer reward requests here. Approving a discount creates its code automatically; declining returns the points.';
+      rewardBlock.insertBefore(note,rewardBlock.querySelector('#mbcWorldAdminRedemptions'));
+      const refreshButton=document.createElement('button');
+      refreshButton.type='button';refreshButton.id='mbcWorldRedemptionRefresh';
+      refreshButton.className='btn secondary-btn';refreshButton.textContent='REFRESH REQUESTS';
+      rewardBlock.insertBefore(refreshButton,rewardBlock.querySelector('#mbcWorldAdminRedemptions'));
+      rewardsPanel.append(rewardBlock);
+      refreshButton.addEventListener('click',loadAdmin);
+    }
+    $('#mbcWorldAdminRefresh').addEventListener('click',loadAdmin);
     $('#mbcWorldFlashForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget,d=new FormData(f),end=new Date(d.get('ends_at')),pct=Number(d.get('discount_percent'));if(Number.isNaN(end.getTime())||!Number.isFinite(pct)||pct<1||pct>100){$('#mbcWorldFlashAdminMessage').textContent='Enter a valid end date and discount from 1 to 100.';return;}const r=await db.from('mbc_flash_sales').insert({title:String(d.get('title')).trim(),description:String(d.get('description')).trim(),discount_percent:pct,starts_at:new Date().toISOString(),ends_at:end.toISOString(),active:true});$('#mbcWorldFlashAdminMessage').textContent=r.error?'Could not publish: '+r.error.message:'Flash sale published.';if(!r.error){f.reset();loadAdmin();}});
   }
   async function loadAdmin(){
@@ -91,7 +106,35 @@
     const accounts=res[0].data||[],refs=res[1].data||[],reds=res[2].data||[],sales=res[3].data||[];
     $('#mbcWorldAdminMembers').textContent=accounts.length;$('#mbcWorldAdminReferrals').textContent=refs.length;$('#mbcWorldAdminPending').textContent=reds.filter(x=>x.status==='Pending').length;
     const red=$('#mbcWorldAdminRedemptions');red.replaceChildren();if(!reds.length)red.textContent='No reward requests yet.';
-    reds.forEach(x=>{const r=document.createElement('div');r.className='mbc-world-admin-rowline';const info=document.createElement('div');const b=document.createElement('b');b.textContent=x.reward_name;const s=document.createElement('small');s.textContent=x.user_id.slice(0,8)+'… · '+x.points_cost+' pts · '+date(x.created_at)+(x.redemption_code?' · '+x.redemption_code:'');info.append(b,s);const select=document.createElement('select');['Pending','Approved','Used','Declined'].forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;select.append(o);});select.value=x.status;const save=document.createElement('button');save.type='button';save.className='mbc-world-mini-btn';save.textContent='SAVE';save.disabled=x.status==='Used'||x.status==='Declined';save.onclick=async()=>{save.disabled=true;const u=await db.from('mbc_world_redemptions').update({status:select.value}).eq('id',x.id);if(u.error){save.disabled=false;alert(u.error.message);}else loadAdmin();};r.append(info,select,save);red.append(r);});
+    reds.forEach(x=>{
+      const r=document.createElement('div');r.className='mbc-world-admin-rowline mbc-world-redemption-row';
+      const info=document.createElement('div');
+      const b=document.createElement('b');b.textContent=x.reward_name;
+      const s=document.createElement('small');
+      s.textContent='Customer '+String(x.user_id).slice(0,8)+'… · '+x.points_cost+' points · requested '+date(x.created_at)+(x.redemption_code?' · code '+x.redemption_code:'');
+      info.append(b,s);
+      const actions=document.createElement('div');actions.className='mbc-world-redemption-actions';
+      const status=document.createElement('span');status.className='mbc-world-status '+(x.status==='Approved'||x.status==='Used'?'good':x.status==='Declined'?'bad':'pending');status.textContent=x.status;
+      async function updateStatus(nextStatus,button){
+        const allowed=(x.status==='Pending'&&(nextStatus==='Approved'||nextStatus==='Declined'))||(x.status==='Approved'&&nextStatus==='Used');
+        if(!allowed)return;
+        if(nextStatus==='Declined'&&!confirm('Decline this reward request? The customer’s points will be returned automatically.'))return;
+        button.disabled=true;button.textContent='SAVING…';
+        const result=await db.from('mbc_world_redemptions').update({status:nextStatus}).eq('id',x.id).eq('status',x.status).select('id,status').maybeSingle();
+        if(result.error){button.disabled=false;button.textContent=nextStatus==='Approved'?'APPROVE REWARD':nextStatus==='Declined'?'DECLINE & REFUND':'MARK FULFILLED';alert('Could not update reward request: '+result.error.message);return;}
+        if(!result.data)alert('This request was already updated. The list will refresh.');
+        await loadAdmin();
+      }
+      if(x.status==='Pending'){
+        const approve=document.createElement('button');approve.type='button';approve.className='mbc-world-mini-btn is-approve';approve.textContent='APPROVE REWARD';approve.onclick=()=>updateStatus('Approved',approve);
+        const decline=document.createElement('button');decline.type='button';decline.className='mbc-world-mini-btn is-decline';decline.textContent='DECLINE & REFUND';decline.onclick=()=>updateStatus('Declined',decline);
+        actions.append(approve,decline);
+      }else if(x.status==='Approved'){
+        const fulfilled=document.createElement('button');fulfilled.type='button';fulfilled.className='mbc-world-mini-btn';fulfilled.textContent='MARK FULFILLED';fulfilled.onclick=()=>updateStatus('Used',fulfilled);
+        actions.append(status,fulfilled);
+      }else actions.append(status);
+      r.append(info,actions);red.append(r);
+    });
     const ref=$('#mbcWorldAdminReferralList');ref.replaceChildren();if(!refs.length)ref.textContent='No referrals recorded yet.';
     refs.forEach(x=>{const r=document.createElement('div');r.className='mbc-world-admin-rowline';const i=document.createElement('div');const b=document.createElement('b');b.textContent=x.status==='rewarded'?'Successful referral':'Pending referral';const s=document.createElement('small');s.textContent='From '+x.referrer_id.slice(0,8)+'… to '+x.referred_id.slice(0,8)+'… · '+date(x.created_at);i.append(b,s);const st=document.createElement('span');st.className='mbc-world-status '+(x.status==='rewarded'?'good':'pending');st.textContent=x.status;r.append(i,st);ref.append(r);});
     const mem=$('#mbcWorldAdminMembersList');mem.replaceChildren();if(!accounts.length)mem.textContent='No member accounts yet.';
