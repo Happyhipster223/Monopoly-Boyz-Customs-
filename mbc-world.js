@@ -100,11 +100,17 @@
   async function loadAdmin(){
     if(!db||!$('#mbcWorldAdmin'))return;
     const res=await Promise.all([db.from('mbc_world_accounts').select('user_id,referral_code,points_balance,lifetime_points').order('lifetime_points',{ascending:false}).limit(100),db.from('mbc_world_referrals').select('id,referrer_id,referred_id,status,created_at').order('created_at',{ascending:false}).limit(100),db.from('mbc_world_redemptions').select('id,user_id,reward_name,points_cost,status,redemption_code,created_at').order('created_at',{ascending:false}).limit(100),db.from('mbc_flash_sales').select('id,title,discount_percent,ends_at,active').order('created_at',{ascending:false}).limit(50)]);
-    const err=res.find(x=>x.error)?.error;if(err){$('#mbcWorldAdminRedemptions').textContent='Could not load: '+err.message;return;}
     const accounts=res[0].data||[],refs=res[1].data||[],reds=res[2].data||[],sales=res[3].data||[];
-    $('#mbcWorldAdminMembers').textContent=accounts.length;$('#mbcWorldAdminReferrals').textContent=refs.length;$('#mbcWorldAdminPending').textContent=reds.filter(x=>x.status==='Pending').length;
-    const red=$('#mbcWorldAdminRedemptions');red.replaceChildren();if(!reds.length)red.textContent='No reward requests yet.';
-    reds.forEach(x=>{
+    $('#mbcWorldAdminMembers').textContent=res[0].error?'—':accounts.length;
+    $('#mbcWorldAdminReferrals').textContent=res[1].error?'—':refs.length;
+    $('#mbcWorldAdminPending').textContent=res[2].error?'—':reds.filter(x=>x.status==='Pending').length;
+    const red=$('#mbcWorldAdminRedemptions');red.replaceChildren();
+    if(res[2].error)red.textContent='Reward requests could not load: '+res[2].error.message;
+    else if(!reds.length)red.textContent='No reward requests yet.';
+    if(res[0].error)$('#mbcWorldAdminMembersList').textContent='Member accounts could not load: '+res[0].error.message;
+    if(res[1].error)$('#mbcWorldAdminReferralList').textContent='Referral activity could not load: '+res[1].error.message;
+    if(res[3].error)$('#mbcWorldAdminSales').textContent='Flash sales could not load: '+res[3].error.message;
+    if(!res[2].error)reds.forEach(x=>{
       const r=document.createElement('div');r.className='mbc-world-admin-rowline mbc-world-redemption-row';
       const info=document.createElement('div');
       const b=document.createElement('b');b.textContent=x.reward_name;

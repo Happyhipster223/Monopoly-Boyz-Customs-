@@ -505,15 +505,15 @@ serviceSelect.addEventListener('change',()=>{const opt=serviceSelect.selectedOpt
   document.getElementById('customerSignOutSettings').addEventListener('click', settingsSignOut);
   document.getElementById('adminSignOutSettings').addEventListener('click', settingsSignOut);
   function routeSettings() {
-    const hash = location.hash;
-    const customer = hash === '#customer-settings-page';
-    const admin = hash === '#admin-settings';
+    const hash = location.hash || '';
+    const customer = hash === '#customer-settings-page' || hash.startsWith('#customer-');
+    const admin = hash === '#admin-settings' || hash.startsWith('#admin-');
     document.body.classList.toggle('settings-view', customer || admin);
     if (customer && !currentSession?.user) { customerSettingsPage.hidden = true; location.hash = '#account'; return; }
     if (admin && adminSettingsNav.hidden) { adminSettingsSection.hidden = true; location.hash = '#account'; return; }
     customerSettingsPage.hidden = !customer || !currentSession?.user;
     adminSettingsSection.hidden = !admin || adminSettingsNav.hidden;
-    if (customer || admin) window.scrollTo(0, 0);
+    if ((customer && hash === '#customer-settings-page') || (admin && hash === '#admin-settings')) window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', routeSettings);
   document.querySelectorAll('a[href="#customer-settings-page"],a[href="#admin-settings"]').forEach(a => a.addEventListener('click', () => setTimeout(routeSettings, 0)));
