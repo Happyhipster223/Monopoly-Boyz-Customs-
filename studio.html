@@ -77,8 +77,8 @@ footer{border-color:#3b3326;color:#9d9484}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (()=> {
- const URL='https://xzujitncldfhziusbfqz.supabase.co',KEY='sb_publishable_yjmX4VliF04rUzEB0KpMSg_VDBeU3o0';
- const db=window.supabase?.createClient(URL,KEY,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
+ const SUPABASE_URL='https://xzujitncldfhziusbfqz.supabase.co',KEY='sb_publishable_yjmX4VliF04rUzEB0KpMSg_VDBeU3o0';
+ const db=window.supabase?.createClient(SUPABASE_URL,KEY,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
  const canvas=document.getElementById('designCanvas'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
  let session=null,uploadedImage=null,photoPreviewUrl=null,stickers=[],customStickerImages=[],imageX=500,imageY=450,isDragging=false,dragOffsetX=0,dragOffsetY=0;
  function status(message,type=''){const e=$('studioStatus');e.textContent=message;e.className='status '+type;e.style.display='block'}
