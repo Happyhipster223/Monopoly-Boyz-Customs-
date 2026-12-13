@@ -58,6 +58,12 @@ body:before{content:"♔  MBC  ♔     $     MONOPOLY BOYZ CUSTOMS     $     ♔
 .panel,.canvasWrap{backdrop-filter:blur(3px)}
 @media(max-width:850px){body{background-attachment:scroll}body:before{position:absolute;top:120px;height:75vh}}
 
+
+/* ACTUAL MONOPOLY TYCOON CHARACTER WALLPAPER */
+body{position:relative;isolation:isolate}
+body:after{content:"";position:fixed;inset:74px 0 0;z-index:-1;pointer-events:none;background-image:url("monopoly-tycoon.svg");background-repeat:no-repeat;background-position:center 42%;background-size:min(760px,88vw) auto;opacity:.34;filter:drop-shadow(0 0 34px rgba(210,165,76,.18))}
+@media(max-width:850px){body:after{position:fixed;background-position:center 35%;background-size:min(650px,105vw) auto;opacity:.25}}
+
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="index.html">MONOPOLY <span>BOYZ</span> CUSTOMS</a><a href="index.html#account">Customer account / Sign in</a></div></header>
 <main class="wrap"><section class="hero"><div class="eyebrow">MBC customer creative lab</div><h1>Build your design.<br><span>Make it yours.</span></h1><p>Create a custom concept in the browser, preview it with a protective watermark, and submit it as an order. Your selected product's starting price is shown before you submit.</p></section>
