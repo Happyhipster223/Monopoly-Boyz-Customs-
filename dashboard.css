@@ -20,3 +20,19 @@ body.mbc-admin-mode #customerSettingsNav,body.mbc-admin-mode #adminSettingsNav,b
 #customer-settings-page .settings-content .panel{scroll-margin-top:24px}
 @media(max-width:760px){.customer-hub-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.customer-hub-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.customer-hub-main{align-items:flex-start}.customer-hub-mark{width:72px;height:72px;flex-basis:72px;font-size:22px}.customer-hub-actions{grid-template-columns:1fr}.customer-hub-action{min-height:155px}.customer-hub-section-head{display:block}.customer-hub-section-head p{margin-top:7px}.customer-hub-bottom{align-items:flex-start;flex-direction:column}.customer-hub-bottom a{padding-top:5px}.customer-hub-hero{padding:19px}}
+
+/* Dedicated reward approvals workspace */
+.mbc-approval-intro>h3{font-size:clamp(22px,3vw,30px);margin:8px 0}
+.mbc-approval-intro>p{color:#aaa;line-height:1.6;font-size:13px}
+.mbc-approval-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0}
+.mbc-approval-stats>div{padding:15px;background:linear-gradient(145deg,#1b1719,#0b0b0d);border:1px solid #423039;border-top:2px solid #d4ae6a}
+.mbc-approval-stats small,.mbc-approval-stats b{display:block}
+.mbc-approval-stats small{font-size:9px;letter-spacing:1.4px;color:#b8aeb1;font-weight:900}
+.mbc-approval-stats b{font-size:26px;color:#f0cf8d;margin-top:7px}
+.mbc-approval-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:14px;padding:16px 0;border-top:1px solid #3a3034}
+.mbc-approval-info{min-width:0}.mbc-approval-info b,.mbc-approval-info small{display:block}
+.mbc-approval-info b{color:#fff;font-size:14px}.mbc-approval-info small{color:#aaa;font-size:11px;line-height:1.5;margin-top:5px;overflow-wrap:anywhere}
+.mbc-approval-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.mbc-approval-actions button{min-width:82px}
+.mbc-approval-error{grid-column:1/-1;color:#ff8994;font-size:12px;margin:0}
+@media(max-width:650px){.mbc-approval-stats{grid-template-columns:1fr 1fr}.mbc-approval-stats>div:last-child{grid-column:1/-1}.mbc-approval-row{grid-template-columns:1fr auto}.mbc-approval-actions{grid-column:1/-1;justify-content:flex-start}.mbc-approval-actions button{flex:1}}
