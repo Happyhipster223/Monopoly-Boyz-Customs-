@@ -73,11 +73,11 @@
     finally{busy=false;}
   }
   async function applyReferral(){const code=$('#mbcWorldApplyCode').value.trim();if(!code)return message('Enter your friend’s referral code.',true);const b=$('#mbcWorldApplyBtn');b.disabled=true;b.textContent='APPLYING…';const r=await db.rpc('mbc_world_apply_referral',{p_referral_code:code});b.disabled=false;b.textContent='APPLY';if(r.error)return message(r.error.message,true);message(r.data?.message||'Referral code applied.');await loadCustomer();}
-  async function redeem(key){const labels={discount_5:'$5 off for 500 points',discount_10:'$10 off for 950 points',free_decal:'a free gaming decal for 700 points'};if(!confirm('Request '+labels[key]+'? Points are deducted now and returned if the shop declines.'))return;const r=await db.rpc('mbc_world_request_redemption',{p_reward_key:key});if(r.error)return message(r.error.message,true);message(r.data?.message||'Reward request sent for approval.');await loadCustomer();}
+  async function redeem(key){const labels={discount_5:'$5 off for 500 points',discount_10:'$10 off for 950 points',free_decal:'a free gaming decal for 700 points'};if(!confirm('Redeem '+labels[key]+'? Points will be deducted and your reward will be issued automatically. Physical decal rewards still need shop fulfillment.'))return;const r=await db.rpc('mbc_world_request_redemption',{p_reward_key:key});if(r.error)return message(r.error.message,true);message(r.data?.message||'Reward request sent for approval.');await loadCustomer();}
   function installAdmin(){
     const mount=$('[data-panel="mbc-world-admin"]');if(!mount||$('#mbcWorldAdmin'))return;
     const box=document.createElement('div');box.id='mbcWorldAdmin';box.className='mbc-world-admin';
-    box.innerHTML='<div class="mbc-world-admin-head"><div><span class="mbc-world-kicker">MEMBERSHIP CONTROL</span><h3>MBC WORLD ADMIN</h3><p>Review referrals, approve rewards and publish flash sales.</p></div><button type="button" id="mbcWorldAdminRefresh" class="btn">REFRESH</button></div>'+
+    box.innerHTML='<div class="mbc-world-admin-head"><div><span class="mbc-world-kicker">MEMBERSHIP CONTROL</span><h3>MBC WORLD ADMIN</h3><p>Manage member rewards, track decal fulfillment and publish flash sales.</p></div><button type="button" id="mbcWorldAdminRefresh" class="btn">REFRESH</button></div>'+
       '<div class="mbc-world-admin-stats"><div><small>MEMBER ACCOUNTS</small><b id="mbcWorldAdminMembers">—</b></div><div><small>REFERRALS</small><b id="mbcWorldAdminReferrals">—</b></div><div><small>PENDING REWARDS</small><b id="mbcWorldAdminPending">—</b></div></div>'+
       '<div class="mbc-world-admin-block"><h4>Reward requests</h4><div id="mbcWorldAdminRedemptions">Loading…</div></div><div class="mbc-world-admin-block"><h4>Referral activity</h4><div id="mbcWorldAdminReferralList">Loading…</div></div><div class="mbc-world-admin-block"><h4>Member points</h4><div id="mbcWorldAdminMembersList">Loading…</div></div>'+
       '<div class="mbc-world-admin-block"><h4>Create a flash sale</h4><form id="mbcWorldFlashForm" class="mbc-world-flash-form"><label>Offer title<input name="title" required maxlength="90" placeholder="Weekend custom-art special"></label><label>Offer details<input name="description" maxlength="220" placeholder="Short description customers will see"></label><div class="mbc-world-admin-row"><label>Discount percent<input name="discount_percent" type="number" min="1" max="100" step="1" required placeholder="20"></label><label>Ends on<input name="ends_at" type="datetime-local" required></label></div><button class="btn" type="submit">PUBLISH FLASH SALE</button><p id="mbcWorldFlashAdminMessage"></p></form></div><div class="mbc-world-admin-block"><h4>Live and scheduled offers</h4><div id="mbcWorldAdminSales">Loading…</div></div>';
@@ -86,7 +86,7 @@
     if(rewardBlock){
       const note=document.createElement('p');
       note.className='mbc-world-admin-note';
-      note.textContent='Review MBC WORLD points requests here. Approving a discount creates its code automatically; declining returns the points to the customer.';
+      note.textContent='Digital discount rewards are issued automatically when redeemed. Physical decal rewards are approved automatically; mark them fulfilled after they are shipped or handed over.';
       rewardBlock.insertBefore(note,rewardBlock.querySelector('#mbcWorldAdminRedemptions'));
       const refreshButton=document.createElement('button');
       refreshButton.type='button';refreshButton.id='mbcWorldRedemptionRefresh';
