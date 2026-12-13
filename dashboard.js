@@ -6,7 +6,9 @@ const nav=$('.links');
 if(nav) nav.innerHTML='<a href="#home">Home</a><a href="#services">Services</a><a href="#shop-listing">Shop</a><a href="#work">Portfolio</a><a href="#order">Order</a><a href="#money-wheel">Rewards</a><a href="#account">Account</a><a id="customerSettingsNav" href="#customer-settings-page" hidden>My Account</a><a id="adminNav" href="#admin" hidden>Dashboard</a><a id="adminSettingsNav" href="#admin-settings" hidden>Settings</a>';
 const pages={'home':()=>$('#home > .hero'),'services':()=>$('#services'),'work':()=>$('#work'),'order':()=>$('#order'),'account':()=>$('#account'),'money-wheel':()=>$('#money-wheel'),'customer-settings-page':()=>$('#customer-settings-page'),'admin':()=>$('#admin'),'admin-settings':()=>$('#admin-settings')};
 function showPage(){
- let key=(location.hash||'#home').slice(1), target=pages[key]?.() || document.getElementById(key);
+ let key=(location.hash||'#home').slice(1), hashTarget=document.getElementById(key), target=pages[key]?.() || hashTarget;
+ if(key.startsWith('customer-')&&key!=='customer-settings-page'&&hashTarget?.closest('#customer-settings-page'))target=pages['customer-settings-page']();
+ else if(key.startsWith('admin-')&&key!=='admin-settings'&&hashTarget?.closest('#admin-settings'))target=pages['admin-settings']();
  if(!target){if(key.startsWith('customer-'))target=pages['customer-settings-page']();else if(key.startsWith('admin-'))target=pages['admin-settings']();else return;}
  if(key==='admin'&&$('#adminNav')?.hidden){location.hash='#account';return;}
  if(key==='admin-settings'&&$('#adminSettingsNav')?.hidden){location.hash='#account';return;}
@@ -15,6 +17,7 @@ function showPage(){
  $$('main > section').forEach(s=>s.classList.toggle('route-active',s===target));
  document.body.classList.toggle('settings-view',target.id==='customer-settings-page'||target.id==='admin-settings');
  window.scrollTo(0,0);
+ if(hashTarget&&hashTarget!==target&&hashTarget.closest('.settings-page'))requestAnimationFrame(()=>hashTarget.scrollIntoView({behavior:'smooth',block:'start'}));
 }
 window.addEventListener('hashchange',showPage);showPage();
 
@@ -50,6 +53,20 @@ async function loadMbcMembership(userId,scope){
  $('#'+prefix+'NextTier').textContent=next?next.t+' · '+next.n.toLocaleString()+' points':'Premium unlocked';
  $('#'+prefix+'MemberProgress').style.width=pct+'%';
  $('#'+prefix+'MemberProgressText').textContent=next?(life-currentFloor).toLocaleString()+' of '+(target-currentFloor).toLocaleString()+' points toward '+next.t+'.':'You have reached the highest MBC WORLD membership level.';
+ if(scope!=='admin'){const hubTier=$('#customerHubTier'),hubPoints=$('#customerHubPoints');if(hubTier)hubTier.textContent=tier;if(hubPoints)hubPoints.textContent=balance.toLocaleString();}
+}
+
+async function loadCustomerHub(user){
+ const name=user?.user_metadata?.full_name||user?.user_metadata?.name||user?.email?.split('@')[0]||'MBC member';
+ const nameEl=$('#customerHubName');if(nameEl)nameEl.textContent=name;
+ const ordersEl=$('#customerHubOrders'),unreadEl=$('#customerHubUnread');
+ if(!ordersEl||!unreadEl||!user?.id)return;
+ const [orders,notifications]=await Promise.all([
+  db.from('mbc_orders').select('id,status').eq('customer_id',user.id),
+  db.from('mbc_notifications').select('id,read_at').eq('customer_id',user.id)
+ ]);
+ if(orders.error)ordersEl.textContent='—';else ordersEl.textContent=(orders.data||[]).filter(o=>!['Completed','Declined','Cancelled'].includes(o.status||'New')).length.toLocaleString();
+ if(notifications.error)unreadEl.textContent='—';else unreadEl.textContent=(notifications.data||[]).filter(n=>!n.read_at).length.toLocaleString();
 }
 
 async function loadFeaturedArtwork(){
@@ -120,7 +137,7 @@ if(admin){
  async function loadArt(){const box=$('#mbcArtList'),r=await db.storage.from('mbc-artwork').list('portfolio',{limit:100});if(r.error){box.textContent=r.error.message;return;}box.replaceChildren();(r.data||[]).forEach(x=>{const u=db.storage.from('mbc-artwork').getPublicUrl('portfolio/'+x.name).data.publicUrl;const im=document.createElement('img');im.src=u;im.alt=x.name;box.append(im);});if(!box.children.length)box.textContent='No uploaded artwork yet.';}
  $('#mbcDiscountForm').onsubmit=async e=>{e.preventDefault();const r=await db.from('mbc_discounts').insert({code:$('#mbcCode').value.trim().toUpperCase(),discount_type:$('#mbcType').value,discount_value:Number($('#mbcValue').value),expires_at:$('#mbcExpiry').value||null,active:true});$('#mbcDiscountMsg').textContent=r.error?r.error.message:'Discount created.';if(!r.error){e.target.reset();loadDiscounts();}};
  async function loadDiscounts(){const box=$('#mbcDiscountList'),r=await db.from('mbc_discounts').select('*').order('created_at',{ascending:false});if(r.error){box.textContent='Run MBC_DASHBOARD_SETUP.sql in Supabase to enable this feature. '+r.error.message;return;}box.replaceChildren();(r.data||[]).forEach(d=>{const row=document.createElement('p');row.className='mbc-recent';row.textContent=d.code+' · '+(d.discount_type==='percent'?d.discount_value+'%':'$'+d.discount_value)+' · '+(d.active?'Active':'Inactive');const b=document.createElement('button');b.className='btn secondary-btn';b.textContent=d.active?'Deactivate':'Activate';b.onclick=async()=>{const x=await db.from('mbc_discounts').update({active:!d.active}).eq('id',d.id);if(x.error)$('#mbcDiscountMsg').textContent=x.error.message;else loadDiscounts();};row.append(b);box.append(row);});}
- async function check(session){const u=session?.user;if(!u){document.body.classList.remove('mbc-admin-mode');$('#adminNav').hidden=true;$('#adminSettingsNav').hidden=true;return;}const r=await db.from('mbc_profiles').select('role').eq('id',u.id).maybeSingle();const ok=!r.error&&r.data?.role==='admin';document.body.classList.toggle('mbc-admin-mode',ok);$('#adminNav').hidden=!ok;$('#adminSettingsNav').hidden=!ok;$('#customerSettingsNav').hidden=ok;$('#mbcAdminEmail').textContent=ok?(u.email||'Admin'): 'Not verified';if(ok){$('#admin').hidden=false;$('#admin-settings').hidden=false;refresh();loadArt();loadDiscounts();loadWheelHistory();loadMbcMembership(u.id,'admin');}else{loadMbcMembership(u.id,'customer');}}
+ async function check(session){const u=session?.user;if(!u){document.body.classList.remove('mbc-admin-mode');$('#adminNav').hidden=true;$('#adminSettingsNav').hidden=true;return;}const r=await db.from('mbc_profiles').select('role').eq('id',u.id).maybeSingle();const ok=!r.error&&r.data?.role==='admin';document.body.classList.toggle('mbc-admin-mode',ok);$('#adminNav').hidden=!ok;$('#adminSettingsNav').hidden=!ok;$('#customerSettingsNav').hidden=ok;$('#mbcAdminEmail').textContent=ok?(u.email||'Admin'): 'Not verified';if(ok){$('#admin').hidden=false;$('#admin-settings').hidden=false;refresh();loadArt();loadDiscounts();loadWheelHistory();loadMbcMembership(u.id,'admin');}else{loadMbcMembership(u.id,'customer');loadCustomerHub(u);}}
  db.auth.getSession().then(({data})=>check(data?.session));db.auth.onAuthStateChange((_e,s)=>check(s));
 }
 
