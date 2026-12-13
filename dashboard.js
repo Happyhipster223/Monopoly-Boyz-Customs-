@@ -32,6 +32,26 @@ if(gallery&&!work.querySelector('.mbc-slider')){
 }
 
 // The newest image uploaded in Admin > Artwork Library is featured in the portfolio and shop listing.
+async function loadMbcMembership(userId,scope){
+ const prefix=scope==='admin'?'admin':'customer';
+ const tierEl=$('#'+prefix+'MemberTier');if(!tierEl)return;
+ const {data,error}=await db.from('mbc_world_accounts').select('points_balance,lifetime_points').eq('user_id',userId).maybeSingle();
+ if(error||!data){tierEl.textContent='Not available';const msg=$('#'+prefix+'MemberMessage');if(msg)msg.textContent=error?.message||'Your MBC WORLD account has not been created yet.';return;}
+ const balance=Number(data.points_balance||0),life=Number(data.lifetime_points||0);
+ const tier=life>=3000?'Premium':life>=1500?'Gold':life>=500?'Silver':'Starter';
+ const thresholds=[{n:500,t:'Silver'},{n:1500,t:'Gold'},{n:3000,t:'Premium'}];
+ const next=thresholds.find(x=>life<x.n)||null;
+ const currentFloor=tier==='Premium'?3000:tier==='Gold'?1500:tier==='Silver'?500:0;
+ const target=next?.n||3000,pct=tier==='Premium'?100:Math.max(0,Math.min(100,((life-currentFloor)/(target-currentFloor))*100));
+ $('#'+prefix+'MemberTier').textContent=tier;
+ $('#'+prefix+'MemberHint').textContent=tier==='Premium'?'Top membership level unlocked':next?(next.n-life)+' more lifetime points to '+next.t:'Gold membership active';
+ $('#'+prefix+'MemberPoints').textContent=balance.toLocaleString();
+ $('#'+prefix+'LifetimePoints').textContent=life.toLocaleString();
+ $('#'+prefix+'NextTier').textContent=next?next.t+' · '+next.n.toLocaleString()+' points':'Premium unlocked';
+ $('#'+prefix+'MemberProgress').style.width=pct+'%';
+ $('#'+prefix+'MemberProgressText').textContent=next?(life-currentFloor).toLocaleString()+' of '+(target-currentFloor).toLocaleString()+' points toward '+next.t+'.':'You have reached the highest MBC WORLD membership level.';
+}
+
 async function loadFeaturedArtwork(){
  const listingImage=$('#leatherfaceListingImage'),gallery=$('#work .gallery');
  if(!listingImage&&!gallery)return;
@@ -72,7 +92,7 @@ if(admin){
  async function loadArt(){const box=$('#mbcArtList'),r=await db.storage.from('mbc-artwork').list('portfolio',{limit:100});if(r.error){box.textContent=r.error.message;return;}box.replaceChildren();(r.data||[]).forEach(x=>{const u=db.storage.from('mbc-artwork').getPublicUrl('portfolio/'+x.name).data.publicUrl;const im=document.createElement('img');im.src=u;im.alt=x.name;box.append(im);});if(!box.children.length)box.textContent='No uploaded artwork yet.';}
  $('#mbcDiscountForm').onsubmit=async e=>{e.preventDefault();const r=await db.from('mbc_discounts').insert({code:$('#mbcCode').value.trim().toUpperCase(),discount_type:$('#mbcType').value,discount_value:Number($('#mbcValue').value),expires_at:$('#mbcExpiry').value||null,active:true});$('#mbcDiscountMsg').textContent=r.error?r.error.message:'Discount created.';if(!r.error){e.target.reset();loadDiscounts();}};
  async function loadDiscounts(){const box=$('#mbcDiscountList'),r=await db.from('mbc_discounts').select('*').order('created_at',{ascending:false});if(r.error){box.textContent='Run MBC_DASHBOARD_SETUP.sql in Supabase to enable this feature. '+r.error.message;return;}box.replaceChildren();(r.data||[]).forEach(d=>{const row=document.createElement('p');row.className='mbc-recent';row.textContent=d.code+' · '+(d.discount_type==='percent'?d.discount_value+'%':'$'+d.discount_value)+' · '+(d.active?'Active':'Inactive');const b=document.createElement('button');b.className='btn secondary-btn';b.textContent=d.active?'Deactivate':'Activate';b.onclick=async()=>{const x=await db.from('mbc_discounts').update({active:!d.active}).eq('id',d.id);if(x.error)$('#mbcDiscountMsg').textContent=x.error.message;else loadDiscounts();};row.append(b);box.append(row);});}
- async function check(session){const u=session?.user;if(!u){document.body.classList.remove('mbc-admin-mode');$('#adminNav').hidden=true;$('#adminSettingsNav').hidden=true;return;}const r=await db.from('mbc_profiles').select('role').eq('id',u.id).maybeSingle();const ok=!r.error&&r.data?.role==='admin';document.body.classList.toggle('mbc-admin-mode',ok);$('#adminNav').hidden=!ok;$('#adminSettingsNav').hidden=!ok;$('#customerSettingsNav').hidden=ok;$('#mbcAdminEmail').textContent=ok?(u.email||'Admin'): 'Not verified';if(ok){$('#admin').hidden=false;$('#admin-settings').hidden=false;refresh();loadArt();loadDiscounts();loadWheelHistory();}}
+ async function check(session){const u=session?.user;if(!u){document.body.classList.remove('mbc-admin-mode');$('#adminNav').hidden=true;$('#adminSettingsNav').hidden=true;return;}const r=await db.from('mbc_profiles').select('role').eq('id',u.id).maybeSingle();const ok=!r.error&&r.data?.role==='admin';document.body.classList.toggle('mbc-admin-mode',ok);$('#adminNav').hidden=!ok;$('#adminSettingsNav').hidden=!ok;$('#customerSettingsNav').hidden=ok;$('#mbcAdminEmail').textContent=ok?(u.email||'Admin'): 'Not verified';if(ok){$('#admin').hidden=false;$('#admin-settings').hidden=false;refresh();loadArt();loadDiscounts();loadWheelHistory();loadMbcMembership(u.id,'admin');}else{loadMbcMembership(u.id,'customer');}}
  db.auth.getSession().then(({data})=>check(data?.session));db.auth.onAuthStateChange((_e,s)=>check(s));
 }
 
@@ -95,7 +115,7 @@ if(admin){
     if(save.error){out.textContent=save.error.message;return;}
     $('#mbcAvatarPreview').src=url;out.textContent='Profile picture updated.';
   });
-  db.auth.getUser().then(({data})=>{const url=data?.user?.user_metadata?.avatar_url;if(url&&$('#mbcAvatarPreview'))$('#mbcAvatarPreview').src=url;});
+  db.auth.getUser().then(({data})=>{const u=data?.user;const url=u?.user_metadata?.avatar_url;if(url&&$('#mbcAvatarPreview'))$('#mbcAvatarPreview').src=url;if(u)loadMbcMembership(u.id,'customer');});
   const rewardsPanel=$('[data-panel="rewards"]');
   if(rewardsPanel&&!$('#mbcWheelHistory')){
     const box=document.createElement('div');box.className='mbc-card';box.innerHTML='<h3>Customer prize history</h3><p>Recent prizes returned by the secure Money Custom Wheel.</p><div id="mbcWheelHistory">Loading prize history…</div>';
