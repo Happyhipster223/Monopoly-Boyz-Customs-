@@ -1,17 +1,14 @@
 (() => {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const db=window.__mbcClient;
-// Routing is independent of Supabase so public tabs still work if account services are delayed.
+if(!db)return;
 const nav=$('.links');
-// Keep the storefront navigation authored in index.html; do not replace or reorder it here.
+if(nav) nav.innerHTML='<a href="#home">Home</a><a href="#services">Services</a><a href="#shop-listing">Shop</a><a href="#work">Portfolio</a><a href="#order">Order</a><a href="#money-wheel">Rewards</a><a href="#account">Account</a><a id="customerSettingsNav" href="#customer-settings-page" hidden>My Account</a><a id="adminNav" href="#admin" hidden>Dashboard</a><a id="adminSettingsNav" href="#admin-settings" hidden>Settings</a>';
 const pages={'home':()=>$('#home > .hero'),'services':()=>$('#services'),'work':()=>$('#work'),'order':()=>$('#order'),'account':()=>$('#account'),'money-wheel':()=>$('#money-wheel'),'customer-settings-page':()=>$('#customer-settings-page'),'admin':()=>$('#admin'),'admin-settings':()=>$('#admin-settings')};
 function showPage(){
- const key=(location.hash||'#home').slice(1);
- const hashTarget=document.getElementById(key);
- let target=pages[key]?.() || hashTarget;
- if(hashTarget?.closest('#customer-settings-page'))target=pages['customer-settings-page']();
- else if(hashTarget?.closest('#admin-settings'))target=pages['admin-settings']();
- else if(hashTarget && !pages[key])target=hashTarget.closest('main > section') || hashTarget;
+ let key=(location.hash||'#home').slice(1), hashTarget=document.getElementById(key), target=pages[key]?.() || hashTarget;
+ if(key.startsWith('customer-')&&key!=='customer-settings-page'&&hashTarget?.closest('#customer-settings-page'))target=pages['customer-settings-page']();
+ else if(key.startsWith('admin-')&&key!=='admin-settings'&&hashTarget?.closest('#admin-settings'))target=pages['admin-settings']();
  if(!target){if(key.startsWith('customer-'))target=pages['customer-settings-page']();else if(key.startsWith('admin-'))target=pages['admin-settings']();else return;}
  if(key==='admin'&&$('#adminNav')?.hidden){location.hash='#account';return;}
  if(key==='admin-settings'&&$('#adminSettingsNav')?.hidden){location.hash='#account';return;}
@@ -19,27 +16,10 @@ function showPage(){
  document.body.classList.add('route-mode');
  $$('main > section').forEach(s=>s.classList.toggle('route-active',s===target));
  document.body.classList.toggle('settings-view',target.id==='customer-settings-page'||target.id==='admin-settings');
- const customerSettings=target.id==='customer-settings-page',adminSettings=target.id==='admin-settings';
- if(customerSettings){
-  const overview=key==='customer-settings-page'||key==='customer-overview';
-  const selectedId=overview?'':key;
-  const page=document.getElementById('customer-settings-page');
-  page.querySelectorAll('.settings-content>.panel').forEach(p=>p.hidden=p.id!==selectedId);
-  ['.customer-hub-hero','.customer-hub-section-head','.customer-hub-actions','.customer-hub-bottom'].forEach(sel=>{const el=page.querySelector(sel);if(el)el.hidden=!overview;});
-  const settingsHead=page.querySelector('.customer-hub-settings-head'),layout=page.querySelector('.settings-layout');
-  if(settingsHead)settingsHead.hidden=overview;
-  if(layout)layout.hidden=overview;
- }
- if(adminSettings){
-  const selectedId=key==='admin-settings'?'admin-account-security':key;
-  target.querySelectorAll('.settings-content>.panel').forEach(p=>p.hidden=p.id!==selectedId);
- }
  window.scrollTo(0,0);
  if(hashTarget&&hashTarget!==target&&hashTarget.closest('.settings-page'))requestAnimationFrame(()=>hashTarget.scrollIntoView({behavior:'smooth',block:'start'}));
 }
-window.addEventListener('hashchange',showPage);
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',showPage,{once:true});else showPage();
-if(!db)return;
+window.addEventListener('hashchange',showPage);showPage();
 
 const work=$('#work'), gallery=work?.querySelector('.gallery');
 if(gallery&&!work.querySelector('.mbc-slider')){
@@ -187,7 +167,7 @@ if(admin){
  $('#mbcDiscountForm').onsubmit=async e=>{e.preventDefault();const r=await db.from('mbc_discounts').insert({code:$('#mbcCode').value.trim().toUpperCase(),discount_type:$('#mbcType').value,discount_value:Number($('#mbcValue').value),expires_at:$('#mbcExpiry').value||null,active:true});$('#mbcDiscountMsg').textContent=r.error?r.error.message:'Discount created.';if(!r.error){e.target.reset();loadDiscounts();}};
  async function loadDiscounts(){const box=$('#mbcDiscountList'),r=await db.from('mbc_discounts').select('*').order('created_at',{ascending:false});if(r.error){box.textContent='Run MBC_DASHBOARD_SETUP.sql in Supabase to enable this feature. '+r.error.message;return;}box.replaceChildren();(r.data||[]).forEach(d=>{const row=document.createElement('p');row.className='mbc-recent';row.textContent=d.code+' · '+(d.discount_type==='percent'?d.discount_value+'%':'$'+d.discount_value)+' · '+(d.active?'Active':'Inactive');const b=document.createElement('button');b.className='btn secondary-btn';b.textContent=d.active?'Deactivate':'Activate';b.onclick=async()=>{const x=await db.from('mbc_discounts').update({active:!d.active}).eq('id',d.id);if(x.error)$('#mbcDiscountMsg').textContent=x.error.message;else loadDiscounts();};row.append(b);box.append(row);});}
  async function check(session){const u=session?.user;if(!u){document.body.classList.remove('mbc-admin-mode');$('#adminNav').hidden=true;$('#adminSettingsNav').hidden=true;return;}const r=await db.from('mbc_profiles').select('role').eq('id',u.id).maybeSingle();const ok=!r.error&&r.data?.role==='admin';document.body.classList.toggle('mbc-admin-mode',ok);$('#adminNav').hidden=!ok;$('#adminSettingsNav').hidden=!ok;$('#customerSettingsNav').hidden=ok;$('#mbcAdminEmail').textContent=ok?(u.email||'Admin'): 'Not verified';if(ok){$('#admin').hidden=false;$('#admin-settings').hidden=false;refresh();loadRewardApprovals();loadArt();loadDiscounts();loadWheelHistory();loadMbcMembership(u.id,'admin');}else{loadMbcMembership(u.id,'customer');loadCustomerHub(u);}}
- db.auth.getSession().then(({data,error})=>{if(error){const el=$('#mbcAdminEmail');if(el)el.textContent='Session check failed: '+error.message;return;}check(data?.session);});db.auth.onAuthStateChange((_e,s)=>{setTimeout(()=>check(s),0);});
+ db.auth.getSession().then(({data})=>check(data?.session));db.auth.onAuthStateChange((_e,s)=>{setTimeout(()=>check(s),0);});
 }
 
   const profileForm=$('#customerProfileForm');
