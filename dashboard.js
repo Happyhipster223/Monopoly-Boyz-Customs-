@@ -6,15 +6,20 @@ const nav=$('.links');
 if(nav) nav.innerHTML='<a href="#home">Home</a><a href="#services">Services</a><a href="#shop-listing">Shop</a><a href="#work">Portfolio</a><a href="#order">Order</a><a href="#money-wheel">Rewards</a><a href="#account">Account</a><a id="customerSettingsNav" href="#customer-settings-page" hidden>My Account</a><a id="adminNav" href="#admin" hidden>Dashboard</a><a id="adminSettingsNav" href="#admin-settings" hidden>Settings</a>';
 const pages={'home':()=>$('#home > .hero'),'services':()=>$('#services'),'work':()=>$('#work'),'order':()=>$('#order'),'account':()=>$('#account'),'money-wheel':()=>$('#money-wheel'),'customer-settings-page':()=>$('#customer-settings-page'),'admin':()=>$('#admin'),'admin-settings':()=>$('#admin-settings')};
 function showPage(){
- let key=(location.hash||'#home').slice(1), target=pages[key]?.() || document.getElementById(key);
+ const key=(location.hash||'#home').slice(1);
+ let target=pages[key]?.() || document.getElementById(key);
  if(!target){if(key.startsWith('customer-'))target=pages['customer-settings-page']();else if(key.startsWith('admin-'))target=pages['admin-settings']();else return;}
- if(key==='admin'&&$('#adminNav')?.hidden){location.hash='#account';return;}
- if(key==='admin-settings'&&$('#adminSettingsNav')?.hidden){location.hash='#account';return;}
- if(key==='customer-settings-page'&&$('#customerSettingsNav')?.hidden){location.hash='#account';return;}
+ const section=target.matches?.('main > section')?target:target.closest?.('main > section');
+ if(!section)return;
+ const customerRoute=key==='customer-settings-page'||key.startsWith('customer-');
+ const adminRoute=key==='admin-settings'||key.startsWith('admin-');
+ if((key==='admin'||adminRoute)&&$('#adminNav')?.hidden&&key==='admin'){location.hash='#account';return;}
+ if(adminRoute&&$('#adminSettingsNav')?.hidden){location.hash='#account';return;}
+ if(customerRoute&&$('#customerSettingsNav')?.hidden){location.hash='#account';return;}
  document.body.classList.add('route-mode');
- $$('main > section').forEach(s=>s.classList.toggle('route-active',s===target));
- document.body.classList.toggle('settings-view',target.id==='customer-settings-page'||target.id==='admin-settings');
- window.scrollTo(0,0);
+ $('main > section').forEach(s=>s.classList.toggle('route-active',s===section));
+ document.body.classList.toggle('settings-view',section.id==='customer-settings-page'||section.id==='admin-settings');
+ if(target!==section){target.scrollIntoView({behavior:'smooth',block:'start'});}else{window.scrollTo(0,0);}
 }
 window.addEventListener('hashchange',showPage);showPage();
 
