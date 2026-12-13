@@ -1,20 +1,23 @@
 (() => {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const db=window.__mbcClient;
-if(!db)return;
+// Routing is independent of Supabase so public tabs still work if account services are delayed.
 const nav=$('.links');
 // Keep the storefront navigation authored in index.html; do not replace or reorder it here.
 const pages={'home':()=>$('#home > .hero'),'services':()=>$('#services'),'work':()=>$('#work'),'order':()=>$('#order'),'account':()=>$('#account'),'money-wheel':()=>$('#money-wheel'),'customer-settings-page':()=>$('#customer-settings-page'),'admin':()=>$('#admin'),'admin-settings':()=>$('#admin-settings')};
 function showPage(){
- let key=(location.hash||'#home').slice(1), hashTarget=document.getElementById(key), target=pages[key]?.() || hashTarget;
- if(key.startsWith('customer-')&&key!=='customer-settings-page'&&hashTarget?.closest('#customer-settings-page'))target=pages['customer-settings-page']();
- else if(key.startsWith('admin-')&&key!=='admin-settings'&&hashTarget?.closest('#admin-settings'))target=pages['admin-settings']();
+ const key=(location.hash||'#home').slice(1);
+ const hashTarget=document.getElementById(key);
+ let target=pages[key]?.() || hashTarget;
+ if(hashTarget?.closest('#customer-settings-page'))target=pages['customer-settings-page']();
+ else if(hashTarget?.closest('#admin-settings'))target=pages['admin-settings']();
+ else if(hashTarget && !pages[key])target=hashTarget.closest('main > section') || hashTarget;
  if(!target){if(key.startsWith('customer-'))target=pages['customer-settings-page']();else if(key.startsWith('admin-'))target=pages['admin-settings']();else return;}
  if(key==='admin'&&$('#adminNav')?.hidden){location.hash='#account';return;}
  if(key==='admin-settings'&&$('#adminSettingsNav')?.hidden){location.hash='#account';return;}
  if(key==='customer-settings-page'&&$('#customerSettingsNav')?.hidden){location.hash='#account';return;}
  document.body.classList.add('route-mode');
- $$('main > section').forEach(s=>s.classList.toggle('route-active',s===target));
+ $('main > section').forEach(s=>s.classList.toggle('route-active',s===target));
  document.body.classList.toggle('settings-view',target.id==='customer-settings-page'||target.id==='admin-settings');
  const customerSettings=target.id==='customer-settings-page',adminSettings=target.id==='admin-settings';
  if(customerSettings){
@@ -34,7 +37,9 @@ function showPage(){
  window.scrollTo(0,0);
  if(hashTarget&&hashTarget!==target&&hashTarget.closest('.settings-page'))requestAnimationFrame(()=>hashTarget.scrollIntoView({behavior:'smooth',block:'start'}));
 }
-window.addEventListener('hashchange',showPage);showPage();
+window.addEventListener('hashchange',showPage);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',showPage,{once:true});else showPage();
+if(!db)return;
 
 const work=$('#work'), gallery=work?.querySelector('.gallery');
 if(gallery&&!work.querySelector('.mbc-slider')){
