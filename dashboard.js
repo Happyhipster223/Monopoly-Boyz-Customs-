@@ -88,7 +88,35 @@ if(admin){
   rows.slice(0,5).forEach(o=>{const p=document.createElement('p');p.className='mbc-recent';p.textContent=(o.customer_name||'Customer')+' · '+(o.service||'Custom order')+' · '+(o.status||'New');box.append(p);});
  }
  $('#mbcRefresh').onclick=refresh;$('#refreshAdminOrders')?.addEventListener('click',refresh);
- $('#mbcArtUpload').onclick=async()=>{const f=$('#mbcArtFile').files[0],out=$('#mbcArtMsg');if(!f){out.textContent='Choose an image first.';return;}if(f.size>10*1024*1024){out.textContent='Image must be under 10 MB.';return;}out.textContent='Uploading…';const path='portfolio/'+Date.now()+'-'+f.name.replace(/[^a-z0-9._-]/gi,'-');const r=await db.storage.from('mbc-artwork').upload(path,f,{contentType:f.type});out.textContent=r.error?r.error.message:'Artwork uploaded and featured in the portfolio/shop listing.';if(!r.error){loadArt();loadFeaturedArtwork();}};
+ $('#mbcArtUpload').onclick=async()=>{
+  const f=$('#mbcArtFile').files[0],out=$('#mbcArtMsg'),btn=$('#mbcArtUpload');
+  if(!f){out.textContent='Choose an image first.';return;}
+  if(!/^image\\/(png|jpeg|webp)$/i.test(f.type)){out.textContent='Please choose a PNG, JPG, or WebP image.';return;}
+  if(f.size>25*1024*1024){out.textContent='Image must be under 25 MB.';return;}
+  btn.disabled=true;btn.textContent='PREPARING IMAGE…';
+  try{
+   let uploadBlob=f,contentType=f.type,extension=(f.name.split('.').pop()||'jpg').toLowerCase();
+   if('createImageBitmap' in window){
+    out.textContent='Optimizing image for a faster upload…';
+    const bitmap=await createImageBitmap(f);
+    const scale=Math.min(1,1800/Math.max(bitmap.width,bitmap.height));
+    const canvas=document.createElement('canvas');
+    canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+    const ctx=canvas.getContext('2d');ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close?.();
+    const optimized=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Could not optimize this image.')),'image/webp',0.82));
+    if(optimized.size<f.size){uploadBlob=optimized;contentType='image/webp';extension='webp';}
+   }
+   const safeName=f.name.replace(/\\.[^.]+$/,'').replace(/[^a-z0-9._-]/gi,'-').slice(0,70);
+   const path='portfolio/'+Date.now()+'-'+safeName+'.'+extension;
+   btn.textContent='UPLOADING…';out.textContent='Uploading '+(uploadBlob.size/1024/1024).toFixed(1)+' MB… Keep this page open.';
+   const result=await db.storage.from('mbc-artwork').upload(path,uploadBlob,{contentType,cacheControl:'3600',upsert:false});
+   if(result.error)throw result.error;
+   out.textContent='Artwork uploaded successfully. Refreshing your gallery…';
+   $('#mbcArtFile').value='';await loadArt();await loadFeaturedArtwork();
+   out.textContent='Artwork uploaded and featured in the portfolio/shop listing.';
+  }catch(err){out.textContent='Upload failed: '+(err?.message||'Please try again.');}
+  finally{btn.disabled=false;btn.textContent='UPLOAD ARTWORK';}
+ };
  async function loadArt(){const box=$('#mbcArtList'),r=await db.storage.from('mbc-artwork').list('portfolio',{limit:100});if(r.error){box.textContent=r.error.message;return;}box.replaceChildren();(r.data||[]).forEach(x=>{const u=db.storage.from('mbc-artwork').getPublicUrl('portfolio/'+x.name).data.publicUrl;const im=document.createElement('img');im.src=u;im.alt=x.name;box.append(im);});if(!box.children.length)box.textContent='No uploaded artwork yet.';}
  $('#mbcDiscountForm').onsubmit=async e=>{e.preventDefault();const r=await db.from('mbc_discounts').insert({code:$('#mbcCode').value.trim().toUpperCase(),discount_type:$('#mbcType').value,discount_value:Number($('#mbcValue').value),expires_at:$('#mbcExpiry').value||null,active:true});$('#mbcDiscountMsg').textContent=r.error?r.error.message:'Discount created.';if(!r.error){e.target.reset();loadDiscounts();}};
  async function loadDiscounts(){const box=$('#mbcDiscountList'),r=await db.from('mbc_discounts').select('*').order('created_at',{ascending:false});if(r.error){box.textContent='Run MBC_DASHBOARD_SETUP.sql in Supabase to enable this feature. '+r.error.message;return;}box.replaceChildren();(r.data||[]).forEach(d=>{const row=document.createElement('p');row.className='mbc-recent';row.textContent=d.code+' · '+(d.discount_type==='percent'?d.discount_value+'%':'$'+d.discount_value)+' · '+(d.active?'Active':'Inactive');const b=document.createElement('button');b.className='btn secondary-btn';b.textContent=d.active?'Deactivate':'Activate';b.onclick=async()=>{const x=await db.from('mbc_discounts').update({active:!d.active}).eq('id',d.id);if(x.error)$('#mbcDiscountMsg').textContent=x.error.message;else loadDiscounts();};row.append(b);box.append(row);});}
