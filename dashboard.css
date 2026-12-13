@@ -36,6 +36,3 @@ body.mbc-admin-mode #customerSettingsNav,body.mbc-admin-mode #adminSettingsNav,b
 .mbc-approval-actions button{min-width:82px}
 .mbc-approval-error{grid-column:1/-1;color:#ff8994;font-size:12px;margin:0}
 @media(max-width:650px){.mbc-approval-stats{grid-template-columns:1fr 1fr}.mbc-approval-stats>div:last-child{grid-column:1/-1}.mbc-approval-row{grid-template-columns:1fr auto}.mbc-approval-actions{grid-column:1/-1;justify-content:flex-start}.mbc-approval-actions button{flex:1}}
-
-/* Settings are separate routed views: show one panel at a time instead of a long stacked page. */
-.settings-content>.panel[hidden],.customer-hub-hero[hidden],.customer-hub-section-head[hidden],.customer-hub-actions[hidden],.customer-hub-bottom[hidden],.customer-hub-settings-head[hidden],.settings-layout[hidden]{display:none!important}
