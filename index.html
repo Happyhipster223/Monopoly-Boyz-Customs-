@@ -212,7 +212,7 @@ serviceSelect.addEventListener('change',()=>{const opt=serviceSelect.selectedOpt
   }
   function renderSession(session) {
     currentSession = session;
-    window.__mbcSession = session; window.dispatchEvent(new CustomEvent('mbc-session-change', { detail: session }));
+    window.__mbcSession = session; setTimeout(() => window.dispatchEvent(new CustomEvent('mbc-session-change', { detail: session })), 0);
     const signedIn = !!session?.user;
     signedInEl.hidden = !signedIn || passwordRecoveryMode;
     signedOutEl.hidden = signedIn || passwordRecoveryMode;
