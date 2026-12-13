@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1000">
+<defs>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffe7a0"/><stop offset=".55" stop-color="#c99a3e"/><stop offset="1" stop-color="#76501c"/></linearGradient>
+ <linearGradient id="coat" x2="1" y2="1"><stop stop-color="#292929"/><stop offset="1" stop-color="#050505"/></linearGradient>
+ <radialGradient id="skin"><stop stop-color="#ffe0b4"/><stop offset="1" stop-color="#b8794a"/></radialGradient>
+</defs>
+<g stroke="#d9ad58" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+ <!-- shoulders and tuxedo -->
+ <path d="M110 980 Q125 770 290 720 L450 680 610 720 Q780 770 800 980Z" fill="url(#coat)"/>
+ <path d="M315 730 L450 900 585 730 530 980 370 980Z" fill="#eee5d2" stroke="#8c6a32"/>
+ <path d="M385 745 L450 810 515 745 486 705 450 735 414 705Z" fill="#b20d20"/>
+ <path d="M450 810 L420 860 450 900 480 860Z" fill="#ed142b"/>
+ <!-- neck -->
+ <path d="M382 610 L382 735 Q450 790 518 735 L518 610Z" fill="url(#skin)"/>
+ <!-- ears and face -->
+ <ellipse cx="270" cy="430" rx="55" ry="85" fill="url(#skin)"/>
+ <ellipse cx="630" cy="430" rx="55" ry="85" fill="url(#skin)"/>
+ <path d="M275 310 Q285 170 450 170 Q615 170 625 310 L610 510 Q590 650 450 680 Q310 650 290 510Z" fill="url(#skin)"/>
+ <!-- hat brim and crown -->
+ <path d="M120 285 Q450 210 780 285 L805 340 Q450 390 95 340Z" fill="#080808"/>
+ <path d="M270 285 L300 80 Q450 25 600 80 L630 285Z" fill="#090909"/>
+ <path d="M270 245 Q450 205 630 245 L624 285 Q450 250 276 285Z" fill="#9d0c1c"/>
+ <path d="M300 82 Q450 28 600 82" fill="none" stroke="url(#gold)" stroke-width="13"/>
+ <!-- brows and eyes -->
+ <path d="M340 390 Q380 360 420 390 M480 390 Q525 360 560 390" fill="none" stroke="#4a281c" stroke-width="18"/>
+ <ellipse cx="385" cy="430" rx="20" ry="29" fill="#fff" stroke="#3d251b" stroke-width="6"/>
+ <ellipse cx="520" cy="430" rx="20" ry="29" fill="#fff" stroke="#3d251b" stroke-width="6"/>
+ <circle cx="390" cy="438" r="10" fill="#17110d" stroke="none"/>
+ <circle cx="515" cy="438" r="10" fill="#17110d" stroke="none"/>
+ <path d="M450 430 Q420 495 455 505" fill="none" stroke="#875337" stroke-width="13"/>
+ <!-- large curved mustache -->
+ <path d="M445 535 Q390 480 330 520 Q275 560 230 520 Q260 625 360 600 Q420 585 450 555 Q480 585 540 600 Q640 625 670 520 Q625 560 570 520 Q510 480 455 535Z" fill="#f5eee0" stroke="#5e5145" stroke-width="10"/>
+ <path d="M445 550 Q400 545 360 560 M455 550 Q500 545 540 560" fill="none" stroke="#b8aa96" stroke-width="7"/>
+ <!-- smile -->
+ <path d="M390 630 Q450 660 510 630" fill="none" stroke="#633322" stroke-width="9"/>
+ <!-- lapels -->
+ <path d="M290 725 L405 830 450 770 365 700Z" fill="#111" stroke="url(#gold)" stroke-width="7"/>
+ <path d="M610 725 L495 830 450 770 535 700Z" fill="#111" stroke="url(#gold)" stroke-width="7"/>
+ <!-- money accents -->
+ <g fill="none" stroke="url(#gold)" stroke-width="12"><path d="M65 490 L185 450 L220 560 L100 600Z"/><path d="M710 485 L830 445 L865 555 L745 595Z"/></g>
+ <g fill="url(#gold)" stroke="#5b4018" stroke-width="4" font-family="Georgia,serif" font-size="76" text-anchor="middle"><text x="140" y="550">$</text><text x="790" y="545">$</text></g>
+</g>
+</svg>
