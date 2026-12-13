@@ -17,7 +17,7 @@ function showPage(){
  if(key==='admin-settings'&&$('#adminSettingsNav')?.hidden){location.hash='#account';return;}
  if(key==='customer-settings-page'&&$('#customerSettingsNav')?.hidden){location.hash='#account';return;}
  document.body.classList.add('route-mode');
- $('main > section').forEach(s=>s.classList.toggle('route-active',s===target));
+ $$('main > section').forEach(s=>s.classList.toggle('route-active',s===target));
  document.body.classList.toggle('settings-view',target.id==='customer-settings-page'||target.id==='admin-settings');
  const customerSettings=target.id==='customer-settings-page',adminSettings=target.id==='admin-settings';
  if(customerSettings){
