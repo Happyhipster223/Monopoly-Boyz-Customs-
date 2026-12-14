@@ -72,7 +72,29 @@ radial-gradient(ellipse at 42% 20%,#ddd5 0%,transparent 24%);animation:smokeDrif
 <h2 style="margin:12px 0!important;color:#fff!important;font-size:clamp(30px,5vw,46px)!important;text-shadow:0 0 16px #ed1026!important">KASH <span style="color:#ff5268!important">MONOPOLY</span> · SPOTLIGHT</h2>
 <p style="max-width:720px!important;margin:0 auto 22px!important;color:#eee!important;font-size:clamp(17px,2.4vw,21px)!important;line-height:1.65!important">Get to know the person and creative passion behind Monopoly Boyz Customs. Read my story, discover what inspires my work, and check out my music.</p>
 <a class="btn" href="/spotlight.html" style="display:inline-block!important;padding:16px 30px!important;background:#ed1026!important;color:#fff!important;border:2px solid #ff9aa5!important;font-weight:900!important;font-size:18px!important;text-decoration:none!important;box-shadow:0 0 20px #ed102655!important">VISIT KASH MONOPOLY SPOTLIGHT →</a>
-</div></section><section id="mbc-live-deal" class="mbc-live-deal" aria-live="polite" style="display:block!important;visibility:visible!important"><div class="wrap"><div class="deal-kicker">✦ GOLD FLASH DEAL ✦</div><h2 id="liveDealTitle">Gaming Decals — 20% OFF</h2><p id="liveDealDescription">Limited-time savings on Gaming Decals.</p><div class="deal-price"><span id="liveDealWas">$7.25</span><strong id="liveDealNow">$5.80</strong></div><div class="deal-clock-label">OFFER ENDS IN</div><div id="liveDealCountdown" class="deal-countdown">--:--:--</div></div></section><script>
+</div></section>
+<script>
+(function(){
+  // Keep homepage-only promotional sections off every other in-page destination.
+  const homeOnlySections = [
+    document.getElementById('framed-artwork-2027'),
+    document.getElementById('spotlight-feature'),
+    document.getElementById('kash-monopoly')
+  ].filter(Boolean);
+  function syncHomeOnlySections(){
+    const hash = window.location.hash || '';
+    const isHome = !hash || hash === '#home';
+    homeOnlySections.forEach(section => {
+      section.hidden = !isHome;
+      section.style.setProperty('display', isHome ? 'block' : 'none', 'important');
+      section.style.setProperty('visibility', isHome ? 'visible' : 'hidden', 'important');
+    });
+  }
+  syncHomeOnlySections();
+  window.addEventListener('hashchange', syncHomeOnlySections);
+  window.addEventListener('pageshow', syncHomeOnlySections);
+})();
+</script><section id="mbc-live-deal" class="mbc-live-deal" aria-live="polite" style="display:block!important;visibility:visible!important"><div class="wrap"><div class="deal-kicker">✦ GOLD FLASH DEAL ✦</div><h2 id="liveDealTitle">Gaming Decals — 20% OFF</h2><p id="liveDealDescription">Limited-time savings on Gaming Decals.</p><div class="deal-price"><span id="liveDealWas">$7.25</span><strong id="liveDealNow">$5.80</strong></div><div class="deal-clock-label">OFFER ENDS IN</div><div id="liveDealCountdown" class="deal-countdown">--:--:--</div></div></section><script>
 (function(){
   // Immediate public-homepage countdown fallback; Supabase refreshes the official sale end time.
   const endAt = new Date('2026-12-19T05:38:38.049991Z').getTime();
