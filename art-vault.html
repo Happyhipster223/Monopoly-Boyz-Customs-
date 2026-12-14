@@ -41,7 +41,7 @@ footer{border-top:1px solid #342027;padding:25px 0;color:#888;text-align:center;
  const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
  const authPanel=document.getElementById('authPanel'),collectionPanel=document.getElementById('collectionPanel');
  const authStatus=document.getElementById('authStatus'),collection=document.getElementById('artCollection'),empty=document.getElementById('emptyState');
- let activeUser=null,records=[];
+ let activeUser=null,records=[],verifiedOrders=[];
  const say=(s)=>{authStatus.textContent=s||'';};
  const safe=(v)=>String(v??'');
  function signOut(){client.auth.signOut();}
@@ -49,7 +49,7 @@ footer{border-top:1px solid #342027;padding:25px 0;color:#888;text-align:center;
  function showLoggedIn(user){activeUser=user;authPanel.hidden=true;collectionPanel.hidden=false;document.getElementById('welcomeTitle').textContent='Welcome to your Art Vault';loadCollection();}
  function certificate(art){
   document.getElementById('certArtworkTitle').textContent=art.title;
-  document.getElementById('certCustomerName').textContent=activeUser?.email||'MBC Customer';
+  const linkedOrder=verifiedOrders.find(o=>o.id===art.order_id); document.getElementById('certCustomerName').textContent=linkedOrder?.customer_name||activeUser?.email||'MBC Customer';
   document.getElementById('certNumber').textContent=art.certificate_number;
   document.getElementById('certIssueDate').textContent='Issued '+new Date(art.created_at).toLocaleDateString();
   window.print();
@@ -60,11 +60,11 @@ footer{border-top:1px solid #342027;padding:25px 0;color:#888;text-align:center;
   document.getElementById('vaultSummary').textContent='Checking your verified purchases…';
   const [{data:artworks,error:artError},{data:orders,error:orderError}]=await Promise.all([
    client.from('mbc_artworks').select('id,order_id,title,description,object_path,certificate_number,created_at').order('created_at',{ascending:false}),
-   client.from('mbc_orders').select('id,service,status,payment_status').eq('customer_id',activeUser.id).eq('payment_status','Paid').eq('status','Completed')
+   client.from('mbc_orders').select('id,customer_name,service,status,payment_status').eq('customer_id',activeUser.id).eq('payment_status','Paid').eq('status','Completed')
   ]);
   if(artError){document.getElementById('vaultSummary').textContent='Could not load your vault: '+artError.message;return;}
   if(orderError){document.getElementById('vaultSummary').textContent='Could not verify your purchases. Please refresh or contact the shop.';return;}
-  records=artworks||[];
+  records=artworks||[]; verifiedOrders=orders||[];
   const waiting=(orders||[]).filter(o=>!records.some(a=>a.order_id===o.id)).length;
   document.getElementById('vaultSummary').textContent=records.length+' artwork'+(records.length===1?'':'s')+' in your collection · '+waiting+' paid completed order'+(waiting===1?'':'s')+' awaiting final artwork.';
   if(!records.length){empty.hidden=false;return;}
