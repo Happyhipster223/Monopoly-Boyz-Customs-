@@ -80,6 +80,13 @@
   const open=()=>{panel.hidden=false;launcher.hidden=true;launcher.setAttribute('aria-expanded','true');if(!log.children.length)add('What’s good! I’m Money, the AI assistant for Monopoly Boyz Customs. Ask me about custom artwork, live prices, orders, or rewards.');input.focus();};
   const close=()=>{panel.hidden=true;launcher.hidden=false;launcher.setAttribute('aria-expanded','false');launcher.focus();};
   launcher.addEventListener('click',open);root.querySelector('.money-close').addEventListener('click',close);
+  document.querySelectorAll('[data-money-chat-topic="framed-artwork"]').forEach(button=>{
+    button.addEventListener('click',event=>{
+      event.preventDefault();
+      open();
+      ask("I’m interested in framed artwork orders starting January 2027. Please help me understand the framed-artwork options, answer my questions, explain what information you need from me, and guide me to the correct next step to place an order. Ask me one question at a time and do not claim an order is placed until I complete checkout.");
+    });
+  });
   root.querySelector('#moneyChatForm').addEventListener('submit',e=>{e.preventDefault();ask(input.value);input.value='';input.focus();});
   root.querySelectorAll('[data-question]').forEach(b=>b.addEventListener('click',()=>ask(b.dataset.question)));
 })();
