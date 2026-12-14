@@ -57,6 +57,7 @@
     const typing=add('Money is thinking…');
     typing.classList.add('typing');
     setBusy(true);
+    const startedAt=Date.now();
     try{
       const client=window.__mbcClient;
       if(!client?.functions?.invoke)throw new Error('The secure chat connection is still loading. Please refresh and try again.');
@@ -64,6 +65,8 @@
       if(error)throw new Error(error.message||'Money could not connect to the AI service.');
       if(data?.error)throw new Error(data.error);
       if(typeof data?.reply!=='string'||!data.reply.trim())throw new Error('Money did not receive a complete answer. Please try again.');
+      const remainingPause=Math.max(0,1400-(Date.now()-startedAt));
+      if(remainingPause)await new Promise(resolve=>setTimeout(resolve,remainingPause));
       typing.remove();
       add(data.reply);
       history.push({role:'assistant',content:data.reply});
