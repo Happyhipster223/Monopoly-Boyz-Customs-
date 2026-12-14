@@ -29,7 +29,7 @@
   #mbcMoneyChat .money-compose input{min-width:0;flex:1;padding:12px;border:1px solid #777;border-radius:24px;background:#151416;color:#fff;font-size:13px}
   #mbcMoneyChat .money-compose button{border:0;border-radius:50%;width:48px;height:48px;background:#ed1026;color:#fff;font-size:17px;font-weight:900;cursor:pointer}
   #mbcMoneyChat .money-note{padding:0 13px 10px;color:#999;font-size:10px;background:#101012}
-  @media(max-width:520px){#mbcMoneyChat{right:12px;bottom:12px}#mbcMoneyChat .money-panel{bottom:76px;right:-2px;height:min(620px,calc(100dvh - 90px))}#mbcMoneyChat .money-head{min-height:118px}#mbcMoneyChat .money-head .money-icon{width:84px;height:84px;flex-basis:84px}}
+  @media(max-width:520px){#framed-artwork-2027{padding-bottom:145px!important}#mbcMoneyChat{right:12px;bottom:12px}#mbcMoneyChat .money-panel{bottom:76px;right:-2px;height:min(620px,calc(100dvh - 90px))}#mbcMoneyChat .money-head{min-height:118px}#mbcMoneyChat .money-head .money-icon{width:84px;height:84px;flex-basis:84px}}
   `;
   document.head.append(style);
   const root=document.createElement('div');root.id='mbcMoneyChat';
