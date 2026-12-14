@@ -655,9 +655,7 @@ document.querySelectorAll('.digital-download-btn').forEach(button=>{button.addEv
 <script src="money-chat.js"></script>
 <script>
 (() => {
-  const url = 'https://xzujitncldfhziusbfqz.supabase.co';
-  const key = 'sb_publishable_yjmX4VliF04rUzEB0KpMSg_VDBeU3o0';
-  const client = window.supabase?.createClient(url, key);
+  const client = window.__mbcClient;
   const list = document.getElementById('reviewList');
   const form = document.getElementById('customerReviewForm');
   const status = document.getElementById('reviewStatus');
