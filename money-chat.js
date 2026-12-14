@@ -83,6 +83,7 @@
   const open=()=>{panel.hidden=false;launcher.hidden=true;launcher.setAttribute('aria-expanded','true');if(!log.children.length)add('What’s good! I’m Money, the AI assistant for Monopoly Boyz Customs. Ask me about custom artwork, live prices, orders, or rewards.');input.focus();};
   const close=()=>{panel.hidden=true;launcher.hidden=false;launcher.setAttribute('aria-expanded','false');launcher.focus();};
   launcher.addEventListener('click',open);root.querySelector('.money-close').addEventListener('click',close);
+  document.querySelectorAll('[data-money-chat-open]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();open();}));
   document.querySelectorAll('[data-money-chat-topic="framed-artwork"]').forEach(button=>{
     button.addEventListener('click',event=>{
       event.preventDefault();
