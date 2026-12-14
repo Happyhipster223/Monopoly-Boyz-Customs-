@@ -56,6 +56,13 @@ async function syncBadgeNotifications(){
  }
  const {data:pending,error}=await db.from('collector_club_badge_notifications').select('badge_name').eq('user_id',user.id).is('viewed_at',null).neq('badge_name','__BADGE_BASELINE__').order('unlocked_at',{ascending:true});
  if(error){msg(error.message,true);return}
+ // Send each newly unlocked badge email once. The Edge Function uses the signed-in
+ // account email and server-side delivery deduplication; email setup failures do not
+ // block the in-site badge popup.
+ for(const row of (pending||[])){
+  const {error:emailError}=await db.functions.invoke('collector-badge-email',{body:{badgeName:row.badge_name}});
+  if(emailError)console.warn('Badge email not sent yet:',emailError.message);
+ }
  const notice=$('ccBadgeNotice');
  if(!pending?.length){notice.classList.add('hidden');return}
  $('ccBadgeNoticeNames').textContent=pending.map(row=>row.badge_name).join(' · ');
