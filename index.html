@@ -12,13 +12,13 @@
 .brand{font-size:19px;letter-spacing:1.5px;text-shadow:2px 2px 0 #69000b,0 0 12px #ed102688}
 h1{letter-spacing:0;text-shadow:3px 3px 0 #080808,5px 5px 0 #8c0010,0 0 24px #ed102688}
 h2{text-shadow:2px 2px 0 #080808,3px 3px 0 #79000b}
-#smokeIntro{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;overflow:hidden;background:radial-gradient(ellipse at center,#280008 0%,#080808 58%,#000 100%);animation:introFade .8s ease 4.7s forwards;pointer-events:none}
+#smokeIntro{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden;background:radial-gradient(ellipse at center,#280008 0%,#080808 58%,#000 100%);animation:introFade 1.1s ease 8.2s forwards;pointer-events:none}
 #smokeIntro .intro-logo{position:relative;z-index:2;display:block;width:min(76vw,560px);max-height:42vh;object-fit:contain;padding:10px;filter:drop-shadow(0 0 18px #ed1026) drop-shadow(0 0 38px #8d0012);animation:titleRise 2.6s ease both}
-#smokeIntro .intro-words{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:5px;margin-top:4px;text-align:center}
-#smokeIntro .intro-word{display:block;opacity:0;font-family:'Rubik Wet Paint',Impact,'Arial Black',sans-serif;font-size:clamp(25px,6vw,48px);font-weight:900;line-height:1.02;letter-spacing:3px;text-transform:uppercase;-webkit-text-stroke:1px #050505;text-shadow:2px 2px 0 #050505,4px 4px 0 #78000b,0 0 18px #ff102d,0 0 32px #8d0012;animation:wordPop .65s cubic-bezier(.18,.89,.32,1.35) forwards}
-#smokeIntro .intro-word:nth-child(1){color:#ed1026;animation-delay:.45s}
-#smokeIntro .intro-word:nth-child(2){color:#fff;animation-delay:1.25s}
-#smokeIntro .intro-word:nth-child(3){color:#ed1026;animation-delay:2.05s}
+#smokeIntro .intro-words{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:7px;margin-top:7px;text-align:center}
+#smokeIntro .intro-word{display:block;opacity:0;font-family:'Rubik Wet Paint',Impact,'Arial Black',sans-serif;font-size:clamp(27px,6.4vw,50px);font-weight:900;line-height:1.02;letter-spacing:3px;text-transform:uppercase;-webkit-text-stroke:1.4px #050505;text-shadow:2px 2px 0 #050505,4px 4px 0 #78000b,0 0 18px #ff102d,0 0 32px #8d0012;animation:wordPop 1.15s cubic-bezier(.2,.72,.25,1) forwards}
+#smokeIntro .intro-word:nth-child(1){color:#ed1026;animation-delay:1.1s}
+#smokeIntro .intro-word:nth-child(2){color:#e7e7e7;animation-delay:2.8s}
+#smokeIntro .intro-word:nth-child(3){color:#ed1026;animation-delay:4.5s}
 .smoke-cloud{position:absolute;inset:-30%;opacity:.72;filter:blur(22px);background:
 radial-gradient(ellipse at 18% 72%,#aaa 0%,#5558 10%,transparent 28%),
 radial-gradient(ellipse at 78% 32%,#777 0%,#3339 12%,transparent 30%),
@@ -27,7 +27,7 @@ radial-gradient(ellipse at 42% 20%,#ddd5 0%,transparent 24%);animation:smokeDrif
 .smoke-cloud.two{opacity:.48;transform:rotate(180deg) scale(1.25);animation-duration:7s;animation-direction:alternate-reverse}
 @keyframes smokeDrift{0%{translate:-5% 4%;scale:.95;filter:blur(25px)}100%{translate:6% -5%;scale:1.12;filter:blur(34px)}}
 @keyframes titleRise{0%{opacity:0;transform:translateY(35px) scale(.88);filter:blur(12px)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
-@keyframes wordPop{0%{opacity:0;transform:translateY(24px) scale(.55);filter:blur(7px)}70%{opacity:1;transform:translateY(-3px) scale(1.08);filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes wordPop{0%{opacity:0;transform:translateY(30px) scale(.72);filter:blur(9px)}45%{opacity:.72;transform:translateY(5px) scale(.96);filter:blur(2px)}78%{opacity:1;transform:translateY(-2px) scale(1.025);filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes introFade{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){#smokeIntro,.smoke-cloud,.intro-title{animation:none!important}#smokeIntro{display:none}}
 
