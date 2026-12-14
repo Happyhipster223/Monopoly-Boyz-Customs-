@@ -4,16 +4,16 @@
   style.textContent = `
   #mbcMoneyChat{position:fixed;right:20px;bottom:20px;z-index:9999;font-family:Arial,sans-serif;color:#fff}
   #mbcMoneyChat *{box-sizing:border-box}
-  #mbcMoneyChat .money-launch{display:flex;align-items:center;gap:9px;border:2px solid #ff1d2d;background:#080808;color:#fff;border-radius:999px;padding:7px 14px 7px 7px;box-shadow:0 0 9px #ff102b,0 8px 28px #000b;font-weight:900;cursor:pointer}
-  #mbcMoneyChat .money-launch .money-icon{width:58px;height:58px;flex:0 0 58px}
+  #mbcMoneyChat .money-launch{display:flex;align-items:center;gap:7px;border:2px solid #ff1d2d;background:#080808;color:#fff;border-radius:999px;padding:5px 11px 5px 5px;box-shadow:0 0 9px #ff102b,0 8px 28px #000b;font-weight:900;cursor:pointer}
+  #mbcMoneyChat .money-launch .money-icon{width:40px;height:40px;flex:0 0 40px}
   #mbcMoneyChat .money-launch b{display:block;font-size:13px;line-height:1.15;font-style:italic}
   #mbcMoneyChat .money-launch small{display:block;color:#ff3848;font-size:10px;margin-top:3px}
   #mbcMoneyChat .money-icon{display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 50% 35%,#282020,#050505 70%);border:2px solid #ff1d2d;box-shadow:0 0 8px #ff1d2d;overflow:hidden}
   #mbcMoneyChat .money-icon svg{width:100%;height:100%}
-  #mbcMoneyChat .money-panel{position:absolute;right:0;bottom:78px;width:min(390px,calc(100vw - 24px));height:min(620px,calc(100dvh - 105px));display:flex;flex-direction:column;overflow:hidden;background:#080809;border:2px solid #f21b2b;border-radius:20px;box-shadow:0 0 18px #f21b2b99,0 18px 55px #000c}
+  #mbcMoneyChat .money-panel{position:absolute;right:0;bottom:66px;width:min(390px,calc(100vw - 24px));height:min(620px,calc(100dvh - 105px));display:flex;flex-direction:column;overflow:hidden;background:#080809;border:2px solid #f21b2b;border-radius:20px;box-shadow:0 0 18px #f21b2b99,0 18px 55px #000c}
   #mbcMoneyChat .money-panel[hidden]{display:none}
   #mbcMoneyChat .money-head{position:relative;display:flex;align-items:center;gap:12px;padding:17px 14px;background:radial-gradient(ellipse at 25% 30%,#4b080e,#100d0f 65%);border-bottom:2px solid #ed1728;min-height:135px}
-  #mbcMoneyChat .money-head .money-icon{width:104px;height:104px;flex:0 0 104px;border-width:3px}
+  #mbcMoneyChat .money-head .money-icon{width:72px;height:72px;flex:0 0 72px;border-width:3px}
   #mbcMoneyChat .money-head strong{display:block;color:#ff1728;font-size:clamp(27px,7vw,37px);font-weight:1000;font-style:italic;letter-spacing:-1px;text-shadow:2px 3px #390006}
   #mbcMoneyChat .money-head small{display:block;color:#fff;font-size:11px;font-weight:800;margin-top:4px}
   #mbcMoneyChat .money-head .money-tagline{display:block;color:#ddd;font-size:11px;font-style:italic;margin-top:7px}
@@ -29,7 +29,7 @@
   #mbcMoneyChat .money-compose input{min-width:0;flex:1;padding:12px;border:1px solid #777;border-radius:24px;background:#151416;color:#fff;font-size:13px}
   #mbcMoneyChat .money-compose button{border:0;border-radius:50%;width:48px;height:48px;background:#ed1026;color:#fff;font-size:17px;font-weight:900;cursor:pointer}
   #mbcMoneyChat .money-note{padding:0 13px 10px;color:#999;font-size:10px;background:#101012}
-  @media(max-width:520px){#framed-artwork-2027{padding-bottom:145px!important}#mbcMoneyChat{right:12px;bottom:12px}#mbcMoneyChat .money-panel{bottom:76px;right:-2px;height:min(620px,calc(100dvh - 90px))}#mbcMoneyChat .money-head{min-height:118px}#mbcMoneyChat .money-head .money-icon{width:84px;height:84px;flex-basis:84px}}
+  @media(max-width:520px){#framed-artwork-2027{padding-bottom:145px!important}#mbcMoneyChat{right:12px;bottom:12px}#mbcMoneyChat .money-panel{bottom:76px;right:-2px;height:min(620px,calc(100dvh - 90px))}#mbcMoneyChat .money-head{min-height:104px}#mbcMoneyChat .money-head .money-icon{width:64px;height:64px;flex-basis:64px}}
   `;
   document.head.append(style);
   const root=document.createElement('div');root.id='mbcMoneyChat';
